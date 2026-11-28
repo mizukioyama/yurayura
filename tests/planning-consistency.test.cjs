@@ -92,7 +92,7 @@ test('approved second-show details are synchronized across pages', () => {
       '2026年11月28日 11:00',
       '2027年1月15日 20:00',
       '68.33㎡',
-      '使用可能な展示面積・壁面面積ではありません',
+      '68.33㎡（会場全体の面積です）',
       'すべての作品の展示を保証するものではありません'
     ]) assert(text.includes(value), name + ': ' + value);
     // Apply carries no past-show information or records (decided 2026-11-24):
