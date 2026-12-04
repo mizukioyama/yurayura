@@ -284,8 +284,8 @@
     right: 0.6rem;
     width: auto;
     bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
-    height: min(34em, calc(100vh - 5rem));
-    height: min(34em, calc(100dvh - 5rem));
+    height: 85vh;
+    height: 85dvh;
   }
   .yura-faq-fab {
     right: 0.85rem;
