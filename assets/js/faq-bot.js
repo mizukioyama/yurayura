@@ -167,6 +167,8 @@
 
     var greeted = false;
 
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function addMessage(text, who, link) {
       var row = el('div', 'yura-faq-row is-' + who);
       if (who === 'bot') row.appendChild(el('div', 'yura-faq-avatar', 'ゆ'));
@@ -180,6 +182,73 @@
       row.appendChild(bubble);
       messages.appendChild(row);
       messages.scrollTop = messages.scrollHeight;
+    }
+
+    function splitSegments(text) {
+      var parts = text.match(/[^。]+。?/g) || [text];
+      var segments = [];
+      parts.forEach(function (part) {
+        while (part.length > 36) {
+          var cut = part.indexOf('、', 18);
+          if (cut === -1 || cut > 40) cut = 36;
+          else cut += 1;
+          segments.push(part.slice(0, cut));
+          part = part.slice(cut);
+        }
+        if (part) segments.push(part);
+      });
+      return segments;
+    }
+
+    /* 回答は「入力中」の間を置いてから、文の単位で順に表示する */
+    function addBotAnswer(text, link, options) {
+      options = options || {};
+      if (reducedMotion) {
+        addMessage(text, 'bot', link);
+        return;
+      }
+      var row = el('div', 'yura-faq-row is-bot');
+      row.appendChild(el('div', 'yura-faq-avatar', 'ゆ'));
+      var bubble = el('div', 'yura-faq-bubble');
+      row.appendChild(bubble);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+
+      var dots = null;
+      if (options.dots !== false) {
+        dots = el('span', 'yura-faq-typing');
+        dots.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < 3; i++) dots.appendChild(el('span', 'yura-faq-dot'));
+        bubble.appendChild(dots);
+      }
+
+      var segments = splitSegments(text);
+      var delay = options.delay != null ? options.delay : 650;
+      window.setTimeout(function () {
+        if (dots) dots.remove();
+        var index = 0;
+        function next() {
+          if (index < segments.length) {
+            bubble.appendChild(el('span', 'yura-faq-seg', segments[index]));
+            index += 1;
+            messages.scrollTop = messages.scrollHeight;
+            if (index < segments.length) window.setTimeout(next, 480);
+            else finish();
+          } else {
+            finish();
+          }
+        }
+        function finish() {
+          if (link) {
+            var a = el('a', 'yura-faq-link', link.label);
+            a.href = link.href;
+            bubble.appendChild(document.createElement('br'));
+            bubble.appendChild(a);
+            messages.scrollTop = messages.scrollHeight;
+          }
+        }
+        next();
+      }, delay);
     }
 
     function showChips() {
@@ -198,9 +267,9 @@
       addMessage(value, 'user');
       var item = findAnswer(value);
       if (item) {
-        addMessage(item.answer, 'bot', item.link);
+        addBotAnswer(item.answer, item.link);
       } else {
-        addMessage(FALLBACK, 'bot', { label: 'お問い合わせ', href: 'contact.html' });
+        addBotAnswer(FALLBACK, { label: 'お問い合わせ', href: 'contact.html' });
       }
     }
 
@@ -210,7 +279,7 @@
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen && !greeted) {
         greeted = true;
-        addMessage(GREETING, 'bot');
+        addBotAnswer(GREETING, null, { dots: false, delay: 300 });
         showChips();
       }
       if (willOpen) input.focus();
