@@ -342,15 +342,17 @@
 
     restoreHistory();
 
-    /* スマホのキーボード表示時、見えている範囲にパネルを合わせる */
+    /* スマホのキーボード表示時、見えている範囲いっぱいにパネルを広げる */
     var vv = window.visualViewport;
     function fitPanel() {
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
       if (!panel.hidden && keyboardOpen) {
+        panel.style.top = (vv.offsetTop + 8) + 'px';
         panel.style.height = Math.max(240, vv.height - 16) + 'px';
-        panel.style.bottom = (window.innerHeight - vv.height - vv.offsetTop + 8) + 'px';
+        panel.style.bottom = 'auto';
       } else {
+        panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
       }
@@ -360,6 +362,7 @@
       vv.addEventListener('scroll', fitPanel);
     }
 
+    input.addEventListener('focus', function () { window.setTimeout(fitPanel, 350); });
     fab.addEventListener('click', function () { toggle(); });
     close.addEventListener('click', function () { toggle(false); });
     document.addEventListener('keydown', function (event) {
