@@ -85,12 +85,14 @@
   white-space: nowrap;
 }
 .yura-faq-close {
-  background: none;
+  background: #303a05;
   border: none;
-  color: inherit;
+  color: #f3f3ed;
+  border-radius: 50%;
   cursor: pointer;
-  min-width: 2.6em;
-  min-height: 2.6em;
+  width: 2.3em;
+  height: 2.3em;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,6 +143,9 @@
   background: #ffffff;
   border: 1px solid rgba(48, 58, 5, 0.25);
   border-top-left-radius: 0.2em;
+}
+.yura-faq-bubble strong {
+  font-weight: 700;
 }
 .yura-faq-row.is-user .yura-faq-bubble {
   background: #303a05;
@@ -222,10 +227,16 @@
   cursor: pointer;
 }
 .yura-faq-note {
-  padding: 0 0.9em 0.6em;
+  padding: 0.35em 0.9em 0.6em;
   background: #ffffff;
-  opacity: 0.75;
   letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.yura-faq-note-text {
+  flex: 1;
+  opacity: 0.75;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -299,8 +310,8 @@
     right: 0.6rem;
     width: auto;
     bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
-    height: 85vh;
-    height: 85dvh;
+    height: 95vh;
+    height: 95dvh;
   }
   .yura-faq-fab {
     right: 0.85rem;
