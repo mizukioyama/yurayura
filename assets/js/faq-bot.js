@@ -166,11 +166,13 @@
     close.setAttribute('aria-label', '質問ボットを閉じる');
     note.appendChild(close);
 
+    var filler = el('div', 'yura-faq-filler');
     panel.appendChild(head);
     panel.appendChild(messages);
     panel.appendChild(chips);
     panel.appendChild(form);
     panel.appendChild(note);
+    panel.appendChild(filler);
     document.body.appendChild(fab);
     document.body.appendChild(panel);
 
@@ -348,13 +350,16 @@
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
       if (!panel.hidden && keyboardOpen) {
+        /* 見える範囲いっぱいに広げ、下部は延長部でキーボードとの隙間を埋める */
         panel.style.top = (vv.offsetTop + 8) + 'px';
-        panel.style.height = Math.max(240, vv.height - 16) + 'px';
+        panel.style.height = Math.max(240, vv.height - 16 + 64) + 'px';
         panel.style.bottom = 'auto';
+        filler.style.height = '64px';
       } else {
         panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
+        filler.style.height = '';
       }
     }
     if (vv) {
