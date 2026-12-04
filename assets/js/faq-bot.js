@@ -304,6 +304,7 @@
     }
 
     function toggle(open) {
+      window.setTimeout(fitPanel, 60);
       var willOpen = typeof open === 'boolean' ? open : panel.hidden;
       panel.hidden = !willOpen;
       fab.setAttribute('aria-expanded', String(willOpen));
@@ -321,6 +322,24 @@
     }
 
     restoreHistory();
+
+    /* スマホのキーボード表示時、見えている範囲にパネルを合わせる */
+    var vv = window.visualViewport;
+    function fitPanel() {
+      if (!vv) return;
+      var keyboardOpen = window.innerHeight - vv.height > 80;
+      if (!panel.hidden && keyboardOpen) {
+        panel.style.height = Math.max(240, vv.height - 16) + 'px';
+        panel.style.bottom = (window.innerHeight - vv.height - vv.offsetTop + 8) + 'px';
+      } else {
+        panel.style.height = '';
+        panel.style.bottom = '';
+      }
+    }
+    if (vv) {
+      vv.addEventListener('resize', fitPanel);
+      vv.addEventListener('scroll', fitPanel);
+    }
 
     fab.addEventListener('click', function () { toggle(); });
     close.addEventListener('click', function () { toggle(false); });
