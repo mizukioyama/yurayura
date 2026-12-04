@@ -4,8 +4,8 @@
 .yura-faq-fab {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
-  z-index: 999;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 100000;
   width: 3.5em;
   height: 3.5em;
   border-radius: 50%;
@@ -35,10 +35,11 @@
 .yura-faq-panel {
   position: fixed;
   right: 1rem;
-  bottom: 5.25rem;
-  z-index: 999;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 100000;
   width: min(92vw, 22.5em);
-  height: min(32.5em, 76vh);
+  height: min(32.5em, calc(100vh - 7rem));
+  height: min(32.5em, calc(100dvh - 7rem));
   background: #f3f3ed;
   color: #303a05;
   border: 1px solid rgba(48, 58, 5, 0.35);
@@ -68,14 +69,20 @@
 .yura-faq-head-sub {
   opacity: 0.85;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 .yura-faq-close {
   background: none;
   border: none;
   color: inherit;
   cursor: pointer;
-  padding: 0.15em 0.3em;
+  min-width: 2.6em;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
+  flex: none;
 }
 
 .yura-faq-messages {
@@ -150,7 +157,7 @@
   background: #ffffff;
   color: #303a05;
   border-radius: 999px;
-  padding: 0.3em 0.85em;
+  padding: 0.25em 0.75em;
   cursor: pointer;
   line-height: 1.5;
 }
@@ -247,5 +254,26 @@
   .yura-faq-seg,
   .yura-faq-dot {
     animation: none;
+  }
+}
+
+.yura-faq-panel,
+.yura-faq-panel * {
+  box-sizing: border-box;
+}
+
+/* スマホでは画面幅いっぱいのシートにし、キーボードやブラウザのバーに隠れない高さにする */
+@media (max-width: 640px) {
+  .yura-faq-panel {
+    left: 0.6rem;
+    right: 0.6rem;
+    width: auto;
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    height: min(34em, calc(100vh - 5rem));
+    height: min(34em, calc(100dvh - 5rem));
+  }
+  .yura-faq-fab {
+    right: 0.85rem;
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
   }
 }
