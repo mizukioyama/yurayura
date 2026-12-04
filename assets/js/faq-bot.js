@@ -134,7 +134,7 @@
     var head = el('div', 'yura-faq-head');
     var headText = el('div');
     headText.appendChild(el('div', 'yura-faq-head-title', 'ゆらゆら 質問ボット'));
-    headText.appendChild(el('div', 'yura-faq-head-sub', 'よくある質問にお答えします'));
+    headText.appendChild(el('div', 'yura-faq-head-sub', '申込・参加の質問に答えます'));
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
@@ -166,6 +166,31 @@
     document.body.appendChild(panel);
 
     var greeted = false;
+
+    /* 会話履歴を同じタブの間だけ保持する（閉じても、ページを移動しても消えない） */
+    var HISTORY_KEY = 'yuraFaqHistory';
+    var history = [];
+    try {
+      history = JSON.parse(window.sessionStorage.getItem(HISTORY_KEY) || '[]');
+      if (!Array.isArray(history)) history = [];
+    } catch (e) {
+      history = [];
+    }
+    function saveHistory() {
+      try {
+        window.sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-40)));
+      } catch (e) { /* 保存できない環境では保持しない */ }
+    }
+    function restoreHistory() {
+      history.forEach(function (entry) {
+        if (entry.who === 'user') addMessage(entry.text, 'user');
+        else addMessage(entry.text, 'bot', entry.link || undefined);
+      });
+      if (history.length) {
+        greeted = true;
+        showChips();
+      }
+    }
 
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -265,12 +290,17 @@
       var value = (text || '').trim();
       if (!value) return;
       addMessage(value, 'user');
+      history.push({ who: 'user', text: value });
       var item = findAnswer(value);
       if (item) {
+        history.push({ who: 'bot', text: item.answer, link: item.link || null });
         addBotAnswer(item.answer, item.link);
       } else {
-        addBotAnswer(FALLBACK, { label: 'お問い合わせ', href: 'contact.html' });
+        var fallbackLink = { label: 'お問い合わせ', href: 'contact.html' };
+        history.push({ who: 'bot', text: FALLBACK, link: fallbackLink });
+        addBotAnswer(FALLBACK, fallbackLink);
       }
+      saveHistory();
     }
 
     function toggle(open) {
@@ -279,11 +309,18 @@
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen && !greeted) {
         greeted = true;
+        history.push({ who: 'bot', text: GREETING, link: null });
+        saveHistory();
         addBotAnswer(GREETING, null, { dots: false, delay: 300 });
         showChips();
       }
-      if (willOpen) input.focus();
+      if (willOpen) {
+        messages.scrollTop = messages.scrollHeight;
+        input.focus();
+      }
     }
+
+    restoreHistory();
 
     fab.addEventListener('click', function () { toggle(); });
     close.addEventListener('click', function () { toggle(false); });
