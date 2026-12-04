@@ -52,6 +52,19 @@
 .yura-faq-panel[hidden] {
   display: none;
 }
+.yura-faq-panel:not([hidden]) {
+  animation: yura-faq-open 0.28s ease both;
+}
+@keyframes yura-faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .yura-faq-head {
   background: #303a05;
@@ -88,6 +101,8 @@
 .yura-faq-messages {
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(48, 58, 5, 0.35) transparent;
   padding: 1em 0.9em;
   display: flex;
   flex-direction: column;
@@ -275,5 +290,22 @@
   .yura-faq-fab {
     right: 0.85rem;
     bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.yura-faq-messages::-webkit-scrollbar {
+  width: 0.3em;
+}
+.yura-faq-messages::-webkit-scrollbar-thumb {
+  background: rgba(48, 58, 5, 0.35);
+  border-radius: 999px;
+}
+.yura-faq-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yura-faq-panel:not([hidden]) {
+    animation: none;
   }
 }
