@@ -234,11 +234,6 @@
   align-items: center;
   gap: 0.6em;
 }
-.yura-faq-filler {
-  height: 0;
-  background: #ffffff;
-  flex: none;
-}
 .yura-faq-note-text {
   flex: 1;
   opacity: 0.75;

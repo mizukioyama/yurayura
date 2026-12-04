@@ -166,13 +166,11 @@
     close.setAttribute('aria-label', '質問ボットを閉じる');
     note.appendChild(close);
 
-    var filler = el('div', 'yura-faq-filler');
     panel.appendChild(head);
     panel.appendChild(messages);
     panel.appendChild(chips);
     panel.appendChild(form);
     panel.appendChild(note);
-    panel.appendChild(filler);
     document.body.appendChild(fab);
     document.body.appendChild(panel);
 
@@ -327,6 +325,7 @@
     function toggle(open) {
       window.setTimeout(fitPanel, 60);
       var willOpen = typeof open === 'boolean' ? open : panel.hidden;
+      if (vk) { try { vk.overlaysContent = willOpen; } catch (e) { /* 未対応環境では何もしない */ } }
       panel.hidden = !willOpen;
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen && !greeted) {
@@ -344,24 +343,33 @@
 
     restoreHistory();
 
-    /* スマホのキーボード表示時、見えている範囲いっぱいにパネルを広げる */
+    /* スマホのキーボード表示時、見えている範囲いっぱいにパネルを広げる。
+       仮想キーボードAPIが使える環境ではキーボードの正確な上端に合わせ、
+       使えない環境では visualViewport で近似する。 */
     var vv = window.visualViewport;
+    var vk = 'virtualKeyboard' in navigator ? navigator.virtualKeyboard : null;
     function fitPanel() {
+      if (panel.hidden) return;
+      if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
+        var topEdge = vv ? vv.offsetTop + 8 : 8;
+        panel.style.top = topEdge + 'px';
+        panel.style.height = Math.max(240, vk.boundingRect.top - topEdge - 8) + 'px';
+        panel.style.bottom = 'auto';
+        return;
+      }
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
-      if (!panel.hidden && keyboardOpen) {
-        /* 見える範囲いっぱいに広げ、下部は延長部でキーボードとの隙間を埋める */
+      if (keyboardOpen) {
         panel.style.top = (vv.offsetTop + 8) + 'px';
-        panel.style.height = Math.max(240, vv.height - 16 + 64) + 'px';
+        panel.style.height = Math.max(240, vv.height - 16) + 'px';
         panel.style.bottom = 'auto';
-        filler.style.height = '64px';
       } else {
         panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
-        filler.style.height = '';
       }
     }
+    if (vk) vk.addEventListener('geometrychange', fitPanel);
     if (vv) {
       vv.addEventListener('resize', fitPanel);
       vv.addEventListener('scroll', fitPanel);
