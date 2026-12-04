@@ -46,6 +46,7 @@
   /* User body scale; <=767px retains the existing independent 14.25px override. */
   --type-body-size: clamp(0.875rem, 0.85rem + 0.13vw, 1rem);
 
+
   /* Base H2 formula: 20–30px. The <=767px scale is independently overridden below. */
   --type-heading-2-size: clamp(20px, calc(16.5px + 0.66vw), 26px);
 
@@ -560,4 +561,10 @@ h1.fv__ttl {
 /* Keyboard bypass link uses the existing body role. */
 .skip-link {
   font-size: var(--type-body-size);
+}
+
+/* faq-bot.css: typography only; layout remains in the component stylesheet. */
+.yura-faq-panel {
+  /* 1px smaller than the inherited size (user request, 2026-12-05). */
+  font-size: calc(1em - 1px);
 }
