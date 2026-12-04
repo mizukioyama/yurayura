@@ -135,6 +135,7 @@
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;
+  box-shadow: 0 1px 2px rgba(48, 58, 5, 0.08);
 }
 .yura-faq-row.is-bot .yura-faq-bubble {
   background: #ffffff;
@@ -183,6 +184,7 @@
 
 .yura-faq-form {
   display: flex;
+  align-items: stretch;
   gap: 0.5em;
   padding: 0.7em 0.9em;
   border-top: 1px solid rgba(48, 58, 5, 0.25);
@@ -196,6 +198,19 @@
   padding: 0.45em 1em;
   background: #f3f3ed;
   color: #303a05;
+  outline: none;
+}
+.yura-faq-input:focus {
+  border-color: #303a05;
+  box-shadow: 0 0 0 3px rgba(48, 58, 5, 0.22);
+}
+.yura-faq-input:focus-visible {
+  outline: none;
+}
+.yura-faq-fab:focus-visible,
+.yura-faq-panel button:focus-visible {
+  outline: 2px solid rgba(48, 58, 5, 0.55);
+  outline-offset: 1px;
 }
 .yura-faq-send {
   flex: none;
