@@ -199,3 +199,53 @@
     transform: none;
   }
 }
+
+.yura-faq-seg {
+  animation: yura-faq-in 0.35s ease both;
+}
+@keyframes yura-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.yura-faq-typing {
+  display: inline-flex;
+  gap: 0.3em;
+  padding: 0.2em 0;
+}
+.yura-faq-dot {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: #303a05;
+  opacity: 0.35;
+  animation: yura-faq-dot 1s ease-in-out infinite;
+}
+.yura-faq-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.yura-faq-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes yura-faq-dot {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-0.15em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yura-faq-seg,
+  .yura-faq-dot {
+    animation: none;
+  }
+}
