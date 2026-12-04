@@ -1,0 +1,201 @@
+/* ゆらゆら FAQボット（試作を本サイトへ移植）
+   タイポグラフィ契約に従い、font-size は user-settings.css に委ね、本ファイルでは宣言しない。 */
+
+.yura-faq-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 999;
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 50%;
+  border: 1px solid #303a05;
+  background: #303a05;
+  color: #f3f3ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0.25em 1em rgba(48, 58, 5, 0.35);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.yura-faq-fab:hover {
+  transform: translateY(-2px);
+}
+.yura-faq-fab svg {
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yura-faq-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.25rem;
+  z-index: 999;
+  width: min(92vw, 22.5em);
+  height: min(32.5em, 76vh);
+  background: #f3f3ed;
+  color: #303a05;
+  border: 1px solid rgba(48, 58, 5, 0.35);
+  border-radius: 1em;
+  box-shadow: 0 0.75em 2.5em rgba(48, 58, 5, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.yura-faq-panel[hidden] {
+  display: none;
+}
+
+.yura-faq-head {
+  background: #303a05;
+  color: #f3f3ed;
+  padding: 0.8em 1em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.yura-faq-head-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.yura-faq-head-sub {
+  opacity: 0.85;
+  letter-spacing: 0.04em;
+}
+.yura-faq-close {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.15em 0.3em;
+  line-height: 1;
+}
+
+.yura-faq-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1em 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+.yura-faq-row {
+  display: flex;
+  gap: 0.5em;
+  align-items: flex-start;
+}
+.yura-faq-row.is-user {
+  justify-content: flex-end;
+}
+.yura-faq-avatar {
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 0.45em;
+  background: #303a05;
+  color: #f3f3ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.yura-faq-bubble {
+  max-width: 82%;
+  padding: 0.6em 0.8em;
+  border-radius: 0.8em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.yura-faq-row.is-bot .yura-faq-bubble {
+  background: #ffffff;
+  border: 1px solid rgba(48, 58, 5, 0.25);
+  border-top-left-radius: 0.2em;
+}
+.yura-faq-row.is-user .yura-faq-bubble {
+  background: #303a05;
+  color: #f3f3ed;
+  border-top-right-radius: 0.2em;
+}
+.yura-faq-link {
+  display: inline-block;
+  margin-top: 0.5em;
+  padding: 0.3em 0.9em;
+  border: 1px solid #303a05;
+  border-radius: 999px;
+  color: #303a05;
+  text-decoration: none;
+  background: #f3f3ed;
+}
+.yura-faq-link:hover {
+  background: #303a05;
+  color: #f3f3ed;
+}
+
+.yura-faq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  padding: 0 0.9em 0.7em;
+}
+.yura-faq-chip {
+  border: 1px solid rgba(48, 58, 5, 0.55);
+  background: #ffffff;
+  color: #303a05;
+  border-radius: 999px;
+  padding: 0.3em 0.85em;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.yura-faq-chip:hover {
+  background: #303a05;
+  color: #f3f3ed;
+}
+
+.yura-faq-form {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.7em 0.9em;
+  border-top: 1px solid rgba(48, 58, 5, 0.25);
+  background: #ffffff;
+}
+.yura-faq-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(48, 58, 5, 0.4);
+  border-radius: 999px;
+  padding: 0.45em 1em;
+  background: #f3f3ed;
+  color: #303a05;
+}
+.yura-faq-send {
+  flex: none;
+  border: 1px solid #303a05;
+  background: #303a05;
+  color: #f3f3ed;
+  border-radius: 999px;
+  padding: 0.45em 1.1em;
+  cursor: pointer;
+}
+.yura-faq-note {
+  padding: 0 0.9em 0.6em;
+  background: #ffffff;
+  opacity: 0.75;
+  letter-spacing: 0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yura-faq-fab {
+    transition: none;
+  }
+  .yura-faq-fab:hover {
+    transform: none;
+  }
+}
