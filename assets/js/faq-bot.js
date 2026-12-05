@@ -378,10 +378,10 @@
       if (panel.hidden) return;
       if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
         var topEdge = vv ? vv.offsetTop + 8 : 8;
-        /* Android Chrome では boundingRect.top の座標がずれる不具合があるため、
-           キーボードの高さから求めた上端と比べて、画面下に近い方を採用する。
+        /* Android Chrome では boundingRect.top の座標がずれる不具合があるため使わない
+           （実機測定：開き直し時に約28pxずれる）。上端は高さだけから求める。
            下端はキーボードの上端に密着させる（余白なし） */
-        var kbTop = Math.max(vk.boundingRect.top, window.innerHeight - vk.boundingRect.height);
+        var kbTop = window.innerHeight - vk.boundingRect.height;
         panel.style.top = topEdge + 'px';
         panel.style.height = Math.max(240, kbTop - topEdge) + 'px';
         panel.style.bottom = 'auto';
