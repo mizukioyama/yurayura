@@ -141,7 +141,7 @@
     fab.type = 'button';
     fab.setAttribute('aria-label', '質問ボットを開く');
     fab.setAttribute('aria-expanded', 'false');
-    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+    fab.innerHTML = '<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><defs><filter id="yura-fab-washi" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.19 0 0 0 0 0.23 0 0 0 0 0.02 0 0 0 0.16 0"/><feComposite operator="over" in2="SourceGraphic"/></filter><clipPath id="yura-fab-bub"><path d="M26 21 h44 a13 13 0 0 1 13 13 v16 a13 13 0 0 1 -13 13 H50 l-13 11 v-11 h-11 a13 13 0 0 1 -13 -13 V34 a13 13 0 0 1 13 -13 z"/></clipPath></defs><g clip-path="url(#yura-fab-bub)"><rect x="10" y="18" width="76" height="60" fill="#f3f3ed"/><rect x="10" y="18" width="76" height="60" fill="#303a05" filter="url(#yura-fab-washi)" opacity="0.55"/></g><path d="M35 41 q4 -5 8 0" fill="none" stroke="#303a05" stroke-width="3.2" stroke-linecap="round"/><path d="M53 41 q4 -5 8 0" fill="none" stroke="#303a05" stroke-width="3.2" stroke-linecap="round"/><path d="M39 50 q9 9 18 0" fill="none" stroke="#303a05" stroke-width="3.5" stroke-linecap="round"/></svg>';
 
     var panel = el('div', 'yura-faq-panel');
     panel.hidden = true;

@@ -23,13 +23,10 @@
   transform: translateY(-2px);
 }
 .yura-faq-fab svg {
-  width: 1.5em;
-  height: 1.5em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 2.3em;
+  height: 2.3em;
+  min-width: 2.3em;
+  flex: none;
 }
 
 /* キーボード表示中は下端をキーボードに密着させるため、下の角丸を外す */
