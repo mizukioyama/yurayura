@@ -387,6 +387,8 @@
         ' vvH=' + (vv ? n(vv.height) : '-') +
         ' vvT=' + (vv ? n(vv.offsetTop) : '-') +
         ' vkH=' + (vk && vk.boundingRect ? n(vk.boundingRect.height) : '-') +
+        ' sc=' + (vv ? n(vv.scale) : '-') +
+        ' sy=' + Math.round(window.scrollY) +
         ' rectB=' + n(r.bottom) +
         ' stT=' + (panel.style.top || '-') +
         ' stH=' + (panel.style.height || '-');
