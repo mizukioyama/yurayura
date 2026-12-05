@@ -379,24 +379,44 @@
       if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
         var topEdge = vv ? vv.offsetTop + 8 : 8;
         /* Android Chrome では boundingRect.top の座標がずれる不具合があるため、
-           キーボードの高さから求めた上端と比べて、画面下に近い方を採用する */
+           キーボードの高さから求めた上端と比べて、画面下に近い方を採用する。
+           下端はキーボードの上端に密着させる（余白なし） */
         var kbTop = Math.max(vk.boundingRect.top, window.innerHeight - vk.boundingRect.height);
         panel.style.top = topEdge + 'px';
-        panel.style.height = Math.max(240, kbTop - topEdge - 8) + 'px';
+        panel.style.height = Math.max(240, kbTop - topEdge) + 'px';
         panel.style.bottom = 'auto';
+        panel.classList.add('yura-faq-kb');
         return;
       }
+      panel.classList.remove('yura-faq-kb');
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
       if (keyboardOpen) {
         panel.style.top = (vv.offsetTop + 8) + 'px';
-        panel.style.height = Math.max(240, vv.height - 16) + 'px';
+        panel.style.height = Math.max(240, vv.height - 8) + 'px';
         panel.style.bottom = 'auto';
+        panel.classList.add('yura-faq-kb');
       } else {
         panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
       }
+    }
+    /* キーボードの開閉はイベントの届くタイミングが一定しないため、
+       入力欄にフォーカスがある間は毎フレーム合わせ直して追随させる */
+    var kbLoop = 0;
+    function startKbLoop() {
+      if (kbLoop) return;
+      var tick = function () {
+        fitPanel();
+        if (document.activeElement === input && !panel.hidden) {
+          kbLoop = window.requestAnimationFrame(tick);
+        } else {
+          kbLoop = 0;
+          fitPanel();
+        }
+      };
+      kbLoop = window.requestAnimationFrame(tick);
     }
     if (vk) vk.addEventListener('geometrychange', fitPanel);
     if (vv) {
@@ -404,7 +424,8 @@
       vv.addEventListener('scroll', fitPanel);
     }
 
-    input.addEventListener('focus', function () { window.setTimeout(fitPanel, 350); });
+    input.addEventListener('focus', function () { startKbLoop(); window.setTimeout(fitPanel, 350); });
+    input.addEventListener('blur', function () { window.setTimeout(fitPanel, 60); });
     fab.addEventListener('click', function () { toggle(); });
     close.addEventListener('click', function () { toggle(false); });
     document.addEventListener('keydown', function (event) {
