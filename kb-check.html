@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>キーボード測定（仮）</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 12px; background: #f3f3ed; color: #222; }
+  h1 { font-size: 17px; margin: 4px 0 8px; }
+  p { font-size: 14px; line-height: 1.6; margin: 4px 0; }
+  #now { position: sticky; top: 0; background: #303a05; color: #f3f3ed; padding: 8px 10px;
+         font-family: monospace; font-size: 13px; white-space: pre-wrap; border-radius: 6px; }
+  #log { font-family: monospace; font-size: 12.5px; line-height: 1.5; padding: 8px 4px 120px; }
+  #log div { border-bottom: 1px solid #ccc; padding: 3px 0; white-space: pre-wrap; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #999;
+         padding: 10px; display: flex; gap: 8px; }
+  #bar input { flex: 1; font-size: 16px; padding: 10px; }
+  #bar button { font-size: 15px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<h1>キーボード測定ページ（仮設）</h1>
+<p>手順：①下の入力欄をタップしてキーボードを開く → ②キーボードを閉じる → ③もう一度入力欄をタップして開く → ④この画面のスクリーンショットを撮る。</p>
+<div id="now">読み込み中…</div>
+<div id="log"></div>
+<div id="bar">
+  <input id="inp" type="text" placeholder="ここをタップ">
+  <button id="btn" type="button">閉じる</button>
+</div>
+<script>
+  var vk = ('virtualKeyboard' in navigator) ? navigator.virtualKeyboard : null;
+  var vv = window.visualViewport || null;
+  var nowEl = document.getElementById('now');
+  var logEl = document.getElementById('log');
+  var inp = document.getElementById('inp');
+  var entries = 0;
+  var lastKey = '';
+
+  function snap() {
+    var r = vk ? vk.boundingRect : null;
+    return {
+      vkTop: r ? Math.round(r.top) : '-',
+      vkH: r ? Math.round(r.height) : '-',
+      vvH: vv ? Math.round(vv.height) : '-',
+      vvTop: vv ? Math.round(vv.offsetTop) : '-',
+      inH: window.innerHeight,
+      overlay: vk ? String(vk.overlaysContent) : '-'
+    };
+  }
+  function fmt(s) {
+    return 'vk.top=' + s.vkTop + ' vk.h=' + s.vkH + '\nvv.h=' + s.vvH + ' vv.top=' + s.vvTop + ' innerH=' + s.inH + ' overlay=' + s.overlay;
+  }
+  function show() { nowEl.textContent = fmt(snap()); }
+  function log(label) {
+    var s = snap();
+    var key = label + '|' + s.vkTop + '|' + s.vkH + '|' + s.vvH + '|' + s.vvTop + '|' + s.inH;
+    show();
+    if (key === lastKey) return;
+    lastKey = key;
+    entries += 1;
+    var d = document.createElement('div');
+    d.textContent = '#' + entries + ' ' + label + '\n' + fmt(s);
+    logEl.insertBefore(d, logEl.firstChild);
+    while (logEl.children.length > 16) logEl.removeChild(logEl.lastChild);
+  }
+  function arm() { if (vk) { try { vk.overlaysContent = true; } catch (e) {} } }
+
+  arm();
+  log('load');
+  if (vk) vk.addEventListener('geometrychange', function () { log('geometrychange'); });
+  if (vv) {
+    vv.addEventListener('resize', function () { log('vv-resize'); });
+    vv.addEventListener('scroll', function () { log('vv-scroll'); });
+  }
+  window.addEventListener('resize', function () { log('win-resize'); });
+  inp.addEventListener('focus', function () { arm(); log('focus'); });
+  inp.addEventListener('blur', function () { log('blur'); });
+  document.getElementById('btn').addEventListener('click', function () { inp.blur(); log('button'); });
+  window.setInterval(function () { log('poll'); }, 500);
+</script>
+</body>
+</html>
