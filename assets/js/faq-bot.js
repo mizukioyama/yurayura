@@ -173,8 +173,7 @@
     form.appendChild(send);
 
     var note = el('div', 'yura-faq-note');
-    var noteText = el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。');
-    note.appendChild(noteText);
+    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
@@ -378,51 +377,39 @@
     restoreHistory();
 
     /* スマホのキーボード表示時、見えている範囲いっぱいにパネルを広げる。
-       仮想キーボードAPIの boundingRect は、実機では実際のキーボードより
-       小さく返る（Chromeの付属バーの分が数えられない）ため使わない。
-       ブラウザが見せている範囲（visualViewport）だけに合わせると、
+       合わせ先はレイアウトの高さ（innerHeight）とする。全ページの
+       viewport 設定（interactive-widget=resizes-content）により、
+       キーボード表示時はレイアウト自体が見える範囲まで縮み、その下端が
        実機でもキーボードの上端に一致した（2026-12-05 実測）。
-       なお、この一致はブラウザが入力欄を見せるためにページを
-       スクロールさせた状態でのもの。スクロールを止めると見える範囲が
-       下へずれ、同じ計算でも余白が残ったため、スクロールは止めない。 */
+       仮想キーボードAPIの boundingRect は実機では実際のキーボードより
+       小さく返り、visualViewport の高さも実表示より小さく返るため、
+       どちらも合わせ先には使わない（判定には使う）。
+       baseInH はキーボードを閉じているときの innerHeight の最大値。 */
+    var baseInH = window.innerHeight;
     var vv = window.visualViewport;
-
-    /* 一時診断: ?diag=1 のときだけ注記欄に実測値を表示する（両APIの自然な値） */
-    var diag = /[?&]diag=1(?:&|$)/.test(window.location.search);
-    var vkInfo = 'virtualKeyboard' in navigator ? navigator.virtualKeyboard : null;
-    function renderDiag() {
-      if (!diag || panel.hidden) return;
-      var r = panel.getBoundingClientRect();
-      var t = 'inH=' + window.innerHeight +
-        ' vvH=' + (vv ? Math.round(vv.height * 10) / 10 : '-') +
-        ' vvT=' + (vv ? Math.round(vv.offsetTop * 10) / 10 : '-') +
-        ' vkH=' + (vkInfo && vkInfo.boundingRect ? vkInfo.boundingRect.height : '-') +
-        ' rectB=' + Math.round(r.bottom * 10) / 10 +
-        ' stH=' + panel.style.height;
-      if (noteText.textContent !== t) noteText.textContent = t;
-    }
-    if (diag) window.setInterval(renderDiag, 400);
 
     function fitPanel() {
       if (panel.hidden) return;
-      if (!vv) return;
-      var keyboardOpen = window.innerHeight - vv.height > 80;
-      if (keyboardOpen) {
+      if (window.innerHeight > baseInH) baseInH = window.innerHeight;
+      /* キーボード表示の判定: レイアウト自体が縮む方式（resizes-content）では
+         innerHeight の低下で、見える範囲だけが縮む方式では visualViewport
+         との差で判定する */
+      var contentKb = baseInH - window.innerHeight > 80;
+      var visualKb = !contentKb && vv && (window.innerHeight - vv.height > 80);
+      if (contentKb || visualKb) {
         /* キーボード表示中は余白ゼロ: 上端・左右とも画面端に密着させる */
+        var topEdge = vv ? vv.offsetTop : 0;
+        var h = contentKb ? window.innerHeight : vv.height;
         panel.style.left = '0px';
         panel.style.right = '0px';
-        panel.style.top = vv.offsetTop + 'px';
-        panel.style.height = Math.max(240, vv.height) + 'px';
+        panel.style.top = topEdge + 'px';
+        panel.style.height = Math.max(240, h) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
-        /* 下端の実際の表示位置を測って、見えている範囲の下端に合わせ直す。
-           目標は見えている範囲の下端（offsetTop + height）。ページが
-           スクロールしていないと visualViewport が下へずれることがあり、
-           height だけを目標にすると、そのずれの分だけ短くなって余白が残る
-           （2026-12-05 実機で確認）。 */
-        var delta = (vv.offsetTop + vv.height) - panel.getBoundingClientRect().bottom;
+        /* 下端の実際の表示位置を測って、目標の下端に合わせ直す */
+        var delta = (topEdge + h) - panel.getBoundingClientRect().bottom;
         if (Math.abs(delta) > 1) {
-          panel.style.height = Math.max(240, vv.height + delta) + 'px';
+          panel.style.height = Math.max(240, h + delta) + 'px';
         }
       } else {
         panel.classList.remove('yura-faq-kb');
