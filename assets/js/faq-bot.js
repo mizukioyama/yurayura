@@ -92,8 +92,8 @@
   ];
 
   var FALLBACK = 'すみません、その質問へのお答えは用意していません。お問い合わせページか、InstagramのDMでご質問ください。';
-  var GREETING = 'こんにちは。ゆらゆら第2回（盛岡）のご案内です。申込・参加について気になることを入力するか、下のボタンから選んでください。';
-  var CHIPS = ['申込はいつまで？', '参加費はいくら？', '作品は何点まで？', 'パーティーについて', '会場はどこ？'];
+  var GREETING = 'こんにちは。ゆらゆら第2回（盛岡）のご案内です。申込・参加についてはもちろん、ゆらゆらの理念や過去の企画についてもお答えします。気になることを入力するか、下のボタンから選んでください。';
+  var CHIPS = ['申込はいつまで？', '参加費はいくら？', '作品は何点まで？', 'パーティーについて', '会場はどこ？', 'ゆらゆらとは？', '理念について', '過去の企画', '主催者について'];
 
   function normalize(text) {
     return (text || '').replace(/[\s　、。・？?！!「」『』（）()]/g, '');
@@ -151,7 +151,7 @@
     var head = el('div', 'yura-faq-head');
     var headText = el('div');
     headText.appendChild(el('div', 'yura-faq-head-title', 'ゆらゆら 質問ボット'));
-    headText.appendChild(el('div', 'yura-faq-head-sub', '申込・参加の質問に答えます'));
+    headText.appendChild(el('div', 'yura-faq-head-sub', 'ゆらゆらや申込・参加の質問に答えます'));
     head.appendChild(headText);
     var clear = el('button', 'yura-faq-clear', 'クリア');
     clear.type = 'button';
