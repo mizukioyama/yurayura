@@ -160,7 +160,7 @@
     form.appendChild(send);
 
     var note = el('div', 'yura-faq-note');
-    note.appendChild(el('span', 'yura-faq-note-text', '自動応答です。用意した回答から選んで表示します。'));
+    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
