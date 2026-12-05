@@ -173,8 +173,7 @@
     form.appendChild(send);
 
     var note = el('div', 'yura-faq-note');
-    var noteText = el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。');
-    note.appendChild(noteText);
+    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
@@ -213,7 +212,7 @@
       saveHistory();
       addBotAnswer(GREETING, null, { dots: false, delay: 300 });
       showChips();
-      input.focus();
+      input.focus({ preventScroll: true });
     }
     clear.addEventListener('click', clearHistory);
 
@@ -352,7 +351,6 @@
     function toggle(open) {
       window.setTimeout(fitPanel, 60);
       var willOpen = typeof open === 'boolean' ? open : panel.hidden;
-      if (vk) { try { vk.overlaysContent = willOpen; } catch (e) { /* 未対応環境では何もしない */ } }
       panel.hidden = !willOpen;
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen && !greeted) {
@@ -364,83 +362,38 @@
       }
       if (willOpen) {
         messages.scrollTop = messages.scrollHeight;
-        input.focus();
+        input.focus({ preventScroll: true });
       }
     }
 
     restoreHistory();
 
     /* スマホのキーボード表示時、見えている範囲いっぱいにパネルを広げる。
-       仮想キーボードAPIが使える環境ではキーボードの正確な上端に合わせ、
-       使えない環境では visualViewport で近似する。 */
+       仮想キーボードAPIの boundingRect は、実機では実際のキーボードより
+       小さく返る（Chromeの付属バーの分が数えられない）ため使わない。
+       ブラウザが見せている範囲（visualViewport）だけに合わせると、
+       実機でもキーボードの上端に一致した（2026-12-05 実測）。 */
     var vv = window.visualViewport;
-    var vk = 'virtualKeyboard' in navigator ? navigator.virtualKeyboard : null;
 
-    /* 一時診断: URLに ?diag=1 がある時だけ、注記欄に実測値を表示する */
-    var diag = /[?&]diag=1(?:&|$)/.test(window.location.search);
-    /* 一時診断2: ?diag=2 では仮想キーボードAPIを使わず、見える範囲の
-       高さ（visualViewport）だけで合わせる方式を試す */
-    if (/[?&]diag=2(?:&|$)/.test(window.location.search)) { vk = null; diag = true; }
-    function renderDiag() {
-      if (!diag) return;
-      var r = panel.getBoundingClientRect();
-      function n(x) { return Math.round(x * 10) / 10; }
-      noteText.textContent =
-        'inH=' + window.innerHeight +
-        ' vvH=' + (vv ? n(vv.height) : '-') +
-        ' vvT=' + (vv ? n(vv.offsetTop) : '-') +
-        ' vkH=' + (vk && vk.boundingRect ? n(vk.boundingRect.height) : '-') +
-        ' sc=' + (vv ? n(vv.scale) : '-') +
-        ' sy=' + Math.round(window.scrollY) +
-        ' rectB=' + n(r.bottom) +
-        ' stT=' + (panel.style.top || '-') +
-        ' stH=' + (panel.style.height || '-');
-    }
-    if (diag) window.setInterval(renderDiag, 400);
     function fitPanel() {
       if (panel.hidden) return;
-      if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
-        /* キーボード表示中は余白ゼロ: 上端・左右とも画面端に密着させる */
-        var topEdge = vv ? vv.offsetTop : 0;
-        panel.style.left = '0px';
-        panel.style.right = '0px';
-        /* Android Chrome では boundingRect.top の座標がずれる不具合があるため使わない
-           （実機測定：開き直し時に約28pxずれる）。上端は高さだけから求める。
-           下端はキーボードの上端に密着させる（余白なし） */
-        var kbTop = window.innerHeight - vk.boundingRect.height;
-        panel.style.top = topEdge + 'px';
-        panel.style.height = Math.max(240, kbTop - topEdge) + 'px';
-        panel.style.bottom = 'auto';
-        panel.classList.add('yura-faq-kb');
-        /* 実機では、開き直し時に innerHeight とキーボードの実際の位置が
-           ずれることがある（座標の基準が食い違う）。式の結果を信じ切らず、
-           パネル下端の実際の表示位置を測ってキーボード上端に合わせ直す。
-           下端の目標は「見えている範囲の高さ − キーボードの高さ」。 */
-        if (vv) {
-          var targetBottom = vv.height - vk.boundingRect.height;
-          var delta = targetBottom - panel.getBoundingClientRect().bottom;
-          if (Math.abs(delta) > 1) {
-            panel.style.height = Math.max(240, (kbTop - topEdge) + delta) + 'px';
-          }
-        }
-        return;
-      }
-      panel.classList.remove('yura-faq-kb');
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
       if (keyboardOpen) {
+        /* キーボード表示中は余白ゼロ: 上端・左右とも画面端に密着させる */
         panel.style.left = '0px';
         panel.style.right = '0px';
         panel.style.top = vv.offsetTop + 'px';
         panel.style.height = Math.max(240, vv.height) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
-        /* こちらも実測で下端を合わせ直す（目標は見えている範囲の下端） */
-        var fbDelta = vv.height - panel.getBoundingClientRect().bottom;
-        if (Math.abs(fbDelta) > 1) {
-          panel.style.height = Math.max(240, vv.height + fbDelta) + 'px';
+        /* 下端の実際の表示位置を測って、見えている範囲の下端に合わせ直す */
+        var delta = vv.height - panel.getBoundingClientRect().bottom;
+        if (Math.abs(delta) > 1) {
+          panel.style.height = Math.max(240, vv.height + delta) + 'px';
         }
       } else {
+        panel.classList.remove('yura-faq-kb');
         panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
@@ -464,7 +417,6 @@
       };
       kbLoop = window.requestAnimationFrame(tick);
     }
-    if (vk) vk.addEventListener('geometrychange', fitPanel);
     if (vv) {
       vv.addEventListener('resize', fitPanel);
       vv.addEventListener('scroll', fitPanel);
@@ -481,7 +433,7 @@
       event.preventDefault();
       ask(input.value);
       input.value = '';
-      input.focus();
+      input.focus({ preventScroll: true });
     });
   }
 
