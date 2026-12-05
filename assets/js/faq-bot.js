@@ -173,7 +173,8 @@
     form.appendChild(send);
 
     var note = el('div', 'yura-faq-note');
-    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
+    var noteText = el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。');
+    note.appendChild(noteText);
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
@@ -374,6 +375,23 @@
        使えない環境では visualViewport で近似する。 */
     var vv = window.visualViewport;
     var vk = 'virtualKeyboard' in navigator ? navigator.virtualKeyboard : null;
+
+    /* 一時診断: URLに ?diag=1 がある時だけ、注記欄に実測値を表示する */
+    var diag = /[?&]diag=1(?:&|$)/.test(window.location.search);
+    function renderDiag() {
+      if (!diag) return;
+      var r = panel.getBoundingClientRect();
+      function n(x) { return Math.round(x * 10) / 10; }
+      noteText.textContent =
+        'inH=' + window.innerHeight +
+        ' vvH=' + (vv ? n(vv.height) : '-') +
+        ' vvT=' + (vv ? n(vv.offsetTop) : '-') +
+        ' vkH=' + (vk && vk.boundingRect ? n(vk.boundingRect.height) : '-') +
+        ' rectB=' + n(r.bottom) +
+        ' stT=' + (panel.style.top || '-') +
+        ' stH=' + (panel.style.height || '-');
+    }
+    if (diag) window.setInterval(renderDiag, 400);
     function fitPanel() {
       if (panel.hidden) return;
       if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
