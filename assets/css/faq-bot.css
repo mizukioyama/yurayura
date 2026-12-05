@@ -186,7 +186,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45em;
-  padding: 0.7em 0.9em 0.2em;
+}
+.yura-faq-chips-note {
+  flex-basis: 100%;
+  opacity: 0.75;
 }
 .yura-faq-chip {
   border: 1px solid rgba(48, 58, 5, 0.55);

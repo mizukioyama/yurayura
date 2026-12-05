@@ -573,3 +573,8 @@ h1.fv__ttl {
   /* Note text one step smaller than the chat text (user request, 2026-12-05). */
   font-size: 0.85em;
 }
+
+.yura-faq-panel .yura-faq-chips-note {
+  /* Supplement line in the choices, same step smaller (user request, 2026-12-05). */
+  font-size: 0.85em;
+}
