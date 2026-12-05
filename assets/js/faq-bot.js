@@ -212,7 +212,7 @@
       saveHistory();
       addBotAnswer(GREETING, null, { dots: false, delay: 300 });
       showChips();
-      input.focus({ preventScroll: true });
+      input.focus();
     }
     clear.addEventListener('click', clearHistory);
 
@@ -348,10 +348,18 @@
       saveHistory();
     }
 
+    var pageScrollY = null;
     function toggle(open) {
       window.setTimeout(fitPanel, 60);
       var willOpen = typeof open === 'boolean' ? open : panel.hidden;
+      /* キーボード表示時にブラウザがページをスクロールさせることがあるため、
+         開く前の位置を覚えておき、閉じるときに戻す */
+      if (willOpen && pageScrollY === null) pageScrollY = window.scrollY;
       panel.hidden = !willOpen;
+      if (!willOpen && pageScrollY !== null) {
+        window.scrollTo(0, pageScrollY);
+        pageScrollY = null;
+      }
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen && !greeted) {
         greeted = true;
@@ -362,7 +370,7 @@
       }
       if (willOpen) {
         messages.scrollTop = messages.scrollHeight;
-        input.focus({ preventScroll: true });
+        input.focus();
       }
     }
 
@@ -372,7 +380,10 @@
        仮想キーボードAPIの boundingRect は、実機では実際のキーボードより
        小さく返る（Chromeの付属バーの分が数えられない）ため使わない。
        ブラウザが見せている範囲（visualViewport）だけに合わせると、
-       実機でもキーボードの上端に一致した（2026-12-05 実測）。 */
+       実機でもキーボードの上端に一致した（2026-12-05 実測）。
+       なお、この一致はブラウザが入力欄を見せるためにページを
+       スクロールさせた状態でのもの。スクロールを止めると見える範囲が
+       下へずれ、同じ計算でも余白が残ったため、スクロールは止めない。 */
     var vv = window.visualViewport;
 
     function fitPanel() {
@@ -437,7 +448,7 @@
       event.preventDefault();
       ask(input.value);
       input.value = '';
-      input.focus({ preventScroll: true });
+      input.focus();
     });
   }
 
