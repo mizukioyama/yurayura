@@ -386,6 +386,17 @@
         panel.style.height = Math.max(240, kbTop - topEdge) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
+        /* 実機では、開き直し時に innerHeight とキーボードの実際の位置が
+           ずれることがある（座標の基準が食い違う）。式の結果を信じ切らず、
+           パネル下端の実際の表示位置を測ってキーボード上端に合わせ直す。
+           下端の目標は「見えている範囲の高さ − キーボードの高さ」。 */
+        if (vv) {
+          var targetBottom = vv.height - vk.boundingRect.height;
+          var delta = targetBottom - panel.getBoundingClientRect().bottom;
+          if (Math.abs(delta) > 1) {
+            panel.style.height = Math.max(240, (kbTop - topEdge) + delta) + 'px';
+          }
+        }
         return;
       }
       panel.classList.remove('yura-faq-kb');
@@ -396,6 +407,11 @@
         panel.style.height = Math.max(240, vv.height - 8) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
+        /* こちらも実測で下端を合わせ直す（目標は見えている範囲の下端） */
+        var fbDelta = vv.height - panel.getBoundingClientRect().bottom;
+        if (Math.abs(fbDelta) > 1) {
+          panel.style.height = Math.max(240, (vv.height - 8) + fbDelta) + 'px';
+        }
       } else {
         panel.style.top = '';
         panel.style.height = '';
