@@ -568,3 +568,8 @@ h1.fv__ttl {
   /* 2px smaller than the inherited size (user request, 2026-12-05). */
   font-size: calc(1em - 2px);
 }
+
+.yura-faq-panel .yura-faq-note {
+  /* Note text one step smaller than the chat text (user request, 2026-12-05). */
+  font-size: 0.85em;
+}
