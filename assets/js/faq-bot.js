@@ -378,6 +378,9 @@
 
     /* 一時診断: URLに ?diag=1 がある時だけ、注記欄に実測値を表示する */
     var diag = /[?&]diag=1(?:&|$)/.test(window.location.search);
+    /* 一時診断2: ?diag=2 では仮想キーボードAPIを使わず、見える範囲の
+       高さ（visualViewport）だけで合わせる方式を試す */
+    if (/[?&]diag=2(?:&|$)/.test(window.location.search)) { vk = null; diag = true; }
     function renderDiag() {
       if (!diag) return;
       var r = panel.getBoundingClientRect();
