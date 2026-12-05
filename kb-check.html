@@ -25,12 +25,13 @@
 </style>
 </head>
 <body>
-<h1>キーボード測定ページ（仮設）v2</h1>
-<p>手順：①下の入力欄をタップしてキーボードを開く → ②キーボードを閉じる → ③もう一度開く → ④キーボードの上端にどの色の線がぴったり重なるかを見て、スクリーンショットを撮る。</p>
+<h1>キーボード測定ページ（仮設）v3</h1>
+<p>手順：①下の入力欄をタップしてキーボードを開く → ②キーボードを閉じる → ③もう一度開く → ④<b>キーボードを開いたまま2秒待って</b>、キーボードの上端にどの色の線がぴったり重なるかを見て、スクリーンショットを撮る。</p>
 <p class="legend">■<span style="color:#e60000">赤</span>＝今の計算式（画面の高さ−キーボードの高さ）<br>
 ■<span style="color:#003ce6">青</span>＝別候補（見えている範囲の下端−キーボードの高さ）<br>
 ■<span style="color:#00a03c">緑</span>＝キーボードAPIが申告する上端</p>
 <div id="now">読み込み中…</div>
+<div id="sum" style="background:#fff;border:2px solid #303a05;border-radius:6px;padding:8px 10px;margin-top:8px;font-family:monospace;font-size:13px;white-space:pre-wrap;">確定値：まだありません</div>
 <div id="log"></div>
 <div id="m-red" class="marker"></div>
 <div id="m-blue" class="marker"></div>
@@ -95,16 +96,41 @@
   }
   function arm() { if (vk) { try { vk.overlaysContent = true; } catch (e) {} } }
 
+  var sumEl = document.getElementById('sum');
+  var latchTimer = 0;
+  var openSnap = null, closedSnap = null;
+  function candidates(s) {
+    if (typeof s.vkH !== 'number' || s.vkH <= 0) return '';
+    var red = s.inH - s.vkH;
+    var blue = (typeof s.vvH === 'number') ? (s.vvTop + s.vvH - s.vkH) : red;
+    return '\n候補の上端: 赤=' + red + ' 青=' + blue + ' 緑=' + s.vkTop;
+  }
+  function renderSum() {
+    var t = '■表示中（最新）\n' + (openSnap ? fmt(openSnap) + candidates(openSnap) : 'まだありません')
+          + '\n■閉じた（最新）\n' + (closedSnap ? fmt(closedSnap) : 'まだありません');
+    sumEl.textContent = t;
+  }
+  function latch() {
+    window.clearTimeout(latchTimer);
+    latchTimer = window.setTimeout(function () {
+      var s = snap();
+      if (vk && vk.boundingRect && vk.boundingRect.height > 0) { openSnap = s; }
+      else { closedSnap = s; }
+      renderSum();
+      log('latched');
+    }, 900);
+  }
+
   arm();
   log('load');
-  if (vk) vk.addEventListener('geometrychange', function () { log('geometrychange'); });
+  if (vk) vk.addEventListener('geometrychange', function () { log('geometrychange'); latch(); });
   if (vv) {
     vv.addEventListener('resize', function () { log('vv-resize'); });
     vv.addEventListener('scroll', function () { log('vv-scroll'); });
   }
   window.addEventListener('resize', function () { log('win-resize'); });
-  inp.addEventListener('focus', function () { arm(); log('focus'); });
-  inp.addEventListener('blur', function () { log('blur'); });
+  inp.addEventListener('focus', function () { arm(); log('focus'); latch(); });
+  inp.addEventListener('blur', function () { log('blur'); latch(); });
   document.getElementById('btn').addEventListener('click', function () { inp.blur(); log('button'); });
   window.setInterval(function () { log('poll'); }, 250);
 </script>
