@@ -151,7 +151,7 @@
     var head = el('div', 'yura-faq-head');
     var headText = el('div');
     headText.appendChild(el('div', 'yura-faq-head-title', 'ゆらゆら 質問ボット'));
-    headText.appendChild(el('div', 'yura-faq-head-sub', 'ゆらゆらや申込・参加の質問に答えます'));
+    headText.appendChild(el('div', 'yura-faq-head-sub', 'ゆらゆらの理念や申込などの質問に答えます。'));
     head.appendChild(headText);
     var clear = el('button', 'yura-faq-clear', 'クリア');
     clear.type = 'button';
