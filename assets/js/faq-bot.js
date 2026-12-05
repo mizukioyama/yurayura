@@ -378,8 +378,11 @@
       if (panel.hidden) return;
       if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
         var topEdge = vv ? vv.offsetTop + 8 : 8;
+        /* Android Chrome では boundingRect.top の座標がずれる不具合があるため、
+           キーボードの高さから求めた上端と比べて、画面下に近い方を採用する */
+        var kbTop = Math.max(vk.boundingRect.top, window.innerHeight - vk.boundingRect.height);
         panel.style.top = topEdge + 'px';
-        panel.style.height = Math.max(240, vk.boundingRect.top - topEdge - 8) + 'px';
+        panel.style.height = Math.max(240, kbTop - topEdge - 8) + 'px';
         panel.style.bottom = 'auto';
         return;
       }
