@@ -14,16 +14,27 @@
   #log { font-family: monospace; font-size: 12.5px; line-height: 1.5; padding: 8px 4px 120px; }
   #log div { border-bottom: 1px solid #ccc; padding: 3px 0; white-space: pre-wrap; }
   #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #999;
-         padding: 10px; display: flex; gap: 8px; }
+         padding: 10px; display: flex; gap: 8px; z-index: 30; }
   #bar input { flex: 1; font-size: 16px; padding: 10px; }
   #bar button { font-size: 15px; padding: 10px 14px; }
+  .marker { position: fixed; left: 0; right: 0; height: 4px; z-index: 20; pointer-events: none; display: none; }
+  #m-red { background: rgba(230, 0, 0, 0.85); }
+  #m-blue { background: rgba(0, 60, 230, 0.85); }
+  #m-green { background: rgba(0, 160, 60, 0.85); }
+  .legend { font-size: 13.5px; line-height: 1.7; }
 </style>
 </head>
 <body>
-<h1>キーボード測定ページ（仮設）</h1>
-<p>手順：①下の入力欄をタップしてキーボードを開く → ②キーボードを閉じる → ③もう一度入力欄をタップして開く → ④この画面のスクリーンショットを撮る。</p>
+<h1>キーボード測定ページ（仮設）v2</h1>
+<p>手順：①下の入力欄をタップしてキーボードを開く → ②キーボードを閉じる → ③もう一度開く → ④キーボードの上端にどの色の線がぴったり重なるかを見て、スクリーンショットを撮る。</p>
+<p class="legend">■<span style="color:#e60000">赤</span>＝今の計算式（画面の高さ−キーボードの高さ）<br>
+■<span style="color:#003ce6">青</span>＝別候補（見えている範囲の下端−キーボードの高さ）<br>
+■<span style="color:#00a03c">緑</span>＝キーボードAPIが申告する上端</p>
 <div id="now">読み込み中…</div>
 <div id="log"></div>
+<div id="m-red" class="marker"></div>
+<div id="m-blue" class="marker"></div>
+<div id="m-green" class="marker"></div>
 <div id="bar">
   <input id="inp" type="text" placeholder="ここをタップ">
   <button id="btn" type="button">閉じる</button>
@@ -34,6 +45,9 @@
   var nowEl = document.getElementById('now');
   var logEl = document.getElementById('log');
   var inp = document.getElementById('inp');
+  var mRed = document.getElementById('m-red');
+  var mBlue = document.getElementById('m-blue');
+  var mGreen = document.getElementById('m-green');
   var entries = 0;
   var lastKey = '';
 
@@ -44,18 +58,33 @@
       vkH: r ? Math.round(r.height) : '-',
       vvH: vv ? Math.round(vv.height) : '-',
       vvTop: vv ? Math.round(vv.offsetTop) : '-',
+      vvScale: vv ? String(Math.round(vv.scale * 100) / 100) : '-',
       inH: window.innerHeight,
+      scrH: window.screen ? window.screen.height : '-',
       overlay: vk ? String(vk.overlaysContent) : '-'
     };
   }
   function fmt(s) {
-    return 'vk.top=' + s.vkTop + ' vk.h=' + s.vkH + '\nvv.h=' + s.vvH + ' vv.top=' + s.vvTop + ' innerH=' + s.inH + ' overlay=' + s.overlay;
+    return 'vk.top=' + s.vkTop + ' vk.h=' + s.vkH + '\nvv.h=' + s.vvH + ' vv.top=' + s.vvTop + ' scale=' + s.vvScale + '\ninnerH=' + s.inH + ' screen.h=' + s.scrH + ' overlay=' + s.overlay;
   }
   function show() { nowEl.textContent = fmt(snap()); }
+  function placeMarkers() {
+    var r = vk ? vk.boundingRect : null;
+    if (!r || r.height <= 0) {
+      mRed.style.display = 'none'; mBlue.style.display = 'none'; mGreen.style.display = 'none';
+      return;
+    }
+    var red = window.innerHeight - r.height;
+    var blue = vv ? (vv.offsetTop + vv.height - r.height) : red;
+    mRed.style.display = 'block'; mRed.style.top = (red - 2) + 'px';
+    mBlue.style.display = 'block'; mBlue.style.top = (blue - 2) + 'px';
+    mGreen.style.display = 'block'; mGreen.style.top = (r.top - 2) + 'px';
+  }
   function log(label) {
     var s = snap();
     var key = label + '|' + s.vkTop + '|' + s.vkH + '|' + s.vvH + '|' + s.vvTop + '|' + s.inH;
     show();
+    placeMarkers();
     if (key === lastKey) return;
     lastKey = key;
     entries += 1;
@@ -77,7 +106,7 @@
   inp.addEventListener('focus', function () { arm(); log('focus'); });
   inp.addEventListener('blur', function () { log('blur'); });
   document.getElementById('btn').addEventListener('click', function () { inp.blur(); log('button'); });
-  window.setInterval(function () { log('poll'); }, 500);
+  window.setInterval(function () { log('poll'); }, 250);
 </script>
 </body>
 </html>
