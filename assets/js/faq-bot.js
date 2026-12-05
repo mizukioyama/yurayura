@@ -387,8 +387,12 @@
         panel.style.height = Math.max(240, vv.height) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
-        /* 下端の実際の表示位置を測って、見えている範囲の下端に合わせ直す */
-        var delta = vv.height - panel.getBoundingClientRect().bottom;
+        /* 下端の実際の表示位置を測って、見えている範囲の下端に合わせ直す。
+           目標は見えている範囲の下端（offsetTop + height）。ページが
+           スクロールしていないと visualViewport が下へずれることがあり、
+           height だけを目標にすると、そのずれの分だけ短くなって余白が残る
+           （2026-12-05 実機で確認）。 */
+        var delta = (vv.offsetTop + vv.height) - panel.getBoundingClientRect().bottom;
         if (Math.abs(delta) > 1) {
           panel.style.height = Math.max(240, vv.height + delta) + 'px';
         }
