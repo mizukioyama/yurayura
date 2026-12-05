@@ -181,7 +181,6 @@
 
     panel.appendChild(head);
     panel.appendChild(messages);
-    panel.appendChild(chips);
     panel.appendChild(form);
     panel.appendChild(note);
     document.body.appendChild(fab);
@@ -322,6 +321,8 @@
     }
 
     function showChips() {
+      /* 選択肢はチャットの中に置き、常に会話の末尾に来るようにする */
+      messages.appendChild(chips);
       chips.textContent = '';
       CHIPS.forEach(function (label) {
         var chip = el('button', 'yura-faq-chip', label);
@@ -329,6 +330,23 @@
         chip.addEventListener('click', function () { ask(label); });
         chips.appendChild(chip);
       });
+      var other = el('button', 'yura-faq-chip', 'その他');
+      other.type = 'button';
+      other.addEventListener('click', askOther);
+      chips.appendChild(other);
+      chips.appendChild(el('div', 'yura-faq-chips-note', '単語を入力してください'));
+    }
+
+    /* 「その他」: 選択肢にない質問は、単語を入力してもらう */
+    function askOther() {
+      addMessage('その他', 'user');
+      history.push({ who: 'user', text: 'その他' });
+      var text = '単語を入力して質問してください。';
+      history.push({ who: 'bot', text: text, link: null });
+      addBotAnswer(text, null);
+      saveHistory();
+      showChips();
+      input.focus();
     }
 
     function ask(text) {
@@ -346,6 +364,7 @@
         addBotAnswer(FALLBACK, fallbackLink);
       }
       saveHistory();
+      showChips();
     }
 
     var pageScrollY = null;
