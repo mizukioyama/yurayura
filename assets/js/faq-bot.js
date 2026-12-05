@@ -144,6 +144,10 @@
     headText.appendChild(el('div', 'yura-faq-head-title', 'ゆらゆら 質問ボット'));
     headText.appendChild(el('div', 'yura-faq-head-sub', '申込・参加の質問に答えます'));
     head.appendChild(headText);
+    var clear = el('button', 'yura-faq-clear', 'クリア');
+    clear.type = 'button';
+    clear.setAttribute('aria-label', '会話履歴をクリア');
+    head.appendChild(clear);
 
     var messages = el('div', 'yura-faq-messages');
     var chips = el('div', 'yura-faq-chips');
@@ -190,6 +194,19 @@
         window.sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-40)));
       } catch (e) { /* 保存できない環境では保持しない */ }
     }
+    function clearHistory() {
+      history = [];
+      saveHistory();
+      messages.innerHTML = '';
+      greeted = true;
+      history.push({ who: 'bot', text: GREETING, link: null });
+      saveHistory();
+      addBotAnswer(GREETING, null, { dots: false, delay: 300 });
+      showChips();
+      input.focus();
+    }
+    clear.addEventListener('click', clearHistory);
+
     function restoreHistory() {
       history.forEach(function (entry) {
         if (entry.who === 'user') addMessage(entry.text, 'user');
