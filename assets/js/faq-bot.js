@@ -173,7 +173,8 @@
     form.appendChild(send);
 
     var note = el('div', 'yura-faq-note');
-    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
+    var noteText = el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。');
+    note.appendChild(noteText);
     var close = el('button', 'yura-faq-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
@@ -385,6 +386,22 @@
        スクロールさせた状態でのもの。スクロールを止めると見える範囲が
        下へずれ、同じ計算でも余白が残ったため、スクロールは止めない。 */
     var vv = window.visualViewport;
+
+    /* 一時診断: ?diag=1 のときだけ注記欄に実測値を表示する（両APIの自然な値） */
+    var diag = /[?&]diag=1(?:&|$)/.test(window.location.search);
+    var vkInfo = 'virtualKeyboard' in navigator ? navigator.virtualKeyboard : null;
+    function renderDiag() {
+      if (!diag || panel.hidden) return;
+      var r = panel.getBoundingClientRect();
+      var t = 'inH=' + window.innerHeight +
+        ' vvH=' + (vv ? Math.round(vv.height * 10) / 10 : '-') +
+        ' vvT=' + (vv ? Math.round(vv.offsetTop * 10) / 10 : '-') +
+        ' vkH=' + (vkInfo && vkInfo.boundingRect ? vkInfo.boundingRect.height : '-') +
+        ' rectB=' + Math.round(r.bottom * 10) / 10 +
+        ' stH=' + panel.style.height;
+      if (noteText.textContent !== t) noteText.textContent = t;
+    }
+    if (diag) window.setInterval(renderDiag, 400);
 
     function fitPanel() {
       if (panel.hidden) return;
