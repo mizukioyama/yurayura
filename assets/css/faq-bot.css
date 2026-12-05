@@ -31,8 +31,7 @@
 
 /* キーボード表示中は下端をキーボードに密着させるため、下の角丸を外す */
 .yura-faq-panel.yura-faq-kb {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-radius: 0;
 }
 
 .yura-faq-panel {

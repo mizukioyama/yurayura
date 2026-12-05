@@ -377,7 +377,10 @@
     function fitPanel() {
       if (panel.hidden) return;
       if (vk && vk.boundingRect && vk.boundingRect.height > 0) {
-        var topEdge = vv ? vv.offsetTop + 8 : 8;
+        /* キーボード表示中は余白ゼロ: 上端・左右とも画面端に密着させる */
+        var topEdge = vv ? vv.offsetTop : 0;
+        panel.style.left = '0px';
+        panel.style.right = '0px';
         /* Android Chrome では boundingRect.top の座標がずれる不具合があるため使わない
            （実機測定：開き直し時に約28pxずれる）。上端は高さだけから求める。
            下端はキーボードの上端に密着させる（余白なし） */
@@ -403,19 +406,23 @@
       if (!vv) return;
       var keyboardOpen = window.innerHeight - vv.height > 80;
       if (keyboardOpen) {
-        panel.style.top = (vv.offsetTop + 8) + 'px';
-        panel.style.height = Math.max(240, vv.height - 8) + 'px';
+        panel.style.left = '0px';
+        panel.style.right = '0px';
+        panel.style.top = vv.offsetTop + 'px';
+        panel.style.height = Math.max(240, vv.height) + 'px';
         panel.style.bottom = 'auto';
         panel.classList.add('yura-faq-kb');
         /* こちらも実測で下端を合わせ直す（目標は見えている範囲の下端） */
         var fbDelta = vv.height - panel.getBoundingClientRect().bottom;
         if (Math.abs(fbDelta) > 1) {
-          panel.style.height = Math.max(240, (vv.height - 8) + fbDelta) + 'px';
+          panel.style.height = Math.max(240, vv.height + fbDelta) + 'px';
         }
       } else {
         panel.style.top = '';
         panel.style.height = '';
         panel.style.bottom = '';
+        panel.style.left = '';
+        panel.style.right = '';
       }
     }
     /* キーボードの開閉はイベントの届くタイミングが一定しないため、
