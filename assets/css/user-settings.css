@@ -565,8 +565,8 @@ h1.fv__ttl {
 
 /* faq-bot.css: typography only; layout remains in the component stylesheet. */
 .yura-faq-panel {
-  /* 2px smaller than the inherited size (user request, 2026-12-05). */
-  font-size: calc(1em - 2px);
+  /* 3px smaller than the inherited size (user request, 2026-12-05). */
+  font-size: calc(1em - 3px);
 }
 
 .yura-faq-panel .yura-faq-note {
