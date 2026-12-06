@@ -153,3 +153,33 @@
 .information-page .information-recruitment-note {
   width: 100%;
 }
+
+/* PC: the page nav becomes a side nav below the first view, on the
+   left, sliding in when the first section heading arrives. */
+@media (min-width: 1200px) {
+  .information-page .information-page-nav {
+    position: fixed;
+    top: calc(var(--site-header-size) + 120px);
+    left: calc(50% - 340px - 224px);
+    width: 200px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: 0;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-24px);
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+  }
+  .information-page .information-page-nav.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .information-page .information-page-nav { transition: none; }
+}

@@ -139,3 +139,37 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* PC: the index becomes a side nav below the first view, on the left,
+   sliding in when the first section heading arrives. The script keeps
+   the details element open in this mode and the summary is hidden. */
+@media (min-width: 1200px) {
+  .policy-page .policy-index {
+    position: fixed;
+    top: calc(var(--site-header-size) + 120px);
+    left: calc(50% - 340px - 224px);
+    width: 200px;
+    margin: 0;
+    border-block: 0;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-24px);
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+  }
+  .policy-page .policy-index.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .policy-page .policy-index summary { display: none; }
+  .policy-page .policy-index ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .policy-page .policy-index { transition: none; }
+}
