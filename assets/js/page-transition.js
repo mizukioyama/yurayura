@@ -1038,6 +1038,39 @@
 
   /* ------------------- Swap: history handling ------------------- */
 
+  // After a reload, re-apply the saved scroll position until the
+  // (still growing) page lets it stick. Gives up on the first
+  // scroll the visitor makes themselves.
+  let restoringScroll = false;
+  function restoreScrollOnLoad(targetY) {
+    const deadline = Date.now() + 3000;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      restoringScroll = false;
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchmove", cancel);
+      window.removeEventListener("keydown", cancel);
+      window.removeEventListener("load", attempt);
+    };
+    const cancel = () => finish();
+    const attempt = () => {
+      if (done) return;
+      window.scrollTo(0, targetY);
+      if (Math.abs(window.scrollY - targetY) <= 2 || Date.now() > deadline) {
+        finish();
+        return;
+      }
+      window.setTimeout(attempt, 100);
+    };
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchmove", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+    window.addEventListener("load", attempt);
+    attempt();
+  }
+
   function markCurrentEntry(scrollY) {
     try {
       const state = Object.assign({}, window.history.state, {
@@ -1054,18 +1087,37 @@
   window.addEventListener(
     "scroll",
     () => {
-      if (scrollSaveQueued || navigating) return;
+      if (scrollSaveQueued || navigating || restoringScroll) return;
       scrollSaveQueued = true;
       requestAnimationFrame(() => {
         scrollSaveQueued = false;
-        if (!navigating) markCurrentEntry(window.scrollY);
+        if (!navigating && !restoringScroll) markCurrentEntry(window.scrollY);
       });
     },
     { passive: true }
   );
 
   try {
-    markCurrentEntry(window.scrollY);
+    // A reload keeps this entry's saved scroll position in
+    // history.state, but nothing re-applies it on a fresh load —
+    // and the mark below would overwrite it with the top position.
+    // Restore it by hand; the browser's own restoration stays off
+    // for this entry from here on.
+    const navEntry = performance.getEntriesByType("navigation")[0];
+    const savedScrollY =
+      navEntry && navEntry.type === "reload" && !window.location.hash
+        ? (window.history.state && window.history.state.scrollY) || 0
+        : 0;
+    if (savedScrollY > 0) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      restoringScroll = true;
+      markCurrentEntry(savedScrollY);
+      restoreScrollOnLoad(savedScrollY);
+    } else {
+      markCurrentEntry(window.scrollY);
+    }
     // Seed the loaded-script set from this document.
     for (const script of document.querySelectorAll("script[src]")) {
       try {
