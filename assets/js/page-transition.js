@@ -1098,16 +1098,17 @@
   );
 
   try {
-    // A reload keeps this entry's saved scroll position in
-    // history.state, but nothing re-applies it on a fresh load —
-    // and the mark below would overwrite it with the top position.
-    // Restore it by hand; the browser's own restoration stays off
-    // for this entry from here on.
-    const navEntry = performance.getEntriesByType("navigation")[0];
-    const savedScrollY =
-      navEntry && navEntry.type === "reload" && !window.location.hash
-        ? (window.history.state && window.history.state.scrollY) || 0
-        : 0;
+    // A reload (or a browser-restored tab) keeps this entry's
+    // saved scroll position in history.state, but nothing
+    // re-applies it on a fresh load — and the mark below would
+    // overwrite it with the top position. A saved position only
+    // exists on entries this tab has actually scrolled, so its
+    // presence is the signal: restore it by hand, whatever the
+    // navigation type, and keep the browser's own restoration
+    // off for this entry from here on.
+    const savedScrollY = !window.location.hash
+      ? (window.history.state && window.history.state.scrollY) || 0
+      : 0;
     if (savedScrollY > 0) {
       if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
