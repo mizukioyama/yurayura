@@ -118,6 +118,14 @@
 
     function toggle(open) {
       var willOpen = typeof open === 'boolean' ? open : panel.hidden;
+      if (willOpen) {
+        var faqPanel = document.querySelector('.yura-faq-panel');
+        if (faqPanel && !faqPanel.hidden) {
+          faqPanel.hidden = true;
+          var faqFab = document.querySelector('.yura-faq-fab');
+          if (faqFab) faqFab.setAttribute('aria-expanded', 'false');
+        }
+      }
       panel.hidden = !willOpen;
       fab.setAttribute('aria-expanded', String(willOpen));
       if (willOpen) {
