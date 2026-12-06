@@ -361,7 +361,7 @@ function bindLiquidControls() {
   if (document.body.classList.contains("gallery-page")) return;
   // Transparent hit-area buttons must never receive the glass
   // styling (backdrop-filter, shadows, pseudo layers), on any page.
-  document.querySelectorAll("button:not(.js-menu):not(.faq-sub-question):not(.gallery-card__open)").forEach((control) => {
+  document.querySelectorAll("button:not(.js-menu):not(.faq-sub-question):not(.gallery-card__open):not(.yura-faq-fab):not(.yura-search-fab)").forEach((control) => {
     control.classList.add("liquid-control");
 
     if (control.classList.contains("gallery-filter")) {

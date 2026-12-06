@@ -9,19 +9,21 @@
   width: 4.25em;
   height: 4.25em;
   border-radius: 50%;
-  border: 1px solid #303a05;
-  background: #303a05;
-  color: #f3f3ed;
+  border: 1px solid rgba(48, 58, 5, 0.45);
+  background-color: #f3f3ed;
+  background-image:
+    linear-gradient(rgba(243, 243, 237, 0.62), rgba(243, 243, 237, 0.62)),
+    url("../img/participation/washi-grain.webp");
+  background-size: auto, 160px 160px;
+  color: #303a05;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 0.25em 1em rgba(48, 58, 5, 0.35);
+  box-shadow: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
-.yura-faq-fab:hover {
-  transform: translateY(-2px);
-}
+
 .yura-faq-fab svg {
   width: 2.8em;
   height: 2.8em;
@@ -357,6 +359,13 @@
 /* On pages with a page-nav bar (smartphone / tablet), the chat button
    sits inside the bar while the bar is shown. When the bar grows tall,
    it moves back above the bar instead. */
+/* On PC, the floating buttons (chat and search) sit about 100px
+   further left than the corner (user request, 2026-12-06). */
+@media (min-width: 1200px) {
+  .yura-faq-fab { right: calc(1rem + 100px); }
+  .yura-faq-panel { right: calc(1rem + 100px); }
+}
+
 body.has-side-nav .yura-faq-fab {
   transition: bottom .4s ease, transform .2s ease, opacity .2s ease;
 }
