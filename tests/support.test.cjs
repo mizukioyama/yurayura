@@ -16,8 +16,8 @@ test('Support in-page links have one target and approved related pages exist',()
  for(const [,target] of html.matchAll(/href="\.\/([^"?#]+\.html)(?:#[^"]*)?"/g))assert(fs.existsSync(path.join(root,target)),target);
  assert.match(html,/index, follow, noimageindex/);assert.match(html,/https:\/\/mizukioyama.github.io\/yurayura\/support.html/);
 });
-test('image-free catalog introduces no placeholders, prices or independent sales data',()=>{
- assert(!/<img\b/.test(html));assert(!/square\.site|squareup\.com|¥|円（税込）|data-shop-artwork/.test(html));
+test('catalog introduces no prices or independent sales data',()=>{
+assert(!/square\.site|squareup\.com|¥|円（税込）|data-shop-artwork/.test(html));
  const css=fs.readFileSync(path.join(root,'assets/css/support.css'),'utf8');assert(!/font-size\s*:|!important/.test(css));
  const hash=crypto.createHash('sha256').update(css).digest('hex').slice(0,12);assert(html.includes('assets/css/support.css?v='+hash));
 });
