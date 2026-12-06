@@ -105,7 +105,7 @@
   <link rel="stylesheet" href="./assets/css/page-transition.css?v=f4830c6695bc" />
     <script src="./assets/js/page-transition.js?v=86d0b3bd7626" defer></script>
   <script src="./assets/js/liquid-button.js?v=e436e98eab4c" defer></script>
-  <link rel="stylesheet" href="./assets/css/participation.css?v=5363985b19e6">
+  <link rel="stylesheet" href="./assets/css/participation.css?v=0f23f04d6e45">
   <script src="./assets/js/exhibition-state.js?v=bea3e26a4f98" defer></script>
   <script src="./assets/js/application-form.js?v=47a917bdd9d0" defer></script>
   <link rel="stylesheet" href="./assets/css/visual-shared.css?v=6d530bc4d6eb">
@@ -116,6 +116,7 @@
   <link rel="stylesheet" href="./assets/css/fv-animation.css?v=756c7bd0bf26" />
   <link rel="stylesheet" href="./assets/css/faq-bot.css?v=f27608da3d3a">
   <script src="./assets/js/faq-bot.js?v=11a5bedd01a2" defer></script>
+  <script src="./assets/js/support-nav.js?v=b36977c2b117" defer></script>
 </head>
 
 <body class="information-page participation-page participate-page">
@@ -145,7 +146,7 @@
     <div class="participation-editorial">
       <section class="path-section">
         <div class="path-inner path-prose">
-          <h2>第2回グループ展「ゆらゆら」</h2>
+          <h2 id="apply-intro-title">第2回グループ展「ゆらゆら」</h2>
           <p class="path-status" data-recruitment-status role="status" aria-live="polite">受付開始前です（受付停止中）</p>
           <h3>開催概要</h3>
           <p><!-- INFORMATION:PLANNING:START -->次回は2027年3月20日（土）〜28日（日）、岩手県盛岡市の Life Art Gallery auswahi で開催します。詳細はINFORMATIONをご確認ください。<!-- INFORMATION:PLANNING:END --></p>
@@ -184,6 +185,13 @@
             </div>
           </dl>
           <p>出展申し込みは、募集期間内に下記の申込フォームから受け付けます。展示点数・サイズは会場の壁面や配置条件を確認して調整するため、すべての作品の展示を保証するものではありません。</p>
+          <nav class="participation-index" aria-label="参加申込のページ内案内" data-side-nav data-side-nav-trigger="#apply-intro-title">
+            <a class="path-action" href="#venue-space-title">会場・展示スペース <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#apply-conditions">次回展示の開催別条件 <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#apply-policy">共通の参加方針 <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#apply-form">申込手続き <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#apply-related">関連ページ・お問い合わせ <span aria-hidden="true">↓</span></a>
+          </nav>
         </div>
       </section>
       <section class="path-section" aria-labelledby="venue-space-title">
@@ -216,7 +224,7 @@
           <a class="path-action top-reveal-pending top-reveal-visible" href="https://drive.google.com/drive/folders/1xi8Brz0nOUjE8ySRsGu8aRLUMIkpj7wG?usp=sharing" target="_blank" rel="noopener noreferrer">会場イメージ写真 ↗</a>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="apply-conditions">
         <div class="path-inner path-prose">
           <h2>次回展示の開催別条件</h2>
           <div class="participation-guide recruit-details">
@@ -249,14 +257,14 @@
           </div>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="apply-policy">
         <div class="path-inner path-prose">
           <h2>共通の参加方針</h2>
           <p>発送・保険、販売、支払い手順、キャンセル・返金の共通条件をご確認ください。</p><a class="path-action"
             href="./participate.html#common-participation-terms">共通の参加条件を見る ↗</a>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="apply-form">
         <div class="path-inner path-prose">
           <h2>申込手続き</h2>
           <div data-application>
@@ -307,7 +315,7 @@
           </div>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="apply-related">
         <div class="path-inner path-prose">
           <h2>関連ページ・お問い合わせ</h2>
           <nav aria-label="参加の参考情報"><a href="./concept.html"><b>展示コンセプト</b></a> ／ <a href="./profile.html"><b>主催者プロフィール</b></a> ／ <a
