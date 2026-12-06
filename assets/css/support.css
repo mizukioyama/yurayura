@@ -7,7 +7,6 @@
   gap: var(--space-3);
   margin-top: var(--space-6);
   border-top: 1px solid var(--path-rule);
-  border-right: 1px solid var(--path-rule);
 }
 .support-page .support-index a { justify-content: space-between; gap: 8px; }
 .support-page .support-index span { flex: none; }
@@ -114,16 +113,15 @@
   .support-page .support-index {
   position: fixed;
   left: 0;
-  right: auto;
-  width: max-content;
-  max-width: 100%;
+  right: 0;
   bottom: 0;
   z-index: 40;
   display: grid;
   grid-template-columns: repeat(3, auto);
+  justify-content: start;
   gap: 6px 12px;
   margin: 0;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 76px calc(8px + env(safe-area-inset-bottom)) 16px;
   background: var(--color-bg);
   border-top: 1px solid var(--path-rule);
   opacity: 0;
@@ -137,6 +135,7 @@
     transform: translateY(0);
     transition: transform .4s ease, opacity .4s ease;
   }
+  body.side-nav-fab-out .support-index { padding-right: 16px; }
   .support-page .support-index a { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; max-width: 11em; min-height: 42px; }
   .support-page .support-index a:nth-of-type(n+7) { display: none; }
 }

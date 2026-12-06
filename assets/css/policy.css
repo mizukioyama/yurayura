@@ -179,17 +179,14 @@
   .policy-page .policy-index {
   position: fixed;
   left: 0;
-  right: auto;
-  width: max-content;
-  max-width: 100%;
+  right: 0;
   bottom: 0;
   z-index: 40;
   display: block;
   margin: 0;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 76px calc(8px + env(safe-area-inset-bottom)) 16px;
   background: var(--color-bg);
   border-top: 1px solid var(--path-rule);
-  border-right: 1px solid var(--path-rule);
   opacity: 0;
   visibility: hidden;
   transform: translateY(100%);
@@ -201,10 +198,11 @@
     transform: translateY(0);
     transition: transform .4s ease, opacity .4s ease;
   }
+  body.side-nav-fab-out .policy-index { padding-right: 16px; }
   .policy-page .policy-index a { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; max-width: 11em; min-height: 42px; }
   .policy-page .policy-index li:nth-child(n+7) { display: none; }
   .policy-page .policy-index summary { display: none; }
-  .policy-page .policy-index ol { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 12px; padding: 0; }
+  .policy-page .policy-index ol { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 12px; padding: 0; }
   .policy-page .policy-index { border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

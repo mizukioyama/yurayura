@@ -95,7 +95,6 @@ nav.path-section {
 :is(.profile-page, .venues-page) .path-prose > h2:not(:first-child) {
   padding-top: var(--space-4);
   border-top: 1px solid var(--path-rule);
-  border-right: 1px solid var(--path-rule);
 }
 .path-prose a {
   color: inherit;
@@ -676,16 +675,15 @@ nav.path-section {
   .participation-page .participation-index {
   position: fixed;
   left: 0;
-  right: auto;
-  width: max-content;
-  max-width: 100%;
+  right: 0;
   bottom: 0;
   z-index: 40;
   display: grid;
   grid-template-columns: repeat(3, auto);
+  justify-content: start;
   gap: 6px 12px;
   margin: 0;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 76px calc(8px + env(safe-area-inset-bottom)) 16px;
   background: var(--color-bg);
   border-top: 1px solid var(--path-rule);
   opacity: 0;
@@ -702,6 +700,7 @@ nav.path-section {
   .participation-page .participation-index a { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; max-width: 11em; min-height: 42px; }
   .participation-page .participation-index a:nth-of-type(n+7) { display: none; }
   .participation-page .participation-index { border-top: 1px solid var(--path-rule); }
+  body.side-nav-fab-out .participation-index { padding-right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .participation-page .participation-index { transition: none; }

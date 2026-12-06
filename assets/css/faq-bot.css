@@ -355,12 +355,16 @@
 }
 
 /* On pages with a page-nav bar (smartphone / tablet), the chat button
-   sits above the bar while the bar is shown. */
+   sits inside the bar while the bar is shown. When the bar grows tall,
+   it moves back above the bar instead. */
 body.has-side-nav .yura-faq-fab {
   transition: bottom .4s ease, transform .2s ease, opacity .2s ease;
 }
 @media (max-width: 1199px) {
   body.side-nav-shown .yura-faq-fab {
+    bottom: calc((var(--bottom-nav-height, 69px) - 4.25em) / 2);
+  }
+  body.side-nav-shown.side-nav-fab-out .yura-faq-fab {
     bottom: calc(var(--bottom-nav-height, 69px) + 12px);
   }
 }

@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var ticking = false;
+  var fabOut = false;
 
   function update() {
     ticking = false;
@@ -23,13 +24,17 @@
       if (shown) {
         anyShown = true;
         if (window.innerWidth < 1200) {
-          document.body.style.setProperty("--bottom-nav-height", nav.offsetHeight + "px");
+          var navHeight = nav.offsetHeight;
+          document.body.style.setProperty("--bottom-nav-height", navHeight + "px");
+          if (!fabOut && navHeight > 132) fabOut = true;
+          if (fabOut && navHeight < 100) fabOut = false;
         }
       }
       nav.classList.toggle("is-shown", shown);
     });
     if (document.querySelector("[data-side-nav]")) document.body.classList.add("has-side-nav");
     document.body.classList.toggle("side-nav-shown", anyShown);
+    document.body.classList.toggle("side-nav-fab-out", anyShown && fabOut);
   }
 
   function requestUpdate() {
