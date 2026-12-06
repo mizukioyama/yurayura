@@ -105,7 +105,7 @@
   <link rel="stylesheet" href="./assets/css/page-transition.css?v=f4830c6695bc" />
     <script src="./assets/js/page-transition.js?v=86d0b3bd7626" defer></script>
   <script src="./assets/js/liquid-button.js?v=e436e98eab4c" defer></script>
-  <link rel="stylesheet" href="./assets/css/participation.css?v=5363985b19e6">
+  <link rel="stylesheet" href="./assets/css/participation.css?v=0f23f04d6e45">
   <link rel="stylesheet" href="./assets/css/visual-shared.css?v=6d530bc4d6eb">
   <script src="./assets/js/slide.js?v=1b3fb3d6179f" defer></script>
   <script src="./assets/js/participation-accordion.js?v=c9f0f1600257" defer></script>
@@ -114,6 +114,7 @@
   <link rel="stylesheet" href="./assets/css/fv-animation.css?v=756c7bd0bf26" />
   <link rel="stylesheet" href="./assets/css/faq-bot.css?v=f27608da3d3a">
   <script src="./assets/js/faq-bot.js?v=11a5bedd01a2" defer></script>
+  <script src="./assets/js/support-nav.js?v=b36977c2b117" defer></script>
 </head>
 
 <body class="information-page participation-page participate-page">
@@ -143,9 +144,17 @@
     <div class="participation-editorial">
       <section class="path-section">
         <div class="path-inner path-prose">
-          <h2>ゆらゆらへの参加について</h2>
+          <h2 id="participate-intro-title">ゆらゆらへの参加について</h2>
           <p>「ゆらゆら」は、多様な作品と人が出会うグループ展です。それぞれの表現と参加の目的、鑑賞する人の自由な感じ方を大切にしています。全国各地での継続開催を目指します。</p>
           <p><a class="path-action" href="./concept.html">展示コンセプトを見る ↗</a></p>
+          <nav class="participation-index" aria-label="参加案内のページ内案内" data-side-nav data-side-nav-trigger="#participate-intro-title">
+            <a class="path-action" href="#participation-basics">参加の基本方針 <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#participation-works">作品について <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#common-participation-terms">共通の参加条件 <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#participation-flow">参加までの流れ <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#participation-faq">よくある質問 <span aria-hidden="true">↓</span></a>
+            <a class="path-action" href="#participation-recruitment">開催別の募集要項・参加申込 <span aria-hidden="true">↓</span></a>
+          </nav>
         </div>
       </section>
       <section class="path-section" aria-label="現在の募集状況">
@@ -153,7 +162,7 @@
           <p><strong>現在の募集状況</strong>：<span data-recruitment-status>受付開始前です（受付停止中）</span>。第2回の受付期間は2026年11月28日 11:00〜2027年1月15日 20:00（日本時間・JST）です。申込方法は<a href="./apply.html">開催別の募集要項・参加申込</a>をご確認ください。このページは、参加の基本方針と条件をまとめた案内です。</p>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="participation-basics">
         <div class="path-inner path-prose">
           <h2>参加の基本方針</h2>
           <div class="path-grid participation-basics">
@@ -184,7 +193,7 @@
           </div>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="participation-works">
         <div class="path-inner path-prose">
           <h2>作品について</h2>
           <p>Artistと運営で展示空間をつくります。展示場所・配置は、作品の形状や会場全体の構成、安全性を踏まえて運営が調整します。</p>
@@ -275,7 +284,7 @@
           </div>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="participation-flow">
         <div class="path-inner path-prose">
           <h2>参加までの流れ</h2>
           <ol class="path-steps" role="list">
@@ -288,7 +297,7 @@
           </ol>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="participation-faq">
         <div class="path-inner path-prose">
           <h2>よくある質問</h2>
           <div class="participation-guide">
@@ -328,7 +337,7 @@
           </div>
         </div>
       </section>
-      <section class="path-section">
+      <section class="path-section" id="participation-recruitment">
         <div class="path-inner path-prose path-cta">
           <h2>開催別の募集要項・参加申込</h2>
           <a class="path-action" href="./apply.html">開催別の募集要項・参加申込を見る ↗</a>
