@@ -281,3 +281,13 @@ body.gallery-page .gallery-page-button.liquid-control:focus-visible {
     transition: none;
   }
 }
+
+/* Small screens: the page background is a near-uniform paper texture,
+   so a deep backdrop blur is not visible but costs GPU time on every
+   repaint. Use a shallower blur below the PC breakpoint. */
+@media (max-width: 1199px) {
+  .liquid-control {
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
+}

@@ -7,6 +7,9 @@
   "use strict";
   var ticking = false;
   var fabOut = false;
+  var lastVarHeight = null;
+  var lastNavHeightKey = "";
+  var lastHeightCheck = 0;
 
   function update() {
     ticking = false;
@@ -15,7 +18,7 @@
     var footerNear = footer.getBoundingClientRect().top < window.innerHeight;
     var anyShown = false;
     document.querySelectorAll("[data-side-nav]").forEach(function (nav) {
-      if (nav.tagName === "DETAILS") nav.open = true;
+      if (nav.tagName === "DETAILS" && !nav.open) nav.open = true;
       var selector = nav.getAttribute("data-side-nav-trigger");
       var target = selector ? document.querySelector(selector) : null;
       if (!target) return;
@@ -24,10 +27,19 @@
       if (shown) {
         anyShown = true;
         if (window.innerWidth < 1200) {
-          var navHeight = nav.offsetHeight;
-          document.body.style.setProperty("--bottom-nav-height", navHeight + "px");
-          if (!fabOut && navHeight > 132) fabOut = true;
-          if (fabOut && navHeight < 100) fabOut = false;
+          var heightKey = nav.id + "@" + window.innerWidth;
+          var now = performance.now();
+          if (heightKey !== lastNavHeightKey || now - lastHeightCheck > 1000) {
+            lastNavHeightKey = heightKey;
+            lastHeightCheck = now;
+            var navHeight = nav.offsetHeight;
+            if (navHeight !== lastVarHeight) {
+              lastVarHeight = navHeight;
+              document.body.style.setProperty("--bottom-nav-height", navHeight + "px");
+            }
+            if (!fabOut && navHeight > 132) fabOut = true;
+            if (fabOut && navHeight < 100) fabOut = false;
+          }
         }
       }
       nav.classList.toggle("is-shown", shown);

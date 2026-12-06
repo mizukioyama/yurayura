@@ -110,12 +110,19 @@
   }
 
   #fog-blur-layer {
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
   #fog-hole {
     filter: blur(14px);
+  }
+}
+
+@media (max-width: 1199px) {
+  #fog-scene.is-scrolling #fog-blur-layer {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

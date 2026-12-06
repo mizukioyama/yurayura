@@ -23,6 +23,36 @@
   };
 
   var startTime = performance.now();
+  var lastWrite = 0;
+  var lastScrollAt = 0;
+  var lastScaleValue = "";
+  var lastOpacityValue = "";
+  // Small screens: two cheap ways to keep the intro from fighting the
+  // visitor's first scroll. The hole grows over ~2.6s, so writing the
+  // mask and backdrop values at 30fps instead of every frame is not
+  // visible; and the first scroll fast-forwards the intro (below).
+  var smallScreen = window.matchMedia("(max-width: 1199px)").matches;
+  var writeInterval = smallScreen ? 33 : 0;
+  var scrolling = false;
+  if (smallScreen) {
+    window.addEventListener("scroll", function () {
+      lastScrollAt = performance.now();
+      if (!scrolling) {
+        scrolling = true;
+        // A full-screen backdrop-filter is re-evaluated on every
+        // scroll frame, and the intro overlay competes with the
+        // scroll for its whole lifetime. Once the visitor scrolls,
+        // drop the blur and fast-forward the intro to its fade, so
+        // the overlay leaves within about a second instead of
+        // staying on top of the first scroll.
+        scene.classList.add("is-scrolling");
+        var fadeStartAt = SETTINGS.holdDuration + SETTINGS.holeDuration + SETTINGS.holdAfterHole;
+        if (!finished && performance.now() - startTime < fadeStartAt) {
+          startTime = performance.now() - fadeStartAt;
+        }
+      }
+    }, { passive: true });
+  }
   var rafId = 0;
   var resizeRafId = 0;
   var maxRadius = 0;
@@ -77,6 +107,12 @@
       return;
     }
 
+    if (writeInterval && now - lastWrite < writeInterval) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
+    lastWrite = now;
+
     var elapsed = now - startTime;
     var holeStart = SETTINGS.holdDuration;
     var holeEnd = holeStart + SETTINGS.holeDuration;
@@ -107,12 +143,23 @@
     var opacity = 1 - fadeProgress;
     var radiusValue = blurRadius.toFixed(2) + "px";
 
-    boundary.style.setProperty("--boundary-scale", holeProgress.toFixed(4));
-    boundary.style.opacity = holeProgress > 0.025 ? opacity.toFixed(4) : "0";
-    blurLayer.style.setProperty("--hole-size", radiusValue);
-    blurLayer.style.setProperty("--edge-size", SETTINGS.blurEdgeSize + "px");
-    blurLayer.style.opacity = opacity.toFixed(4);
-    wrapper.style.opacity = opacity.toFixed(4);
+    // Skip writes whose value did not change: during the hold and
+    // the fade the hole size is constant, and re-writing it would
+    // re-raster the full-screen mask for nothing.
+    var scaleValue = holeProgress.toFixed(4);
+    if (scaleValue !== lastScaleValue) {
+      lastScaleValue = scaleValue;
+      boundary.style.setProperty("--boundary-scale", scaleValue);
+      blurLayer.style.setProperty("--hole-size", radiusValue);
+      blurLayer.style.setProperty("--edge-size", SETTINGS.blurEdgeSize + "px");
+    }
+    var opacityValue = opacity.toFixed(4);
+    if (opacityValue !== lastOpacityValue) {
+      lastOpacityValue = opacityValue;
+      boundary.style.opacity = holeProgress > 0.025 ? opacityValue : "0";
+      blurLayer.style.opacity = opacityValue;
+      wrapper.style.opacity = opacityValue;
+    }
 
     if (elapsed >= fadeEnd) {
       finish();
