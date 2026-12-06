@@ -77,4 +77,32 @@
 /* Sponsorship entry is a single column on PC (2026-12-06). */
 @media (min-width: 768px) {
   .support-page #sponsor .support-entry { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+/* PC: the page index becomes a side nav below the first view, on the
+   left, sliding in when the intro heading arrives. */
+@media (min-width: 1200px) {
+  .support-page .support-index {
+    position: fixed;
+    top: calc(var(--site-header-size) + 120px);
+    left: calc(50% - 340px - 224px);
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: 0;
+    border-top: 0;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-24px);
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+  }
+  .support-page .support-index.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-page .support-index { transition: none; }
 }
