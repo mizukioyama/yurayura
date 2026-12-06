@@ -563,9 +563,9 @@ nav.path-section {
 
 /* Public application form (apply.html). Mirrors the review demo's
    field layout so the confirmed input flow keeps the same shape. */
-.application-form-wrap {margin-top:32px}
+.application-form-wrap {margin-top:24px}
 .application-form-wrap [hidden] {display:none}
-.application-field {display:grid;gap:8px;margin-block:24px}
+.application-field {display:grid;gap:8px;margin-block:16px}
 .application-field :is(input,textarea,select) {width:100%;box-sizing:border-box;min-width:0;padding:12px;border:1px solid var(--path-rule);background:var(--color-bg);color:inherit;font:inherit}
 .application-field :is(input,textarea)::placeholder {color:#6d685a}
 .application-form-wrap button {min-height:48px;padding:12px 24px;border:1px solid var(--path-rule);background:transparent;color:inherit;font:inherit;cursor:pointer;margin:8px 8px 8px 0}
