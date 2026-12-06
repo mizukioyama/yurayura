@@ -69,6 +69,8 @@
 /* Contrast pass for the Support page only */
 .support-page { --color-txt: #1e2403; }
 .support-page::before { opacity: 0.45; }
-.support-page .path-prose p { font-weight: 500; }
+.support-page .support-intro .path-prose h2 + p { font-weight: 500; }
+.support-page .support-entry__body > p:first-of-type { font-weight: 500; }
+.support-page .support-facts dt { font-weight: 700; }
 .support-page .support-sponsor-figure { margin: 0 0 var(--space-5); }
 .support-page .support-sponsor-figure img { display: block; width: 100%; height: auto; }
