@@ -471,10 +471,10 @@ html.is-gallery-modal-open {
   display: none;
 }
 .gallery-page #cursor {
-  z-index: 20002 !important;
+  z-index: 100002 !important;
 }
 .gallery-page #stalker {
-  z-index: 20001 !important;
+  z-index: 100001 !important;
 }
 @media screen and (max-width: 767px) {
   .gallery-modal {

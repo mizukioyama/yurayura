@@ -585,6 +585,12 @@ h1.fv__ttl {
   font-size: calc(1em - 3px);
 }
 
+/* On PC the chat and search panels use the full size (user request, 2026-12-06). */
+@media (min-width: 1200px) {
+  .yura-faq-panel { font-size: 1em; }
+  .yura-search-panel { font-size: 1em; }
+}
+
 /* Bottom page-nav bar (smartphone / tablet): smaller link text. */
 @media (max-width: 1199px) {
   .support-index a,
