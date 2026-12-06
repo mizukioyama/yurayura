@@ -12,14 +12,24 @@
     var footer = document.querySelector("footer");
     if (!footer) return;
     var footerNear = footer.getBoundingClientRect().top < window.innerHeight;
+    var anyShown = false;
     document.querySelectorAll("[data-side-nav]").forEach(function (nav) {
-      if (nav.tagName === "DETAILS" && window.innerWidth >= 1200) nav.open = true;
+      if (nav.tagName === "DETAILS") nav.open = true;
       var selector = nav.getAttribute("data-side-nav-trigger");
       var target = selector ? document.querySelector(selector) : null;
       if (!target) return;
       var passed = target.getBoundingClientRect().top < window.innerHeight * 0.55;
-      nav.classList.toggle("is-shown", passed && !footerNear);
+      var shown = passed && !footerNear;
+      if (shown) {
+        anyShown = true;
+        if (window.innerWidth < 1200) {
+          document.body.style.setProperty("--bottom-nav-height", nav.offsetHeight + "px");
+        }
+      }
+      nav.classList.toggle("is-shown", shown);
     });
+    if (document.querySelector("[data-side-nav]")) document.body.classList.add("has-side-nav");
+    document.body.classList.toggle("side-nav-shown", anyShown);
   }
 
   function requestUpdate() {
