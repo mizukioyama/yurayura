@@ -75,10 +75,8 @@
     function updateVisibility() {
       var publish = chosen("publishChoice");
       var showPublish = publish === "掲載する";
-      publishNameFields.hidden = !showPublish;
       publishPeriodFields.hidden = !showPublish;
       if (!showPublish) {
-        clearGroup(publishNameFields);
         clearGroup(publishPeriodFields);
       }
       var kind = chosen("kindChoice");
