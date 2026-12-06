@@ -579,6 +579,12 @@ h1.fv__ttl {
   font-size: 0.85em;
 }
 
+/* site-search.css: typography only; layout remains in the component stylesheet. */
+.yura-search-panel {
+  /* Same step smaller as the FAQ panel (user request, 2026-12-06). */
+  font-size: calc(1em - 3px);
+}
+
 /* Bottom page-nav bar (smartphone / tablet): smaller link text. */
 @media (max-width: 1199px) {
   .support-index a,
