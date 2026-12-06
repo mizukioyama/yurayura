@@ -6,8 +6,8 @@
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 100000;
-  width: 3.5em;
-  height: 3.5em;
+  width: 4.25em;
+  height: 4.25em;
   border-radius: 50%;
   border: 1px solid #303a05;
   background: #303a05;
@@ -23,9 +23,9 @@
   transform: translateY(-2px);
 }
 .yura-faq-fab svg {
-  width: 2.3em;
-  height: 2.3em;
-  min-width: 2.3em;
+  width: 2.8em;
+  height: 2.8em;
+  min-width: 2.8em;
   flex: none;
 }
 
@@ -37,7 +37,7 @@
 .yura-faq-panel {
   position: fixed;
   right: 1rem;
-  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
   z-index: 100000;
   width: min(92vw, 22.5em);
   height: min(32.5em, calc(100vh - 7rem));
@@ -352,4 +352,18 @@
   .yura-faq-panel:not([hidden]) {
     animation: none;
   }
+}
+
+/* On pages with a page-nav bar (smartphone / tablet), the chat button
+   sits above the bar while the bar is shown. */
+body.has-side-nav .yura-faq-fab {
+  transition: bottom .4s ease, transform .2s ease, opacity .2s ease;
+}
+@media (max-width: 1199px) {
+  body.side-nav-shown .yura-faq-fab {
+    bottom: calc(var(--bottom-nav-height, 69px) + 12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.has-side-nav .yura-faq-fab { transition: none; }
 }

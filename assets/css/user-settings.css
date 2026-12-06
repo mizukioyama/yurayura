@@ -578,3 +578,11 @@ h1.fv__ttl {
   /* Supplement line in the choices, same step smaller (user request, 2026-12-05). */
   font-size: 0.85em;
 }
+
+/* Bottom page-nav bar (smartphone / tablet): smaller link text. */
+@media (max-width: 1199px) {
+  .support-index a,
+  .information-page-nav a,
+  .policy-index a,
+  .participation-index a { font-size: 13px; }
+}

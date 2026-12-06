@@ -77,6 +77,7 @@
 /* Sponsorship entry is a single column on PC (2026-12-06). */
 @media (min-width: 768px) {
   .support-page #sponsor .support-entry { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
 /* PC: the page index becomes a side nav below the first view, on the
    left, sliding in when the intro heading arrives. */
 @media (min-width: 1200px) {
@@ -102,6 +103,40 @@
     transform: translateX(0);
     transition: opacity .5s ease, transform .5s ease;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-page .support-index { transition: none; }
+}
+
+/* Smartphone / tablet: the index docks to the bottom of the screen. */
+@media (max-width: 1199px) {
+  .support-page .support-index {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: 1px solid var(--path-rule);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform .4s ease, opacity .4s ease, visibility 0s linear .4s;
+  }
+  .support-page .support-index.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: transform .4s ease, opacity .4s ease;
+  }
+  .support-page .support-index a { flex: none; display: inline-flex; align-items: center; min-height: 42px;  white-space: nowrap; }
+  .support-page .support-index a:nth-of-type(n+6) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .support-page .support-index { transition: none; }
