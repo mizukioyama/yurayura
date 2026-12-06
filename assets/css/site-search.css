@@ -47,7 +47,6 @@ body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s 
 }
 @media (min-width: 1200px) {
   .yura-search-fab { right: calc(1rem + 100px); }
-  .yura-search-panel { right: calc(1rem + 100px); }
 }
 .yura-search-panel {
   position: fixed;
@@ -115,4 +114,10 @@ body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s 
 .yura-search-result-text { opacity: .8; }
 @media (prefers-reduced-motion: reduce) {
   .yura-search-fab { transition: none; }
+}
+
+/* PC panel placement comes last: the base panel rule sits below the
+   breakpoint blocks in this file, so these must follow it. */
+@media (min-width: 1200px) {
+  .yura-search-panel { right: calc(1rem + 100px); width: min(26rem, calc(100vw - 2rem)); }
 }
