@@ -40,6 +40,20 @@
   border: 0;
 }
 
+.policy-page .policy-group-heading {
+  margin: var(--space-7) 0 var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(48, 58, 5, 0.4);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-align: left;
+}
+.policy-page .policy-search + .policy-index + .policy-group-heading,
+.policy-page .policy-content__inner > .policy-group-heading:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .policy-page .policy-section + .policy-section {
   margin-top: var(--space-6);
   padding-top: var(--space-6) !important;
@@ -125,11 +139,35 @@
   margin: 0;
   padding: 0 0 24px;
 }
+.policy-page .policy-index-group-link { font-weight: 700; letter-spacing: .08em; }
 .policy-page .policy-index a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
+.policy-page .policy-search { margin-bottom: var(--space-6); }
+.policy-page .policy-search-label { display: block; font-weight: 700; margin-bottom: 8px; }
+.policy-page .policy-search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--path-rule, rgba(48, 58, 5, .2));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+.policy-page .policy-search-status { margin: 12px 0 0; }
+.policy-page .policy-search-results { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.policy-page .policy-search-results a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--path-rule, rgba(48, 58, 5, .2));
+  border-radius: 8px;
+  text-decoration: none;
+}
+.policy-page .policy-search-result-title { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.policy-page .policy-search-result-text { opacity: .8; }
 .policy-page .policy-index summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
@@ -200,7 +238,6 @@
   }
   body.side-nav-fab-out .policy-index { padding-right: 16px; }
   .policy-page .policy-index a { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; max-width: 11em; min-height: 42px; }
-  .policy-page .policy-index li:nth-child(n+7) { display: none; }
   .policy-page .policy-index summary { display: none; }
   .policy-page .policy-index ol { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 12px; padding: 0; }
   .policy-page .policy-index { border-bottom: 0; }
