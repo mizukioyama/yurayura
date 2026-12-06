@@ -366,6 +366,15 @@
   .yura-faq-panel { right: calc(1rem + 100px); }
 }
 
+/* On PC the chat panel is larger (user request, 2026-12-06). */
+@media (min-width: 1200px) {
+  .yura-faq-panel {
+    width: min(92vw, 30em);
+    height: min(40em, calc(100vh - 7rem));
+    height: min(40em, calc(100dvh - 7rem));
+  }
+}
+
 body.has-side-nav .yura-faq-fab {
   transition: bottom .4s ease, transform .2s ease, opacity .2s ease;
 }

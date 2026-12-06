@@ -408,6 +408,14 @@
       /* キーボード表示時にブラウザがページをスクロールさせることがあるため、
          開く前の位置を覚えておき、閉じるときに戻す */
       if (willOpen && pageScrollY === null) pageScrollY = window.scrollY;
+      if (willOpen) {
+        var searchPanel = document.querySelector('.yura-search-panel');
+        if (searchPanel && !searchPanel.hidden) {
+          searchPanel.hidden = true;
+          var searchFab = document.querySelector('.yura-search-fab');
+          if (searchFab) searchFab.setAttribute('aria-expanded', 'false');
+        }
+      }
       panel.hidden = !willOpen;
       if (!willOpen && pageScrollY !== null) {
         window.scrollTo(0, pageScrollY);
