@@ -881,23 +881,30 @@
 
   // Adds the destination's stylesheets (awaited, so the layout is
   // final when the fog lifts) and removes ones it does not use.
-  // Links present on both pages keep their elements and order.
+  // Every sheet is placed in the destination's own order: sheets
+  // appended at the end of <head> would win cascade ties they lose
+  // on a direct load, which broke page-specific layouts (e.g. the
+  // Gallery intro lost its padding when arriving from Contact).
   async function swapStylesheets(doc, finalUrl) {
     const current = Array.from(
       document.querySelectorAll('link[rel="stylesheet"]')
     );
     const target = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
-    const currentKeys = new Set(
-      current.map(link => stylesheetKey(link.getAttribute("href"), window.location.href))
+    const currentByKey = new Map(
+      current.map(link => [
+        stylesheetKey(link.getAttribute("href"), window.location.href),
+        link
+      ])
     );
     const targetKeys = new Set(
       target.map(link => stylesheetKey(link.getAttribute("href"), finalUrl))
     );
 
     const waits = [];
-    for (const link of target) {
+    const ordered = target.map(link => {
       const key = stylesheetKey(link.getAttribute("href"), finalUrl);
-      if (currentKeys.has(key)) continue;
+      const existing = currentByKey.get(key);
+      if (existing) return existing;
       const clone = document.createElement("link");
       clone.rel = "stylesheet";
       clone.href = key;
@@ -910,7 +917,20 @@
           window.setTimeout(resolve, CSS_WAIT_MS);
         })
       );
-      document.head.appendChild(clone);
+      return clone;
+    });
+
+    // Re-insert the sheets in target order starting at the first
+    // current sheet's position, so other <head> children (inline
+    // styles, scripts) keep their places. Moving an existing link
+    // element does not reload it.
+    let ref = current[0] || null;
+    for (const el of ordered) {
+      if (el === ref) {
+        ref = el.nextSibling;
+        continue;
+      }
+      document.head.insertBefore(el, ref);
     }
     await Promise.all(waits);
 
