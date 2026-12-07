@@ -151,6 +151,13 @@
   .support-page .support-index { transition: none; }
 }
 
+.support-page #sponsor-tier-fields .tier-amount {
+  display: block;
+  font-weight: 700;
+}
+.support-page #sponsor-tier-fields .tier-detail {
+  display: block;
+}
 .support-page .sponsor-tier-modal-open {
   margin-top: 8px;
   padding: 12px 24px;
