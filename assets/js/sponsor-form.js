@@ -43,6 +43,15 @@
     var reviewButton = root.querySelector("#sponsor-review");
     var editButton = root.querySelector("#sponsor-edit");
     var sendButton = root.querySelector("#sponsor-send");
+    var tierModal = root.querySelector("#sponsor-tier-modal");
+    var tierModalOpen = form.querySelector("#sponsor-tier-modal-open");
+    if (tierModal && tierModalOpen && typeof tierModal.showModal === "function") {
+      tierModalOpen.addEventListener("click", function () { tierModal.showModal(); });
+      tierModal.addEventListener("click", function (e) { if (e.target === tierModal) tierModal.close(); });
+      tierModal.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { tierModal.close(); });
+      });
+    }
     var honeypot = form.querySelector('input[name="website"]');
     var consent = form.querySelector('input[name="consent"]');
     var formReadyAt = performance.now();

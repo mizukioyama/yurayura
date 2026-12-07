@@ -150,3 +150,40 @@
 @media (prefers-reduced-motion: reduce) {
   .support-page .support-index { transition: none; }
 }
+
+.support-page .sponsor-tier-modal-open {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.support-page dialog.sponsor-tier-modal {
+  border: 0;
+  padding: 0;
+  width: min(92vw, 560px);
+  background: var(--color-bg);
+  color: var(--color-txt);
+  box-shadow: 0 8px 32px rgba(30, 36, 3, 0.35);
+}
+.support-page dialog.sponsor-tier-modal::backdrop {
+  background: rgba(30, 36, 3, 0.45);
+}
+.support-page .sponsor-tier-modal__panel {
+  padding: 24px;
+}
+.support-page .sponsor-tier-modal__panel h3 {
+  margin-top: 0;
+}
+.support-page .sponsor-tier-modal__close {
+  margin-top: 8px;
+  padding: 8px 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
