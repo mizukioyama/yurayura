@@ -101,15 +101,21 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
+.yura-faq-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.55em 0 1.3em 0.9em;
+}
 .yura-faq-close {
   background: #303a05;
   border: none;
   color: #f3f3ed;
-  border-radius: 50%;
+  border-radius: 999px 0 0 999px;
   cursor: pointer;
-  width: 2.3em;
-  height: 2.3em;
-  padding: 0;
+  height: 36px;
+  padding: 0 22px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;

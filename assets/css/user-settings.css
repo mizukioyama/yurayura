@@ -578,6 +578,10 @@ h1.fv__ttl {
   font-size: calc(1em - 3px);
 }
 
+.yura-faq-panel .yura-faq-close {
+  font-size: 13px;
+}
+
 .yura-faq-panel .yura-faq-note {
   /* Note text one step smaller than the chat text (user request, 2026-12-05). */
   font-size: 0.85em;
