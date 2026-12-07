@@ -412,7 +412,14 @@ html.is-gallery-modal-open {
   letter-spacing: 0.08em;
 }
 .gallery-modal__history {
-  margin-top: 24px;
+  margin-top: 28px;
+}
+.gallery-modal__history::before {
+  content: "";
+  display: block;
+  width: 33.333vw;
+  margin: 0 auto 24px;
+  border-top: 1px solid rgba(48, 58, 5, 0.18);
 }
 .gallery-modal__history-title {
   margin: 0 0 10px !important;
