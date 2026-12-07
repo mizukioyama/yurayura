@@ -9,12 +9,12 @@
   height: 3.25em;
   border-radius: 50%;
   border: 1px solid rgba(48, 58, 5, 0.45);
-  background-color: #f3f3ed;
+  background-color: #303a05;
   background-image:
-    linear-gradient(rgba(243, 243, 237, 0.62), rgba(243, 243, 237, 0.62)),
+    linear-gradient(rgba(48, 58, 5, 0.84), rgba(48, 58, 5, 0.84)),
     url("../img/participation/washi-grain.webp");
   background-size: auto, 160px 160px;
-  color: #303a05;
+  color: #f3f3ed;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -174,7 +174,7 @@
     fab.type = 'button';
     fab.setAttribute('aria-label', '質問ボットを開く');
     fab.setAttribute('aria-expanded', 'false');
-    fab.innerHTML = '<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><defs><filter id="yura-fab-washi" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.95 0 0 0 0 0.95 0 0 0 0 0.93 0 0 0 0.16 0"/></filter><clipPath id="yura-fab-bub"><ellipse cx="49" cy="40" rx="30" ry="23"/><circle cx="34" cy="64" r="6.5"/><circle cx="26" cy="73" r="3.6"/></clipPath></defs><g clip-path="url(#yura-fab-bub)"><rect x="14" y="12" width="70" height="66" fill="#303a05"/></g></svg>';
+    fab.innerHTML = '<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><defs><filter id="yura-fab-washi" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.95 0 0 0 0 0.95 0 0 0 0 0.93 0 0 0 0.16 0"/></filter><clipPath id="yura-fab-bub"><ellipse cx="49" cy="40" rx="30" ry="23"/><circle cx="34" cy="64" r="6.5"/><circle cx="26" cy="73" r="3.6"/></clipPath></defs><g clip-path="url(#yura-fab-bub)"><rect x="14" y="12" width="70" height="66" fill="#f3f3ed"/></g></svg>';
 
     var panel = el('div', 'yura-faq-panel');
     panel.hidden = true;
