@@ -332,3 +332,10 @@
     width: min(100%, 680px);
   }
 }
+
+/* 「場と余白」は長文のため、スマホでは左揃えにする（瑞樹指示 2026-12-07） */
+@media screen and (max-width: 767px) {
+  .concept-page main section.concept-space .section__txt {
+    text-align: left;
+  }
+}
