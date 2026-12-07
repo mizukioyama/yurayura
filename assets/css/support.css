@@ -75,12 +75,12 @@
 .support-page .support-sponsor-figure { margin: 0 0 var(--space-5); }
 .support-page .support-sponsor-figure img { display: block; width: 100%; height: auto; }
 .support-page .sponsor-share { margin-top: var(--space-5); }
-.support-page .sponsor-share-summary { display: inline-flex; align-items: center; padding: 10px 20px; border: 1px solid var(--color-txt); border-radius: 999px; cursor: pointer; list-style: none; }
+.support-page .sponsor-share-summary { display: inline-flex; align-items: center; padding: 10px 20px; border: 1px solid var(--color-txt); border-radius: 999px; cursor: pointer; list-style: none; background: var(--color-txt); color: var(--color-bg); box-shadow: 0 4px 12px rgba(30, 36, 3, 0.42), 0 2px 4px rgba(30, 36, 3, 0.28); }
 .support-page .sponsor-share-summary::-webkit-details-marker { display: none; }
 .support-page .sponsor-share-panel { margin-top: var(--space-3); display: grid; gap: var(--space-3); justify-items: start; }
 .support-page .sponsor-share-qr { width: 148px; height: 148px; }
 .support-page .sponsor-share-link { overflow-wrap: anywhere; margin: 0; }
-.support-page .sponsor-share-copy { padding: 8px 16px; border: 1px solid var(--path-rule); background: transparent; color: inherit; cursor: pointer; }
+.support-page .sponsor-share-copy { padding: 8px 16px; border: 1px solid var(--path-rule); background: transparent; color: inherit; cursor: pointer; box-shadow: 0 2px 6px rgba(30, 36, 3, 0.35); }
 .support-page .sponsor-share-note { margin: 0; }
 /* Sponsorship entry is a single column on PC (2026-12-06). */
 @media (min-width: 768px) {
