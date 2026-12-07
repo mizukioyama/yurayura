@@ -205,15 +205,18 @@
     form.appendChild(input);
     form.appendChild(send);
 
-    var note = el('div', 'yura-faq-note');
-    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
-    var close = el('button', 'yura-faq-close', '×');
+    var close = el('button', 'yura-faq-close', '閉じる');
     close.type = 'button';
     close.setAttribute('aria-label', '質問ボットを閉じる');
-    note.appendChild(close);
+    var actions = el('div', 'yura-faq-actions');
+    actions.appendChild(close);
+
+    var note = el('div', 'yura-faq-note');
+    note.appendChild(el('span', 'yura-faq-note-text', '自動応答で、よくある質問にお答えします。'));
 
     panel.appendChild(head);
     panel.appendChild(messages);
+    panel.appendChild(actions);
     panel.appendChild(form);
     panel.appendChild(note);
     document.body.appendChild(fab);
@@ -505,6 +508,11 @@
     input.addEventListener('focus', function () { startKbLoop(); window.setTimeout(fitPanel, 350); });
     input.addEventListener('blur', function () { window.setTimeout(fitPanel, 60); });
     fab.addEventListener('click', function () { toggle(); });
+    document.addEventListener('click', function (event) {
+      if (panel.hidden) return;
+      if (panel.contains(event.target) || fab.contains(event.target)) return;
+      toggle(false);
+    });
     close.addEventListener('click', function () { toggle(false); });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && !panel.hidden) toggle(false);

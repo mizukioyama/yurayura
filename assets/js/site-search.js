@@ -198,6 +198,11 @@
       event.preventDefault();
     });
     fab.addEventListener('click', function () { toggle(); });
+    document.addEventListener('click', function (event) {
+      if (panel.hidden) return;
+      if (panel.contains(event.target) || fab.contains(event.target)) return;
+      toggle(false);
+    });
     panel.querySelector('.yura-search-close').addEventListener('click', function () { toggle(false); });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && !panel.hidden) toggle(false);
