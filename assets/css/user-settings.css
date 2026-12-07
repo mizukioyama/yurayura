@@ -345,6 +345,9 @@ h1.fv__ttl {
 }
 
 /* support.css: sponsor modal typography only. */
+.support-page .sponsor-note-heading {
+  font-size: calc(var(--type-body-size) * 1.05);
+}
 .sponsor-tier-modal h3 {
   font-size: var(--type-heading-3-size);
 }
