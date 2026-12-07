@@ -60,6 +60,7 @@
     }
 
     var tierFields = form.querySelector("#sponsor-tier-fields");
+    var goodsTierFields = form.querySelector("#sponsor-goods-tier-fields");
     var workFields = form.querySelector("#sponsor-work-fields");
     var deliveryFields = form.querySelector("#sponsor-delivery-fields");
     var addressFields = form.querySelector("#sponsor-address-fields");
@@ -81,28 +82,32 @@
       }
       var kind = chosen("kindChoice");
       var isMoney = kind === "金銭";
-      var isGoods = kind === "物品・サービス";
+      var isGoods = kind === "物品";
       tierFields.hidden = !isMoney;
-      deliveryFields.hidden = !isMoney;
-      if (!isMoney) {
-        clearGroup(tierFields);
+      if (!isMoney) clearGroup(tierFields);
+      goodsFields.hidden = !isGoods;
+      if (!isGoods) clearGroup(goodsFields);
+      goodsTierFields.hidden = !isGoods;
+      if (!isGoods) clearGroup(goodsTierFields);
+      var tierVal = isMoney ? chosen("tierChoice") : (isGoods ? chosen("goodsTierChoice") : "");
+      var hasTier = !!tierVal;
+      deliveryFields.hidden = !hasTier;
+      if (!hasTier) {
         clearGroup(deliveryFields);
         addressFields.hidden = true;
         clearGroup(addressFields);
         workFields.hidden = true;
         clearGroup(workFields);
       } else {
-        var isTop = chosen("tierChoice") === "50,000円";
+        var isTop = tierVal === "50,000円" || tierVal === "50,000円相当";
         workFields.hidden = !isTop;
         if (!isTop) clearGroup(workFields);
         var byPost = chosen("deliveryChoice") === "郵送を希望";
         addressFields.hidden = !byPost;
         if (!byPost) clearGroup(addressFields);
       }
-      goodsFields.hidden = !isGoods;
-      if (!isGoods) clearGroup(goodsFields);
     }
-    form.querySelectorAll('input[name="publishChoice"], input[name="kindChoice"], input[name="tierChoice"], input[name="deliveryChoice"]').forEach(function (el) {
+    form.querySelectorAll('input[name="publishChoice"], input[name="kindChoice"], input[name="tierChoice"], input[name="goodsTierChoice"], input[name="deliveryChoice"]').forEach(function (el) {
       el.addEventListener("change", updateVisibility);
     });
     updateVisibility();
@@ -171,15 +176,45 @@
           form.querySelector("#sponsor-address").focus();
           return;
         }
+        setHidden("goodsTier", "");
         form.querySelector("#sponsor-goods-detail").value = "";
       } else {
         setHidden("tier", "");
-        setHidden("work", "");
-        setHidden("delivery", "");
-        form.querySelector("#sponsor-address").value = "";
         if (!form.querySelector("#sponsor-goods-detail").value.trim()) {
-          errorBox.textContent = "物品・サービスの内容をご記入ください。";
+          errorBox.textContent = "物品の内容をご記入ください。";
           form.querySelector("#sponsor-goods-detail").focus();
+          return;
+        }
+        var goodsTier = chosen("goodsTierChoice");
+        if (!goodsTier) {
+          errorBox.textContent = "金額の目安を選択してください。";
+          form.querySelector('input[name="goodsTierChoice"]').focus();
+          return;
+        }
+        setHidden("goodsTier", goodsTier);
+        if (goodsTier === "50,000円相当") {
+          var goodsWork = chosen("workChoice");
+          if (!goodsWork) {
+            errorBox.textContent = "お礼の品の希望を選択してください。";
+            form.querySelector('input[name="workChoice"]').focus();
+            return;
+          }
+          setHidden("work", goodsWork);
+        } else {
+          setHidden("work", "");
+        }
+        var goodsDelivery = chosen("deliveryChoice");
+        if (!goodsDelivery) {
+          errorBox.textContent = "お礼の品の受け取り方法を選択してください。";
+          form.querySelector('input[name="deliveryChoice"]').focus();
+          return;
+        }
+        setHidden("delivery", goodsDelivery);
+        if (goodsDelivery !== "郵送を希望") {
+          form.querySelector("#sponsor-address").value = "";
+        } else if (!form.querySelector("#sponsor-address").value.trim()) {
+          errorBox.textContent = "郵送先住所をご記入ください。";
+          form.querySelector("#sponsor-address").focus();
           return;
         }
       }
@@ -199,12 +234,12 @@
       }
       errorBox.textContent = "";
       valuesList.replaceChildren();
-      var skip = { website: true, publishChoice: true, periodChoice: true, kindChoice: true, tierChoice: true, workChoice: true, deliveryChoice: true, consent: true };
+      var skip = { website: true, publishChoice: true, periodChoice: true, kindChoice: true, tierChoice: true, goodsTierChoice: true, workChoice: true, deliveryChoice: true, consent: true };
       form.querySelectorAll("input:not([type=checkbox]):not([type=radio]), textarea").forEach(function (el) {
         if (skip[el.name]) return;
         if (!el.value.trim()) return;
         var label = form.querySelector('label[for="' + el.id + '"]');
-        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛金の段階", work: "お礼の品の希望", delivery: "お礼の品の受け取り" };
+        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛金の段階", goodsTier: "金額の目安", work: "お礼の品の希望", delivery: "お礼の品の受け取り" };
         var dt = document.createElement("dt");
         dt.textContent = label ? label.textContent.replace(/必須/g, "").trim() : (fallbackLabels[el.name] || el.name);
         var dd = document.createElement("dd");
@@ -237,7 +272,7 @@
       sendButton.textContent = "送信中...";
       try {
         var body = new FormData(form);
-        ["publishChoice", "periodChoice", "kindChoice", "tierChoice", "workChoice", "deliveryChoice"].forEach(function (key) { body.delete(key); });
+        ["publishChoice", "periodChoice", "kindChoice", "tierChoice", "goodsTierChoice", "workChoice", "deliveryChoice"].forEach(function (key) { body.delete(key); });
         var response = await fetch(form.dataset.sponsorEndpoint, {
           method: "POST",
           body: body,
