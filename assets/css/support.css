@@ -158,6 +158,12 @@
 .support-page #sponsor-tier-fields .tier-detail {
   display: block;
 }
+.support-page .sponsor-note-heading {
+  margin: 26px 0 8px;
+  padding: 6px 10px;
+  background: rgba(48, 58, 5, 0.09);
+  font-weight: 700;
+}
 .support-page .sponsor-tier-modal-open {
   margin-top: 8px;
   padding: 12px 24px;
