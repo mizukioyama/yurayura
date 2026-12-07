@@ -100,7 +100,8 @@
         var byPost = chosen("deliveryChoice") === "郵送を希望";
         addressFields.hidden = !byPost;
         if (!byPost) clearGroup(addressFields);
-        var showFraming = chosen("tierChoice") !== "3,000円";
+        var tierNow = chosen("tierChoice");
+        var showFraming = tierNow !== "" && tierNow !== "3,000円" && tierNow !== "5,000円";
         framingFields.hidden = !showFraming;
         if (!showFraming) clearGroup(framingFields);
       }
