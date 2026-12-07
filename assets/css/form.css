@@ -178,7 +178,7 @@
   border-image: url("../img/btn-bg-img.webp") 100;
   color: var(--color-txt);
   background-color: var(--color-bg) !important;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(30, 36, 3, 0.25);
   outline: none;
   transition:
     border-color 0.3s ease,
@@ -443,11 +443,12 @@ body.contact-page .contact-policy-trigger:focus-visible {
   padding: 10px 0 12px;
   border: 0;
   border-radius: var(--liquid-radius, 42px);
-  color: var(--color-txt);
+  background: #303a05;
+  color: var(--color-bg);
   font-family: var(--font-jp);
   letter-spacing: 4px;
   cursor: pointer;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(30, 36, 3, 0.42), 0 2px 4px rgba(30, 36, 3, 0.28);
   transition:
     transform 0.25s ease,
     shadow 0.5s ease;
@@ -456,7 +457,7 @@ body.contact-page .contact-policy-trigger:focus-visible {
 .send-btn:hover,
 .send-btn:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 6px 16px rgba(30, 36, 3, 0.5), 0 3px 6px rgba(30, 36, 3, 0.32);
 }
 
 .send-btn:focus-visible {
