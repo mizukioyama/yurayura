@@ -325,6 +325,15 @@ h1.fv__ttl {
 }
 
 /* gallery-inline.css: typography only; layout remains in the component stylesheet. */
+.gallery-modal {
+  font-size: calc(var(--type-body-size) * 0.92);
+}
+.gallery-modal h2 {
+  font-size: calc(var(--type-heading-2-size) * 0.92);
+}
+.gallery-modal h3 {
+  font-size: calc(var(--type-heading-3-size) * 0.92);
+}
 .gallery-modal__close {
   font-size: 30px;
 }
