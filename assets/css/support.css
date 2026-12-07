@@ -177,9 +177,23 @@
 }
 .support-page .sponsor-tier-modal__panel h3 {
   margin-top: 0;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.support-page .sponsor-tier-modal__panel h4 {
+  margin: 22px 0 8px;
+  padding: 6px 10px;
+  background: rgba(48, 58, 5, 0.09);
+  font-weight: 700;
+}
+.support-page .sponsor-tier-modal__panel h4:first-of-type {
+  margin-top: 2px;
+}
+.support-page .sponsor-tier-modal__panel p {
+  margin: 0;
 }
 .support-page .sponsor-tier-modal__close {
-  margin-top: 8px;
+  margin-top: 22px;
   padding: 8px 20px;
   border: 1px solid currentColor;
   border-radius: 999px;

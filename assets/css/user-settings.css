@@ -344,6 +344,14 @@ h1.fv__ttl {
   font-size: 1.1em;
 }
 
+/* support.css: sponsor modal typography only. */
+.sponsor-tier-modal h3 {
+  font-size: var(--type-heading-3-size);
+}
+.sponsor-tier-modal h4 {
+  font-size: calc(var(--type-body-size) * 1.05);
+}
+
 /* gallery-category-pc.css: typography only; layout remains in the component stylesheet. */
 @media screen and (min-width: 1200px) {
   .gallery-page .gallery-sidebar__label {
