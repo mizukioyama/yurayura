@@ -153,12 +153,12 @@
 
 .support-page .sponsor-tier-modal-open {
   margin-top: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding: 12px 24px;
+  border: 1px solid #303a05;
+  border-radius: 999px;
+  background: #303a05;
+  color: #f3f3ed;
+  box-shadow: 0 4px 12px rgba(30, 36, 3, 0.42), 0 2px 4px rgba(30, 36, 3, 0.28);
   cursor: pointer;
 }
 .support-page dialog.sponsor-tier-modal {
