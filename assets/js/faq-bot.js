@@ -216,6 +216,7 @@
 
     panel.appendChild(head);
     panel.appendChild(messages);
+    panel.appendChild(chips);
     panel.appendChild(actions);
     panel.appendChild(form);
     panel.appendChild(note);
@@ -357,8 +358,7 @@
     }
 
     function showChips() {
-      /* 選択肢はチャットの中に置き、常に会話の末尾に来るようにする */
-      messages.appendChild(chips);
+      /* 選択肢は会話エリアの外の固定帯に置く（履歴を圧迫しないため） */
       chips.textContent = '';
       CHIPS.forEach(function (label) {
         var chip = el('button', 'yura-faq-chip', label);
