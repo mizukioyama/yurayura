@@ -609,6 +609,11 @@ h1.fv__ttl {
   font-size: calc(1em - 3px);
 }
 
+.yura-search-result-page {
+  /* Page-title tag on search results: one step smaller (2026-12-08). */
+  font-size: 0.85em;
+}
+
 /* On PC the chat and search panels use the full size (user request, 2026-12-06).
    From 900px up (2026-12-08), matching the panel size breakpoint. */
 @media (min-width: 900px) {
