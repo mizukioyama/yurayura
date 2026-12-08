@@ -195,7 +195,7 @@
   flex-wrap: wrap;
   gap: 0.4em;
   flex: none;
-  max-height: 4.9em;
+  max-height: 5.2em;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(48, 58, 5, 0.35) transparent;
@@ -379,14 +379,20 @@
   .yura-faq-panel { right: calc(1rem + 100px); }
 }
 
+/* On wider screens the chips strip shows every choice (no inner
+   scroll, so rows are never clipped mid-height). */
+@media (min-width: 900px) {
+  .yura-faq-chips { max-height: none; overflow-y: visible; }
+}
+
 /* On PC the chat panel is larger (user request, 2026-12-06).
    From 900px up (2026-12-08): laptop windows below 1200px were
    getting the small panel, which was hard to use. */
 @media (min-width: 900px) {
   .yura-faq-panel {
     width: min(92vw, 35rem);
-    height: min(45rem, calc(100vh - 7rem));
-    height: min(45rem, calc(100dvh - 7rem));
+    height: min(54rem, calc(100vh - 7rem));
+    height: min(54rem, calc(100dvh - 7rem));
   }
 }
 
