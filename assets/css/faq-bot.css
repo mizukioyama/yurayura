@@ -193,10 +193,17 @@
 .yura-faq-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45em;
+  gap: 0.4em;
+  flex: none;
+  max-height: 4.9em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(48, 58, 5, 0.35) transparent;
+  padding: 0.6em 0.9em 0.15em;
+  border-top: 1px solid rgba(48, 58, 5, 0.18);
 }
 .yura-faq-chips-note {
-  flex-basis: 100%;
+  align-self: center;
   opacity: 0.75;
 }
 .yura-faq-chip {
@@ -204,7 +211,7 @@
   background: #ffffff;
   color: #303a05;
   border-radius: 999px;
-  padding: 0.25em 0.75em;
+  padding: 0.18em 0.7em;
   cursor: pointer;
   line-height: 1.5;
 }
@@ -372,12 +379,14 @@
   .yura-faq-panel { right: calc(1rem + 100px); }
 }
 
-/* On PC the chat panel is larger (user request, 2026-12-06). */
-@media (min-width: 1200px) {
+/* On PC the chat panel is larger (user request, 2026-12-06).
+   From 900px up (2026-12-08): laptop windows below 1200px were
+   getting the small panel, which was hard to use. */
+@media (min-width: 900px) {
   .yura-faq-panel {
-    width: min(92vw, 30em);
-    height: min(40em, calc(100vh - 7rem));
-    height: min(40em, calc(100dvh - 7rem));
+    width: min(92vw, 35rem);
+    height: min(45rem, calc(100vh - 7rem));
+    height: min(45rem, calc(100dvh - 7rem));
   }
 }
 
