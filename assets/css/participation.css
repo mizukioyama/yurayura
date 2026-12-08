@@ -96,6 +96,12 @@ nav.path-section {
   padding-top: var(--space-4);
   border-top: 1px solid var(--path-rule);
 }
+/* 主催者の名前だけAB鳳（2026-12-08、瑞樹指示）。--font-jpの
+   遊筆楷書には「瑞」「樹」が無く明朝に落ちるため、4文字そろう
+   ab-ootori を名前部分にだけ当てる。 */
+.profile-page .profile-name {
+  font-family: "ab-ootori", "Noto Serif JP", serif;
+}
 .path-prose a {
   color: inherit;
   text-underline-offset: 0.3em;
