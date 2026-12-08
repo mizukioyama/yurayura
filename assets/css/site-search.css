@@ -123,5 +123,5 @@ body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s 
 }
 /* Panel size from 900px up (2026-12-08), matching the chat panel. */
 @media (min-width: 900px) {
-  .yura-search-panel { width: min(35rem, calc(100vw - 2rem)); max-height: min(80vh, 45rem); }
+  .yura-search-panel { width: min(35rem, calc(100vw - 2rem)); max-height: min(85vh, 54rem); }
 }

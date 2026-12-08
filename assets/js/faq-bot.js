@@ -371,6 +371,7 @@
       other.addEventListener('click', askOther);
       chips.appendChild(other);
       chips.appendChild(el('div', 'yura-faq-chips-note', '単語を入力してください'));
+      chips.scrollTop = 0;
     }
 
     /* 「その他」: 選択肢にない質問は、単語を入力してもらう */
