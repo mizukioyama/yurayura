@@ -137,9 +137,21 @@
     function snippet(text, needle) {
       var index = normalize(text).indexOf(needle);
       if (index === -1) return text.slice(0, 70) + '…';
-      var start = Math.max(0, index - 25);
+      // Start at a sentence boundary near the match so the excerpt
+      // never begins mid-sentence.
+      var start = 0;
+      if (index > 25) {
+        var period = text.lastIndexOf('。', index - 1);
+        var comma = text.lastIndexOf('、', index - 1);
+        if (period !== -1 && period >= index - 70) start = period + 1;
+        else if (comma !== -1 && comma >= index - 40) start = comma + 1;
+        else start = Math.max(0, index - 25);
+      }
+      // End at the next sentence boundary when one is close.
       var end = Math.min(text.length, index + needle.length + 45);
-      return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+      var next = text.indexOf('。', index + needle.length);
+      if (next !== -1 && next < index + needle.length + 80) end = next + 1;
+      return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
     }
 
     function render(entries, needle) {
@@ -164,7 +176,7 @@
         link.href = entry.page + (entry.anchor ? '#' + entry.anchor : '');
         var page = document.createElement('span');
         page.className = 'yura-search-result-page';
-        page.textContent = entry.pageTitle;
+        page.textContent = 'ページ：' + entry.pageTitle;
         var title = document.createElement('span');
         title.className = 'yura-search-result-title';
         title.textContent = entry.title;
