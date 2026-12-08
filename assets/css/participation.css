@@ -102,6 +102,13 @@ nav.path-section {
 .profile-page .profile-name {
   font-family: "ab-ootori", "Noto Serif JP", serif;
 }
+/* 名前のチラ見え防止（2026-12-08）：キット読み込み中
+   （html.wf-loading の間）は名前を隠し、明朝フォールバックが
+   先に見える状態をなくす。wf-active（読み込み完了）か
+   wf-inactive（3秒タイムアウト・失敗）で必ず表示に戻る。 */
+html.wf-loading .profile-page .profile-name {
+  visibility: hidden;
+}
 .path-prose a {
   color: inherit;
   text-underline-offset: 0.3em;
