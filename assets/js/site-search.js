@@ -200,6 +200,8 @@
     fab.addEventListener('click', function () { toggle(); });
     document.addEventListener('click', function (event) {
       if (panel.hidden) return;
+      var path = event.composedPath ? event.composedPath() : [];
+      if (path.indexOf(panel) !== -1 || path.indexOf(fab) !== -1) return;
       if (panel.contains(event.target) || fab.contains(event.target)) return;
       toggle(false);
     });
