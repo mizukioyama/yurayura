@@ -1,0 +1,108 @@
+/* Site share: floating button at the bottom left (the bottom-right
+   stack already holds the FAQ and search buttons), and its panel.
+   On pages with a bottom nav bar, the button lifts above the bar. */
+.yura-share-fab {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 90000;
+  width: 3.25em;
+  height: 3.25em;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 58, 5, 0.45);
+  background-color: #303a05;
+  background-image:
+    linear-gradient(rgba(48, 58, 5, 0.84), rgba(48, 58, 5, 0.84)),
+    url("../img/participation/washi-grain.webp");
+  background-size: auto, 160px 160px;
+  color: #f3f3ed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 36, 3, 0.42), 0 2px 4px rgba(30, 36, 3, 0.28);
+  transition: bottom .4s ease, transform .2s ease;
+}
+.yura-share-fab svg { width: 1.5em; height: 1.5em; flex: none; }
+@media (max-width: 1199px) {
+  body.side-nav-shown .yura-share-fab {
+    bottom: calc(var(--bottom-nav-height, 69px) + 12px);
+  }
+  body.side-nav-shown .yura-share-panel {
+    bottom: calc(var(--bottom-nav-height, 69px) + 12px + 3.25em + 0.75rem);
+  }
+}
+@media (max-width: 640px) {
+  .yura-share-fab { left: 0.85rem; bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)); }
+  .yura-share-panel { left: 0.6rem; right: 0.6rem; width: auto; }
+}
+.yura-share-panel {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + 3.25em + 0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 90001;
+  width: min(22rem, calc(100vw - 2rem));
+  background: var(--color-bg, #f3f3ed);
+  color: var(--color-txt, #303a05);
+  border: 1px solid rgba(48, 58, 5, 0.35);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgba(30, 36, 3, 0.28);
+  padding: 1rem 1rem 1.1rem;
+}
+.yura-share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.yura-share-close {
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 58, 5, 0.45);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.yura-share-actions {
+  display: grid;
+  gap: 0.6rem;
+}
+.yura-share-btn {
+  display: block;
+  text-align: center;
+  padding: 0.7em 1em;
+  border: 1px solid rgba(48, 58, 5, 0.45);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.35);
+}
+.yura-share-btn:hover,
+.yura-share-btn:focus-visible {
+  background: rgba(48, 58, 5, 0.08);
+}
+
+@media (min-width: 1200px) {
+  /* Mirror the right-side buttons, which sit 100px in from the edge. */
+  .yura-share-fab { left: calc(1rem + 100px); }
+  .yura-share-panel { left: calc(1rem + 100px); }
+}
+
+.yura-share-qr { text-align: center; }
+.yura-share-qr-code {
+  display: flex;
+  justify-content: center;
+  background: #fbfbf7;
+  border: 1px solid rgba(48, 58, 5, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+.yura-share-qr-code svg { width: 180px; height: 180px; }
+.yura-share-qr-url {
+  margin: 0 0 0.8rem;
+  word-break: break-all;
+  opacity: 0.85;
+}

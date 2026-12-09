@@ -614,6 +614,11 @@ h1.fv__ttl {
   font-size: 0.85em;
 }
 
+.yura-share-panel {
+  /* Same step smaller as the search / FAQ panels. */
+  font-size: calc(1em - 3px);
+}
+
 /* On PC the chat and search panels use the full size (user request, 2026-12-06).
    From 900px up (2026-12-08), matching the panel size breakpoint. */
 @media (min-width: 900px) {
