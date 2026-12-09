@@ -76,6 +76,7 @@
         fillLinks();
       }
       if (!willOpen) showActions();
+      document.body.classList.toggle("share-open", willOpen);
       panel.hidden = !willOpen;
       fab.setAttribute("aria-expanded", String(willOpen));
     }
