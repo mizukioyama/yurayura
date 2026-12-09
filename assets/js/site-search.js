@@ -84,7 +84,8 @@
       '<p class="yura-search-hint">キーワードを入力するか、項目を選んでください。</p>' +
       '<div class="yura-search-chips"></div>' +
       '<p class="yura-search-status" aria-live="polite"></p>' +
-      '<ol class="yura-search-results"></ol>';
+      '<ol class="yura-search-results"></ol>' +
+      '<p class="yura-search-help" hidden>見つからない場合は、<a href="https://www.instagram.com/yurayura.art/" target="_blank" rel="noopener noreferrer">InstagramのDM</a>もしくは<a href="./contact.html">お問い合わせ</a>からご連絡ください。</p>';
 
     document.body.appendChild(panel);
     document.body.appendChild(fab);
@@ -92,6 +93,7 @@
     var input = panel.querySelector('.yura-search-input');
     var status = panel.querySelector('.yura-search-status');
     var results = panel.querySelector('.yura-search-results');
+    var help = panel.querySelector('.yura-search-help');
     var chips = panel.querySelector('.yura-search-chips');
 
     function showChips(terms, label) {
@@ -166,6 +168,7 @@
       });
       matched = matched.slice(0, 12);
       status.textContent = matched.length ? matched.length + '件見つかりました' : '見つかりませんでした';
+      help.hidden = matched.length !== 0;
       if (!matched.length) {
         var suggested = suggestionsFor(needle);
         showChips(suggested.length ? suggested : TERMS, suggested.length ? 'もしかして' : 'よく探される項目');
@@ -200,6 +203,7 @@
         if (!needle) {
           results.textContent = '';
           status.textContent = '';
+          help.hidden = true;
           showChips(TERMS, 'よく探される項目');
           return;
         }

@@ -80,6 +80,9 @@ for (const [file, pageTitle] of PAGES) {
     // The chunk before the first heading is the page hero (title and
     // subtitle only); skip it when it carries no sentence of content.
     if (flushed === 1 && !current.anchor && text.length < 60 && !text.includes('。')) return;
+    // A heading with only a stub of text (e.g. a status word) is not a
+    // useful search result; leave it out.
+    if (text.length < 5) return;
     if (text) {
       entries.push({
         page: file,
@@ -100,6 +103,33 @@ for (const [file, pageTitle] of PAGES) {
     }
   }
   flush();
+}
+
+/* The application form sits inside a container that starts hidden
+   (it is revealed by JS during the recruitment window), so the main
+   pass above skips it entirely. Its group headings carry real public
+   information in their hint paragraphs (party details, delivery,
+   publication), so index those hints per group. Groups without hints
+   have no content to search and stay out. */
+{
+  const html = fs.readFileSync(path.join(root, 'apply.html'), 'utf8');
+  const groupRe = /<h3 class="application-group-title" id="([^"]+)">([^<]+)<\/h3>([\s\S]*?)(?=<h3 class="application-group-title"|<\/form>)/g;
+  let gm;
+  while ((gm = groupRe.exec(html)) !== null) {
+    const hints = [...gm[3].matchAll(/<p class="application-hint">([\s\S]*?)<\/p>/g)]
+      .map((m) => stripTags(m[1]))
+      .filter(Boolean);
+    const text = hints.join(' ');
+    if (text.length >= 20) {
+      entries.push({
+        page: 'apply.html',
+        pageTitle: '参加申込',
+        title: stripTags(gm[2]),
+        anchor: gm[1],
+        text: text.slice(0, 1500),
+      });
+    }
+  }
 }
 
 fs.writeFileSync(
