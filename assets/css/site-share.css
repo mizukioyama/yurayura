@@ -10,12 +10,12 @@
   height: 3.25em;
   border-radius: 50%;
   border: 1px solid rgba(48, 58, 5, 0.45);
-  background-color: #303a05;
+  background-color: #f3f3ed;
   background-image:
-    linear-gradient(rgba(48, 58, 5, 0.84), rgba(48, 58, 5, 0.84)),
+    linear-gradient(rgba(243, 243, 237, 0.82), rgba(243, 243, 237, 0.82)),
     url("../img/participation/washi-grain.webp");
   background-size: auto, 160px 160px;
-  color: #f3f3ed;
+  color: #303a05;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -32,22 +32,22 @@
     bottom: calc(var(--bottom-nav-height, 69px) + 12px + 3.25em + 0.75rem);
   }
 }
-@media (max-width: 640px) {
-  .yura-share-fab { left: 0.85rem; bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)); }
-  .yura-share-panel { left: 0.6rem; right: 0.6rem; width: auto; }
-}
 .yura-share-panel {
   position: fixed;
   left: 1rem;
   bottom: calc(1rem + 3.25em + 0.75rem + env(safe-area-inset-bottom, 0px));
   z-index: 90001;
   width: min(22rem, calc(100vw - 2rem));
-  background: var(--color-bg, #f3f3ed);
-  color: var(--color-txt, #303a05);
-  border: 1px solid rgba(48, 58, 5, 0.35);
+  background-color: #303a05;
+  background-image:
+    linear-gradient(rgba(48, 58, 5, 0.88), rgba(48, 58, 5, 0.88)),
+    url("../img/participation/washi-grain.webp");
+  background-size: auto, 160px 160px;
+  color: #f3f3ed;
+  border: 1px solid rgba(243, 243, 237, 0.28);
   border-radius: 1rem;
   box-shadow: 0 12px 32px rgba(30, 36, 3, 0.28);
-  padding: 1rem 1rem 1.1rem;
+  padding: 0.9rem 1rem 1rem;
 }
 .yura-share-head {
   display: flex;
@@ -58,8 +58,8 @@
 .yura-share-close {
   width: 2em;
   height: 2em;
-  border-radius: 50%;
-  border: 1px solid rgba(48, 58, 5, 0.45);
+  border-radius: 0.35rem;
+  border: 1px solid rgba(243, 243, 237, 0.55);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -67,21 +67,21 @@
 }
 .yura-share-actions {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 .yura-share-btn {
   display: block;
   text-align: center;
-  padding: 0.7em 1em;
-  border: 1px solid rgba(48, 58, 5, 0.45);
+  padding: 0.55em 1em;
+  border: 1px solid rgba(243, 243, 237, 0.55);
   border-radius: 999px;
-  color: inherit;
+  color: #303a05;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.35);
+  background: #f3f3ed;
 }
 .yura-share-btn:hover,
 .yura-share-btn:focus-visible {
-  background: rgba(48, 58, 5, 0.08);
+  background: rgba(243, 243, 237, 0.85);
 }
 
 @media (min-width: 1200px) {
@@ -105,4 +105,29 @@
   margin: 0 0 0.8rem;
   word-break: break-all;
   opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .yura-share-fab { left: 0.85rem; bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)); }
+  .yura-share-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  body.side-nav-shown .yura-share-panel {
+    bottom: var(--bottom-nav-height, 69px);
+  }
+}
+
+/* While the share panel is open, keep the right-side buttons out of
+   the way so they do not overlap the panel (mainly the mobile sheet). */
+body.share-open .yura-faq-fab,
+body.share-open .yura-search-fab {
+  visibility: hidden;
 }
