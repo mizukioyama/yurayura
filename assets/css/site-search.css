@@ -133,3 +133,15 @@ body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s 
 @media (min-width: 900px) {
   .yura-search-panel { width: min(35rem, calc(100vw - 2rem)); max-height: min(85vh, 54rem); }
 }
+
+.yura-search-help {
+  margin: 0.9rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(48, 58, 5, 0.25);
+  line-height: 1.7;
+}
+.yura-search-help a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
