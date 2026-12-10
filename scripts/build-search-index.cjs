@@ -17,6 +17,7 @@ const PAGES = [
   ['support.html', '支援者'],
   ['profile.html', '主催者プロフィール'],
   ['contact.html', 'お問い合わせ'],
+  ['party.html', '交流パーティー'],
 ];
 
 function stripTags(html) {

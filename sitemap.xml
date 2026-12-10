@@ -33,4 +33,9 @@
   <url><loc>https://mizukioyama.github.io/yurayura/participate.html</loc></url>
   <url><loc>https://mizukioyama.github.io/yurayura/profile.html</loc></url>
   <url><loc>https://mizukioyama.github.io/yurayura/exhibitions.html</loc></url>
+  <url>
+    <loc>https://mizukioyama.github.io/yurayura/party.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
