@@ -171,7 +171,8 @@
         invalid[0].focus();
         return;
       }
-      setHidden("framing", form.querySelector('input[name="framingChoice"]').checked ? "希望する" : "");
+      var framingChoice = form.querySelector('input[name="framingChoice"]:checked');
+      setHidden("framing", framingChoice && framingChoice.value !== "希望しない" ? "希望する（" + framingChoice.value + "）" : "");
       errorBox.textContent = "";
       valuesList.replaceChildren();
       var skip = { website: true, publishChoice: true, periodChoice: true, tierChoice: true, deliveryChoice: true, framingChoice: true, consent: true };
