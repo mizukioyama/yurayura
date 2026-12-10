@@ -46,7 +46,22 @@
     var tierModal = root.querySelector("#sponsor-tier-modal");
     var tierModalOpen = form.querySelector("#sponsor-tier-modal-open");
     if (tierModal && tierModalOpen && typeof tierModal.showModal === "function") {
-      tierModalOpen.addEventListener("click", function () { tierModal.showModal(); });
+      tierModalOpen.addEventListener("click", function () {
+        tierModal.showModal();
+        // A modal dialog lives in the top layer, above the custom
+        // cursor elements; move them inside so the cursor stays
+        // visible over the dialog, and put them back on close.
+        var cursor = document.getElementById("cursor");
+        var stalker = document.getElementById("stalker");
+        if (cursor) tierModal.appendChild(cursor);
+        if (stalker) tierModal.appendChild(stalker);
+      });
+      tierModal.addEventListener("close", function () {
+        var cursor = document.getElementById("cursor");
+        var stalker = document.getElementById("stalker");
+        if (cursor) document.body.appendChild(cursor);
+        if (stalker) document.body.appendChild(stalker);
+      });
       tierModal.addEventListener("click", function (e) { if (e.target === tierModal) tierModal.close(); });
       tierModal.querySelectorAll("[data-close]").forEach(function (btn) {
         btn.addEventListener("click", function () { tierModal.close(); });
