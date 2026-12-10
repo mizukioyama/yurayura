@@ -578,7 +578,7 @@ nav.path-section {
    field layout so the confirmed input flow keeps the same shape. */
 .application-form-wrap {margin-top:24px}
 .application-form-wrap [hidden] {display:none}
-.application-field {display:grid;gap:8px;margin-block:16px}
+.application-field {display:grid;gap:8px;margin-block:24px}
 .application-field :is(input,textarea,select) {width:100%;box-sizing:border-box;min-width:0;padding:12px;border:1px solid var(--path-rule);background:var(--color-bg);color:inherit;font:inherit;box-shadow:0 1px 3px rgba(30,36,3,0.25)}
 .application-field :is(input,textarea)::placeholder {color:#6d685a}
 .application-form-wrap button {min-height:48px;padding:12px 24px;border:1px solid var(--path-rule);background:transparent;color:inherit;font:inherit;cursor:pointer;margin:8px 8px 8px 0}
@@ -588,16 +588,17 @@ nav.path-section {
 .application-consent {display:flex;align-items:center;gap:12px;min-height:48px}
 .application-consent input {width:24px;height:24px;flex:none}
 .application-trap {position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.application-form-wrap .application-hint {margin:0}
+.application-form-wrap .application-hint {margin:-4px 0 0}
 .application-form-wrap > p {margin-block:0}
 .application-hint strong {font-weight:700}
-.application-group-title {font-weight:700;margin:40px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--path-rule)}
+.application-group-title {font-weight:700;margin:48px 0 0;padding-bottom:8px;border-bottom:1px solid var(--path-rule)}
+.application-group-title + .application-field {margin-top:10px}
 .application-group-title:first-of-type {margin-top:8px}
 .application-field :is(label, .application-field-label) {font-weight:700}
 .application-required {display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;background:var(--color-txt);color:var(--color-bg);font-weight:700;letter-spacing:.08em;vertical-align:2px}
 .application-works-inputs {display:flex;align-items:center;gap:12px}
 .application-works-inputs select {max-width:240px}
-.application-choices {display:flex;flex-wrap:wrap;gap:8px}
+.application-choices {display:flex;flex-wrap:wrap;gap:4px 16px}
 .application-choice {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 4px;cursor:pointer}
 .application-choice input {width:16px;height:16px;flex:none;margin:0}
 .application-choice:has(input:checked) {font-weight:600}
