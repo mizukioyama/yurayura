@@ -89,10 +89,6 @@
     var framingFields = form.querySelector("#sponsor-framing-fields");
     var publishNameFields = form.querySelector("#sponsor-publish-name-fields");
     var publishPeriodFields = form.querySelector("#sponsor-publish-period-fields");
-    var selectedCards = form.querySelector("#sponsor-selected-cards");
-    var addCards = form.querySelector("#sponsor-add-cards");
-    var addButton = form.querySelector("#sponsor-tier-add");
-    var pickerOpen = false;
     var breakdownText = form.querySelector("#sponsor-breakdown");
     var totalText = form.querySelector("#sponsor-total");
     var tierError = form.querySelector("#sponsor-tier-error");
@@ -102,6 +98,8 @@
         card: card,
         tier: card.dataset.tier,
         amount: parseInt(card.dataset.amount, 10),
+        check: card.querySelector("[data-tier-check]"),
+        quantityWrap: card.querySelector("[data-quantity-wrap]"),
         input: card.querySelector("[data-quantity-input]"),
         minus: card.querySelector("[data-quantity-minus]"),
         plus: card.querySelector("[data-quantity-plus]")
@@ -110,8 +108,8 @@
 
     function cardQuantity(entry) {
       var n = parseInt(entry.input.value, 10);
-      if (isNaN(n)) return 0;
-      return Math.min(QUANTITY_MAX, Math.max(0, n));
+      if (isNaN(n)) return 1;
+      return Math.min(QUANTITY_MAX, Math.max(1, n));
     }
 
     function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
@@ -119,35 +117,15 @@
     function selection() {
       return tierCards
         .map(function (entry) { return { tier: entry.tier, amount: entry.amount, quantity: cardQuantity(entry) }; })
-        .filter(function (item) { return item.quantity > 0; });
-    }
-
-    // Only chosen tiers stay on screen: a card lives in the selected
-    // list while its quantity is 1+, otherwise in the add list, which
-    // is shown only while the picker is open.
-    function renderCards() {
-      tierCards.forEach(function (entry) {
-        var target = cardQuantity(entry) > 0 ? selectedCards : addCards;
-        if (entry.card.parentNode !== target) target.appendChild(entry.card);
-      });
-      // Keep both lists in amount order.
-      [selectedCards, addCards].forEach(function (list) {
-        tierCards.forEach(function (entry) {
-          if (entry.card.parentNode === list) list.appendChild(entry.card);
-        });
-      });
-      var hasUnselected = tierCards.some(function (entry) { return cardQuantity(entry) === 0; });
-      if (!hasUnselected) pickerOpen = false;
-      addCards.hidden = !pickerOpen;
-      addButton.setAttribute("aria-expanded", String(pickerOpen));
-      addButton.disabled = !hasUnselected;
+        .filter(function (item, index) { return tierCards[index].check.checked; });
     }
 
     function updateSelection() {
       tierCards.forEach(function (entry) {
         var n = cardQuantity(entry);
-        entry.card.classList.toggle("is-selected", n > 0);
-        entry.minus.disabled = n <= 0;
+        entry.card.classList.toggle("is-selected", entry.check.checked);
+        entry.quantityWrap.hidden = !entry.check.checked;
+        entry.minus.disabled = n <= 1;
         entry.plus.disabled = n >= QUANTITY_MAX;
       });
       var items = selection();
@@ -155,7 +133,7 @@
       var totalAmount = items.reduce(function (sum, item) { return sum + item.amount * item.quantity; }, 0);
       if (items.length) {
         breakdownText.classList.remove("sponsor-breakdown-empty");
-        breakdownText.textContent = "内訳：" + items.map(function (item) { return item.tier + " × " + item.quantity + "口"; }).join(" ＋ ");
+        breakdownText.textContent = "内訳：" + items.map(function (item) { return item.tier + " × " + item.quantity + "個"; }).join(" ＋ ");
         breakdownText.hidden = false;
         tierError.textContent = "";
       } else {
@@ -187,33 +165,24 @@
       return items;
     }
 
-    addButton.addEventListener("click", function () {
-      pickerOpen = !pickerOpen;
-      renderCards();
-    });
-
     tierCards.forEach(function (entry) {
-      entry.minus.addEventListener("click", function () {
-        entry.input.value = String(Math.max(0, cardQuantity(entry) - 1));
+      entry.check.addEventListener("change", function () {
+        // Unchecking resets the quantity; re-checking starts from 1.
+        if (!entry.check.checked) entry.input.value = "1";
         updateSelection();
-        renderCards();
-        // At 0 the card leaves the screen; keep focus somewhere useful.
-        if (cardQuantity(entry) === 0 && !pickerOpen) addButton.focus();
+      });
+      entry.minus.addEventListener("click", function () {
+        entry.input.value = String(Math.max(1, cardQuantity(entry) - 1));
+        updateSelection();
       });
       entry.plus.addEventListener("click", function () {
-        var wasZero = cardQuantity(entry) === 0;
         entry.input.value = String(Math.min(QUANTITY_MAX, cardQuantity(entry) + 1));
         updateSelection();
-        if (wasZero) pickerOpen = false;
-        renderCards();
-        if (wasZero) entry.plus.focus();
       });
       entry.input.addEventListener("input", updateSelection);
       entry.input.addEventListener("change", function () {
         entry.input.value = String(cardQuantity(entry));
         updateSelection();
-        if (cardQuantity(entry) > 0) pickerOpen = false;
-        renderCards();
       });
     });
 
@@ -231,7 +200,6 @@
       }
       tierFields.hidden = false;
       updateSelection();
-      renderCards();
     }
     form.querySelectorAll('input[name="publishChoice"], input[name="deliveryChoice"]').forEach(function (el) {
       el.addEventListener("change", updateVisibility);
@@ -268,9 +236,7 @@
       if (!items.length) {
         tierError.textContent = "協賛種別を1つ以上選んでください。";
         errorBox.textContent = "協賛種別を1つ以上選んでください。";
-        pickerOpen = true;
-        renderCards();
-        tierCards[0].plus.focus();
+        tierCards[0].check.focus();
         return;
       }
       var delivery = chosen("deliveryChoice");
@@ -310,12 +276,13 @@
         if (!el.name || skip[el.name]) return;
         if (!el.value.trim()) return;
         var label = form.querySelector('label[for="' + el.id + '"]');
-        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別（内訳）", quantity: "合計口数", delivery: "お礼の品の受け取り", framing: "額装（別料金）", total: "合計" };
+        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別（内訳）", quantity: "合計個数", delivery: "お礼の品の受け取り", framing: "額装（別料金）", total: "合計" };
         var dt = document.createElement("dt");
         dt.textContent = label ? label.textContent.replace(/必須/g, "").trim() : (fallbackLabels[el.name] || el.name);
         var dd = document.createElement("dd");
         dd.textContent = el.name === "total" ? yen(parseInt(el.value, 10) || 0)
-          : el.name === "quantity" ? el.value + "口"
+          : el.name === "quantity" ? el.value + "個"
+          : el.name === "tier" ? el.value.replace(/口/g, "個")
           : el.value;
         valuesList.append(dt, dd);
       });
@@ -345,7 +312,7 @@
       sendButton.textContent = "送信中...";
       try {
         var body = new FormData(form);
-        ["publishChoice", "periodChoice", "deliveryChoice", "framingChoice"].forEach(function (key) { body.delete(key); });
+        ["publishChoice", "periodChoice", "deliveryChoice", "framingChoice", "tierChoice"].forEach(function (key) { body.delete(key); });
         var response = await fetch(form.dataset.sponsorEndpoint, {
           method: "POST",
           body: body,

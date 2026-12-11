@@ -603,39 +603,33 @@ nav.path-section {
 .application-choice input {width:16px;height:16px;flex:none;margin:0}
 .application-choice:has(input:checked) {font-weight:600}
 .application-choice:has(input:focus-visible) {outline:2px solid currentColor;outline-offset:4px}
-/* Sponsor tiers: only chosen tiers stay on screen. Unchosen tiers
-   open in the add list; quantity 0 removes the card again. */
-.sponsor-tier-cards {display:grid;gap:8px}
-.sponsor-tier-cards:empty {display:none}
-.sponsor-tier-card {display:flex;align-items:center;gap:12px;min-height:82px;box-sizing:border-box;padding:8px 24px;border:1px solid var(--path-rule);border-radius:12px;background:#fbfbf7;box-shadow:0 1px 3px rgba(30,36,3,0.18)}
-.sponsor-tier-card.is-selected {border:2px solid #5c6e1f;padding:7px 23px}
-.sponsor-tier-card__text {flex:1 1 auto;min-width:0}
-.sponsor-tier-card .tier-amount {font-weight:700;line-height:1.25;white-space:nowrap}
-.sponsor-tier-card .tier-detail {line-height:1.4;margin-top:2px;white-space:nowrap}
-.tier-detail-break {display:none}
-.sponsor-quantity {display:flex;align-items:center;gap:6px;flex:none}
+/* Sponsor tiers (check B): every kind stays listed; checking one
+   reveals its quantity stepper below it. */
+.sponsor-tier-rows {display:grid}
+.sponsor-tier-row {display:grid;align-content:start;min-height:72px;box-sizing:border-box;padding:8px 0}
+.sponsor-tier-row.is-selected {min-height:112px}
+.sponsor-tier-check {display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer}
+.sponsor-tier-check .sponsor-tier-checkbox {appearance:none;-webkit-appearance:none;box-sizing:border-box;width:28px;height:28px;flex:none;margin:0;padding:0;border:3px solid #5c6e1f;border-radius:6px;background:transparent;cursor:pointer;position:relative}
+.sponsor-tier-check .sponsor-tier-checkbox:checked::after {content:"";position:absolute;left:7px;top:2px;width:8px;height:15px;border:solid #5c6e1f;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.sponsor-tier-check .sponsor-tier-checkbox:focus-visible {outline:2px solid #5c6e1f;outline-offset:3px}
+.sponsor-tier-row__text {min-width:0}
+.sponsor-tier-row .tier-amount {font-weight:700;line-height:1.25;white-space:nowrap}
+.sponsor-tier-row .tier-detail {line-height:1.4;margin-top:2px}
+.sponsor-quantity {display:flex;align-items:center;gap:6px;margin:2px 0 0 40px}
+.sponsor-quantity[hidden] {display:none}
 /* 44px tap target with the visible circle drawn at 32px. */
 .application-form-wrap .sponsor-quantity-button {width:44px;height:44px;min-width:44px;min-height:44px;flex:none;padding:6px;margin:0;border:0;border-radius:50%;background:radial-gradient(circle,#5c6e1f 15.5px,transparent 16px);color:#f3f3ed;line-height:1;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .application-form-wrap .sponsor-quantity-button::before,.application-form-wrap .sponsor-quantity-button::after {display:none}
 .application-form-wrap .sponsor-quantity-button:hover:not(:disabled) {background:radial-gradient(circle,#4c5c19 15.5px,transparent 16px);color:#f3f3ed;transform:none}
 .application-form-wrap .sponsor-quantity-button:disabled {background:radial-gradient(circle,rgba(48,58,5,0.14) 15.5px,transparent 16px);color:rgba(48,58,5,0.45);cursor:default}
 .application-field .sponsor-quantity input {width:32px;height:32px;flex:none;padding:0;text-align:center;border-radius:8px}
-.sponsor-quantity-unit {display:none}
-.application-form-wrap .sponsor-tier-add {width:100%;min-height:52px;margin:0;padding:12px 24px;border:1px solid #303a05;border-radius:999px;background:#303a05;color:#f3f3ed;font-weight:700;box-shadow:0 4px 12px rgba(30,36,3,0.42),0 2px 4px rgba(30,36,3,0.28);backdrop-filter:none;-webkit-backdrop-filter:none}
-.application-form-wrap .sponsor-tier-add::before,.application-form-wrap .sponsor-tier-add::after {display:none}
-.application-form-wrap .sponsor-tier-add:hover:not(:disabled) {background:#232a04;color:#f3f3ed;transform:none}
-.application-form-wrap .sponsor-tier-add:disabled {opacity:.45;cursor:default}
-#sponsor-tier-fields .sponsor-tier-guide {margin:0}
-#sponsor-tier-fields .sponsor-tier-modal-open {width:100%;margin:0}
-.sponsor-summary {display:grid;gap:6px;padding:16px 20px;border:1px solid var(--path-rule);border-radius:12px;background:rgba(92,110,31,0.08)}
+#sponsor-tier-fields .sponsor-tier-modal-open {width:100%;min-height:52px;margin:8px 0 0;padding:12px 24px;font-weight:700}
+.sponsor-summary {display:grid;gap:6px;margin-top:16px}
 .sponsor-summary p {margin:0}
 .sponsor-breakdown-empty {color:rgba(48,58,5,0.65)}
 .application-form-wrap .sponsor-total {font-weight:700;line-height:1.3}
 .sponsor-tier-error {color:#8a2b12;font-weight:700}
 .sponsor-tier-error:empty {display:none}
-@media (max-width:767px) {
-.tier-detail-break {display:inline}
-}
 .application-field :is(input,textarea) {transition:border-color .2s ease,box-shadow .2s ease}
 .application-form-wrap button {transition:opacity .2s ease,transform .15s ease}
 .application-form-wrap button:not(:disabled):active {transform:scale(.98)}

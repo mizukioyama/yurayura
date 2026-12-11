@@ -167,11 +167,11 @@
 .support-page .sponsor-tier-modal-open {
   margin-top: 8px;
   padding: 12px 24px;
-  border: 1px solid #5c6e1f;
+  border: 1px solid #303a05;
   border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  box-shadow: none;
+  background: #303a05;
+  color: #f3f3ed;
+  box-shadow: 0 4px 12px rgba(30, 36, 3, 0.42), 0 2px 4px rgba(30, 36, 3, 0.28);
   cursor: pointer;
 }
 .support-page dialog.sponsor-tier-modal {
