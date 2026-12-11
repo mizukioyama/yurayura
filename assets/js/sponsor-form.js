@@ -89,6 +89,51 @@
     var framingFields = form.querySelector("#sponsor-framing-fields");
     var publishNameFields = form.querySelector("#sponsor-publish-name-fields");
     var publishPeriodFields = form.querySelector("#sponsor-publish-period-fields");
+    var quantityFields = form.querySelector("#sponsor-quantity-fields");
+    var quantityInput = form.querySelector("#sponsor-quantity");
+    var quantityMinus = form.querySelector("#sponsor-quantity-minus");
+    var quantityPlus = form.querySelector("#sponsor-quantity-plus");
+    var totalText = form.querySelector("#sponsor-total");
+    var TIER_AMOUNTS = { "3,000円": 3000, "5,000円": 5000, "10,000円": 10000, "20,000円": 20000, "35,000円": 35000, "50,000円": 50000 };
+    var QUANTITY_MAX = 10;
+
+    function quantity() {
+      var n = parseInt(quantityInput.value, 10);
+      if (isNaN(n)) return 1;
+      return Math.min(QUANTITY_MAX, Math.max(1, n));
+    }
+
+    function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+
+    function updateTotal() {
+      var tier = chosen("tierChoice");
+      var amount = TIER_AMOUNTS[tier];
+      var n = quantity();
+      quantityMinus.disabled = n <= 1;
+      quantityPlus.disabled = n >= QUANTITY_MAX;
+      if (!amount) {
+        totalText.textContent = "";
+        setHidden("total", "");
+        return;
+      }
+      var total = yen(amount * n) + "（" + tier + " × " + n + "口）";
+      totalText.textContent = "合計 " + total;
+      setHidden("total", total);
+    }
+
+    quantityMinus.addEventListener("click", function () {
+      quantityInput.value = String(Math.max(1, quantity() - 1));
+      updateTotal();
+    });
+    quantityPlus.addEventListener("click", function () {
+      quantityInput.value = String(Math.min(QUANTITY_MAX, quantity() + 1));
+      updateTotal();
+    });
+    quantityInput.addEventListener("input", updateTotal);
+    quantityInput.addEventListener("change", function () {
+      quantityInput.value = String(quantity());
+      updateTotal();
+    });
 
     function clearGroup(container) {
       container.querySelectorAll('input[type="radio"]').forEach(function (el) { el.checked = false; });
@@ -104,6 +149,9 @@
       }
       tierFields.hidden = false;
       var hasTier = !!chosen("tierChoice");
+      quantityFields.hidden = !hasTier;
+      if (!hasTier) quantityInput.value = "1";
+      updateTotal();
       deliveryFields.hidden = !hasTier;
       if (!hasTier) {
         clearGroup(deliveryFields);
@@ -158,6 +206,8 @@
         return;
       }
       setHidden("tier", tier);
+      quantityInput.value = String(quantity());
+      updateTotal();
       var delivery = chosen("deliveryChoice");
       if (!delivery) {
         errorBox.textContent = "お礼の品の受け取り方法を選択してください。";
@@ -195,7 +245,7 @@
         if (skip[el.name]) return;
         if (!el.value.trim()) return;
         var label = form.querySelector('label[for="' + el.id + '"]');
-        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別", delivery: "お礼の品の受け取り", framing: "額装（別料金）" };
+        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別", delivery: "お礼の品の受け取り", framing: "額装（別料金）", total: "合計" };
         var dt = document.createElement("dt");
         dt.textContent = label ? label.textContent.replace(/必須/g, "").trim() : (fallbackLabels[el.name] || el.name);
         var dd = document.createElement("dd");

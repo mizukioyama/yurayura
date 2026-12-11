@@ -603,6 +603,11 @@ nav.path-section {
 .application-choice input {width:16px;height:16px;flex:none;margin:0}
 .application-choice:has(input:checked) {font-weight:600}
 .application-choice:has(input:focus-visible) {outline:2px solid currentColor;outline-offset:4px}
+.sponsor-quantity {display:flex;align-items:center;gap:8px}
+.application-form-wrap .sponsor-quantity-button {width:48px;height:48px;min-height:48px;flex:none;padding:0;margin:0;border:1px solid var(--path-rule);background:var(--color-bg);box-shadow:0 1px 3px rgba(30,36,3,0.25)}
+.sponsor-quantity-button:disabled {opacity:.35;cursor:default}
+.application-field .sponsor-quantity input {width:5em;text-align:center}
+.application-form-wrap .sponsor-total {font-weight:700}
 .application-field :is(input,textarea) {transition:border-color .2s ease,box-shadow .2s ease}
 .application-form-wrap button {transition:opacity .2s ease,transform .15s ease}
 .application-form-wrap button:not(:disabled):active {transform:scale(.98)}
