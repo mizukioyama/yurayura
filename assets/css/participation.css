@@ -609,8 +609,8 @@ nav.path-section {
 .sponsor-tier-row {display:grid;align-content:start;min-height:72px;box-sizing:border-box;padding:8px 0}
 .sponsor-tier-row.is-selected {min-height:112px}
 .sponsor-tier-check {display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer}
-.sponsor-tier-check .sponsor-tier-checkbox {appearance:none;-webkit-appearance:none;box-sizing:border-box;width:28px;height:28px;flex:none;margin:0;padding:0;border:3px solid #5c6e1f;border-radius:6px;background:transparent;cursor:pointer;position:relative}
-.sponsor-tier-check .sponsor-tier-checkbox:checked::after {content:"";position:absolute;left:7px;top:2px;width:8px;height:15px;border:solid #5c6e1f;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.sponsor-tier-check .sponsor-tier-checkbox {appearance:none;-webkit-appearance:none;box-sizing:border-box;width:18px;height:18px;flex:none;margin:0;padding:0;border:2px solid #5c6e1f;border-radius:4px;background:transparent;cursor:pointer;position:relative}
+.sponsor-tier-check .sponsor-tier-checkbox:checked::after {content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #5c6e1f;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .sponsor-tier-check .sponsor-tier-checkbox:focus-visible {outline:2px solid #5c6e1f;outline-offset:3px}
 .sponsor-tier-row__text {min-width:0}
 .sponsor-tier-row .tier-amount {font-weight:700;line-height:1.25;white-space:nowrap}
