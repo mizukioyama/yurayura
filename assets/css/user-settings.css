@@ -355,6 +355,42 @@ h1.fv__ttl {
   font-size: calc(var(--type-body-size) * 1.05);
 }
 
+/* participation.css: sponsor tier cards (multiple tiers x quantity). */
+.sponsor-tier-card .tier-amount {
+  font-size: 24px;
+}
+.sponsor-tier-card .tier-detail {
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .sponsor-tier-card .tier-detail {
+    font-size: 13px;
+  }
+}
+.sponsor-quantity-button {
+  font-size: 20px;
+}
+.sponsor-quantity-input {
+  font-size: 18px;
+}
+.sponsor-quantity-unit {
+  font-size: 14px;
+}
+.sponsor-breakdown {
+  font-size: 16px;
+}
+.sponsor-total {
+  font-size: 28px;
+}
+.sponsor-tier-error {
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .sponsor-tier-card .tier-amount {
+    font-size: 20px;
+  }
+}
+
 /* gallery-category-pc.css: typography only; layout remains in the component stylesheet. */
 @media screen and (min-width: 1200px) {
   .gallery-page .gallery-sidebar__label {
