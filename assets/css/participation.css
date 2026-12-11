@@ -603,11 +603,40 @@ nav.path-section {
 .application-choice input {width:16px;height:16px;flex:none;margin:0}
 .application-choice:has(input:checked) {font-weight:600}
 .application-choice:has(input:focus-visible) {outline:2px solid currentColor;outline-offset:4px}
-.sponsor-quantity {display:flex;align-items:center;gap:8px}
-.application-form-wrap .sponsor-quantity-button {width:48px;height:48px;min-height:48px;flex:none;padding:0;margin:0;border:1px solid var(--path-rule);background:var(--color-bg);box-shadow:0 1px 3px rgba(30,36,3,0.25)}
-.sponsor-quantity-button:disabled {opacity:.35;cursor:default}
-.application-field .sponsor-quantity input {width:5em;text-align:center}
-.application-form-wrap .sponsor-total {font-weight:700}
+.sponsor-tier-cards {display:grid;gap:14px}
+.sponsor-tier-card {display:flex;align-items:center;gap:12px;min-height:100px;box-sizing:border-box;padding:14px 20px;border:1px solid var(--path-rule);border-radius:14px;background:#fbfbf7;box-shadow:0 1px 3px rgba(30,36,3,0.18)}
+.sponsor-tier-card.is-selected {border:2px solid #5c6e1f;padding:13px 19px}
+.sponsor-tier-card__text {flex:1 1 auto;min-width:0}
+.sponsor-tier-card .tier-amount {line-height:1.25}
+.sponsor-tier-card .tier-detail {line-height:1.5;margin-top:4px}
+.tier-detail-break {display:none}
+.sponsor-quantity {display:flex;align-items:center;gap:8px;flex:none}
+.application-form-wrap .sponsor-quantity-button {width:48px;height:48px;min-width:48px;min-height:48px;flex:none;padding:0;margin:0;border:1px solid #5c6e1f;border-radius:50%;background:#5c6e1f;color:#f3f3ed;line-height:1;box-shadow:0 2px 6px rgba(30,36,3,0.3)}
+.application-form-wrap .sponsor-quantity-button:disabled {border-color:transparent;background:rgba(48,58,5,0.14);color:rgba(48,58,5,0.45);box-shadow:none;cursor:default}
+.application-field .sponsor-quantity input {width:52px;height:48px;flex:none;padding:0;text-align:center;border-radius:8px}
+.sponsor-quantity-unit {flex:none}
+.sponsor-summary {display:grid;gap:6px;padding:18px 20px;border:1px solid var(--path-rule);border-radius:14px;background:rgba(92,110,31,0.08)}
+.sponsor-summary p {margin:0}
+.application-form-wrap .sponsor-total {font-weight:700;line-height:1.3}
+.sponsor-tier-error {color:#8a2b12;font-weight:700}
+.sponsor-tier-error:empty {display:none}
+@media (min-width:768px) {
+.sponsor-tier-card {min-height:92px}
+}
+@media (max-width:767px) {
+/* The form column is about 302px at 390px wide, so the card
+   padding and gaps shrink to keep the amount on one line. */
+.sponsor-tier-card {gap:8px;padding:10px 16px}
+.sponsor-tier-card.is-selected {padding:9px 15px}
+.sponsor-tier-card .tier-detail {line-height:1.4;margin-top:2px}
+.tier-detail-break {display:inline}
+.sponsor-tier-card .tier-amount {white-space:nowrap}
+.sponsor-quantity {gap:4px}
+.application-form-wrap .sponsor-quantity-button {width:44px;height:44px;min-width:44px;min-height:44px}
+.application-field .sponsor-quantity input {width:44px;height:44px}
+.sponsor-quantity-unit {display:none}
+.sponsor-summary {padding:16px}
+}
 .application-field :is(input,textarea) {transition:border-color .2s ease,box-shadow .2s ease}
 .application-form-wrap button {transition:opacity .2s ease,transform .15s ease}
 .application-form-wrap button:not(:disabled):active {transform:scale(.98)}

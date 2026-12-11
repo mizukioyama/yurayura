@@ -6,8 +6,8 @@
  * the date check here only controls what the page shows.
  *
  * Payment guidance is sent by the receiver's automatic reply:
- * the Square payment link for the chosen tier (money sponsorship)
- * is included there. Bank transfer details are never sent
+ * the Square payment links for the chosen tiers (money
+ * sponsorship, multiple tiers x up to 5 each) are included there. Bank transfer details are never sent
  * automatically; they are provided individually after review,
  * the same policy as the participation fee.
  */
@@ -89,50 +89,91 @@
     var framingFields = form.querySelector("#sponsor-framing-fields");
     var publishNameFields = form.querySelector("#sponsor-publish-name-fields");
     var publishPeriodFields = form.querySelector("#sponsor-publish-period-fields");
-    var quantityFields = form.querySelector("#sponsor-quantity-fields");
-    var quantityInput = form.querySelector("#sponsor-quantity");
-    var quantityMinus = form.querySelector("#sponsor-quantity-minus");
-    var quantityPlus = form.querySelector("#sponsor-quantity-plus");
+    var breakdownText = form.querySelector("#sponsor-breakdown");
     var totalText = form.querySelector("#sponsor-total");
-    var TIER_AMOUNTS = { "3,000円": 3000, "5,000円": 5000, "10,000円": 10000, "20,000円": 20000, "35,000円": 35000, "50,000円": 50000 };
-    var QUANTITY_MAX = 10;
+    var tierError = form.querySelector("#sponsor-tier-error");
+    var QUANTITY_MAX = 5;
+    var tierCards = Array.from(form.querySelectorAll("[data-tier-card]")).map(function (card) {
+      return {
+        card: card,
+        tier: card.dataset.tier,
+        amount: parseInt(card.dataset.amount, 10),
+        input: card.querySelector("[data-quantity-input]"),
+        minus: card.querySelector("[data-quantity-minus]"),
+        plus: card.querySelector("[data-quantity-plus]")
+      };
+    });
 
-    function quantity() {
-      var n = parseInt(quantityInput.value, 10);
-      if (isNaN(n)) return 1;
-      return Math.min(QUANTITY_MAX, Math.max(1, n));
+    function cardQuantity(entry) {
+      var n = parseInt(entry.input.value, 10);
+      if (isNaN(n)) return 0;
+      return Math.min(QUANTITY_MAX, Math.max(0, n));
     }
 
     function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
 
-    function updateTotal() {
-      var tier = chosen("tierChoice");
-      var amount = TIER_AMOUNTS[tier];
-      var n = quantity();
-      quantityMinus.disabled = n <= 1;
-      quantityPlus.disabled = n >= QUANTITY_MAX;
-      if (!amount) {
-        totalText.textContent = "";
-        setHidden("total", "");
-        return;
-      }
-      var total = yen(amount * n) + "（" + tier + " × " + n + "口）";
-      totalText.textContent = "合計 " + total;
-      setHidden("total", total);
+    function selection() {
+      return tierCards
+        .map(function (entry) { return { tier: entry.tier, amount: entry.amount, quantity: cardQuantity(entry) }; })
+        .filter(function (item) { return item.quantity > 0; });
     }
 
-    quantityMinus.addEventListener("click", function () {
-      quantityInput.value = String(Math.max(1, quantity() - 1));
-      updateTotal();
-    });
-    quantityPlus.addEventListener("click", function () {
-      quantityInput.value = String(Math.min(QUANTITY_MAX, quantity() + 1));
-      updateTotal();
-    });
-    quantityInput.addEventListener("input", updateTotal);
-    quantityInput.addEventListener("change", function () {
-      quantityInput.value = String(quantity());
-      updateTotal();
+    function updateSelection() {
+      tierCards.forEach(function (entry) {
+        var n = cardQuantity(entry);
+        entry.card.classList.toggle("is-selected", n > 0);
+        entry.minus.disabled = n <= 0;
+        entry.plus.disabled = n >= QUANTITY_MAX;
+      });
+      var items = selection();
+      var totalQuantity = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
+      var totalAmount = items.reduce(function (sum, item) { return sum + item.amount * item.quantity; }, 0);
+      if (items.length) {
+        breakdownText.textContent = "内訳：" + items.map(function (item) { return item.tier + " × " + item.quantity + "口"; }).join(" ＋ ");
+        breakdownText.hidden = false;
+        tierError.textContent = "";
+      } else {
+        breakdownText.textContent = "";
+        breakdownText.hidden = true;
+      }
+      totalText.textContent = "合計 " + yen(totalAmount);
+      setHidden("items", JSON.stringify(items));
+      setHidden("tier", items.map(function (item) { return item.tier + "×" + item.quantity + "口"; }).join("、"));
+      setHidden("quantity", String(totalQuantity));
+      setHidden("total", String(totalAmount));
+      var hasSelection = items.length > 0;
+      deliveryFields.hidden = !hasSelection;
+      if (!hasSelection) {
+        clearGroup(deliveryFields);
+        addressFields.hidden = true;
+        clearGroup(addressFields);
+        framingFields.hidden = true;
+        clearGroup(framingFields);
+      } else {
+        var byPost = chosen("deliveryChoice") === "郵送を希望";
+        addressFields.hidden = !byPost;
+        if (!byPost) clearGroup(addressFields);
+        var showFraming = items.some(function (item) { return item.amount >= 10000; });
+        framingFields.hidden = !showFraming;
+        if (!showFraming) clearGroup(framingFields);
+      }
+      return items;
+    }
+
+    tierCards.forEach(function (entry) {
+      entry.minus.addEventListener("click", function () {
+        entry.input.value = String(Math.max(0, cardQuantity(entry) - 1));
+        updateSelection();
+      });
+      entry.plus.addEventListener("click", function () {
+        entry.input.value = String(Math.min(QUANTITY_MAX, cardQuantity(entry) + 1));
+        updateSelection();
+      });
+      entry.input.addEventListener("input", updateSelection);
+      entry.input.addEventListener("change", function () {
+        entry.input.value = String(cardQuantity(entry));
+        updateSelection();
+      });
     });
 
     function clearGroup(container) {
@@ -148,28 +189,9 @@
         clearGroup(publishPeriodFields);
       }
       tierFields.hidden = false;
-      var hasTier = !!chosen("tierChoice");
-      quantityFields.hidden = !hasTier;
-      if (!hasTier) quantityInput.value = "1";
-      updateTotal();
-      deliveryFields.hidden = !hasTier;
-      if (!hasTier) {
-        clearGroup(deliveryFields);
-        addressFields.hidden = true;
-        clearGroup(addressFields);
-        framingFields.hidden = true;
-        clearGroup(framingFields);
-      } else {
-        var byPost = chosen("deliveryChoice") === "郵送を希望";
-        addressFields.hidden = !byPost;
-        if (!byPost) clearGroup(addressFields);
-        var tierNow = chosen("tierChoice");
-        var showFraming = tierNow !== "" && tierNow !== "3,000円" && tierNow !== "5,000円";
-        framingFields.hidden = !showFraming;
-        if (!showFraming) clearGroup(framingFields);
-      }
+      updateSelection();
     }
-    form.querySelectorAll('input[name="publishChoice"], input[name="tierChoice"], input[name="deliveryChoice"]').forEach(function (el) {
+    form.querySelectorAll('input[name="publishChoice"], input[name="deliveryChoice"]').forEach(function (el) {
       el.addEventListener("change", updateVisibility);
     });
     updateVisibility();
@@ -199,15 +221,14 @@
         form.querySelector("#sponsor-publish-name").value = "";
       }
       setHidden("kind", "金銭");
-      var tier = chosen("tierChoice");
-      if (!tier) {
-        errorBox.textContent = "協賛種別を選択してください。";
-        form.querySelector('input[name="tierChoice"]').focus();
+      tierCards.forEach(function (entry) { entry.input.value = String(cardQuantity(entry)); });
+      var items = updateSelection();
+      if (!items.length) {
+        tierError.textContent = "協賛種別を1つ以上選んでください。";
+        errorBox.textContent = "協賛種別を1つ以上選んでください。";
+        tierCards[0].plus.focus();
         return;
       }
-      setHidden("tier", tier);
-      quantityInput.value = String(quantity());
-      updateTotal();
       var delivery = chosen("deliveryChoice");
       if (!delivery) {
         errorBox.textContent = "お礼の品の受け取り方法を選択してください。";
@@ -240,16 +261,18 @@
       setHidden("framing", framingChoice && framingChoice.value !== "希望しない" ? "希望する（" + framingChoice.value + "）" : "");
       errorBox.textContent = "";
       valuesList.replaceChildren();
-      var skip = { website: true, publishChoice: true, periodChoice: true, tierChoice: true, deliveryChoice: true, framingChoice: true, consent: true };
+      var skip = { website: true, publishChoice: true, periodChoice: true, items: true, deliveryChoice: true, framingChoice: true, consent: true };
       form.querySelectorAll("input:not([type=checkbox]):not([type=radio]), textarea").forEach(function (el) {
-        if (skip[el.name]) return;
+        if (!el.name || skip[el.name]) return;
         if (!el.value.trim()) return;
         var label = form.querySelector('label[for="' + el.id + '"]');
-        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別", delivery: "お礼の品の受け取り", framing: "額装（別料金）", total: "合計" };
+        var fallbackLabels = { publish: "お名前の掲載", publishPeriod: "掲載の期間", kind: "協賛の種別", tier: "協賛種別（内訳）", quantity: "合計口数", delivery: "お礼の品の受け取り", framing: "額装（別料金）", total: "合計" };
         var dt = document.createElement("dt");
         dt.textContent = label ? label.textContent.replace(/必須/g, "").trim() : (fallbackLabels[el.name] || el.name);
         var dd = document.createElement("dd");
-        dd.textContent = el.value;
+        dd.textContent = el.name === "total" ? yen(parseInt(el.value, 10) || 0)
+          : el.name === "quantity" ? el.value + "口"
+          : el.value;
         valuesList.append(dt, dd);
       });
       form.hidden = true;
@@ -278,7 +301,7 @@
       sendButton.textContent = "送信中...";
       try {
         var body = new FormData(form);
-        ["publishChoice", "periodChoice", "tierChoice", "deliveryChoice", "framingChoice"].forEach(function (key) { body.delete(key); });
+        ["publishChoice", "periodChoice", "deliveryChoice", "framingChoice"].forEach(function (key) { body.delete(key); });
         var response = await fetch(form.dataset.sponsorEndpoint, {
           method: "POST",
           body: body,
