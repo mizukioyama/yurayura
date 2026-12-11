@@ -89,6 +89,10 @@
     var framingFields = form.querySelector("#sponsor-framing-fields");
     var publishNameFields = form.querySelector("#sponsor-publish-name-fields");
     var publishPeriodFields = form.querySelector("#sponsor-publish-period-fields");
+    var selectedCards = form.querySelector("#sponsor-selected-cards");
+    var addCards = form.querySelector("#sponsor-add-cards");
+    var addButton = form.querySelector("#sponsor-tier-add");
+    var pickerOpen = false;
     var breakdownText = form.querySelector("#sponsor-breakdown");
     var totalText = form.querySelector("#sponsor-total");
     var tierError = form.querySelector("#sponsor-tier-error");
@@ -118,6 +122,27 @@
         .filter(function (item) { return item.quantity > 0; });
     }
 
+    // Only chosen tiers stay on screen: a card lives in the selected
+    // list while its quantity is 1+, otherwise in the add list, which
+    // is shown only while the picker is open.
+    function renderCards() {
+      tierCards.forEach(function (entry) {
+        var target = cardQuantity(entry) > 0 ? selectedCards : addCards;
+        if (entry.card.parentNode !== target) target.appendChild(entry.card);
+      });
+      // Keep both lists in amount order.
+      [selectedCards, addCards].forEach(function (list) {
+        tierCards.forEach(function (entry) {
+          if (entry.card.parentNode === list) list.appendChild(entry.card);
+        });
+      });
+      var hasUnselected = tierCards.some(function (entry) { return cardQuantity(entry) === 0; });
+      if (!hasUnselected) pickerOpen = false;
+      addCards.hidden = !pickerOpen;
+      addButton.setAttribute("aria-expanded", String(pickerOpen));
+      addButton.disabled = !hasUnselected;
+    }
+
     function updateSelection() {
       tierCards.forEach(function (entry) {
         var n = cardQuantity(entry);
@@ -129,12 +154,14 @@
       var totalQuantity = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
       var totalAmount = items.reduce(function (sum, item) { return sum + item.amount * item.quantity; }, 0);
       if (items.length) {
+        breakdownText.classList.remove("sponsor-breakdown-empty");
         breakdownText.textContent = "内訳：" + items.map(function (item) { return item.tier + " × " + item.quantity + "口"; }).join(" ＋ ");
         breakdownText.hidden = false;
         tierError.textContent = "";
       } else {
-        breakdownText.textContent = "";
-        breakdownText.hidden = true;
+        breakdownText.classList.add("sponsor-breakdown-empty");
+        breakdownText.textContent = "まだ選ばれていません";
+        breakdownText.hidden = false;
       }
       totalText.textContent = "合計 " + yen(totalAmount);
       setHidden("items", JSON.stringify(items));
@@ -160,19 +187,33 @@
       return items;
     }
 
+    addButton.addEventListener("click", function () {
+      pickerOpen = !pickerOpen;
+      renderCards();
+    });
+
     tierCards.forEach(function (entry) {
       entry.minus.addEventListener("click", function () {
         entry.input.value = String(Math.max(0, cardQuantity(entry) - 1));
         updateSelection();
+        renderCards();
+        // At 0 the card leaves the screen; keep focus somewhere useful.
+        if (cardQuantity(entry) === 0 && !pickerOpen) addButton.focus();
       });
       entry.plus.addEventListener("click", function () {
+        var wasZero = cardQuantity(entry) === 0;
         entry.input.value = String(Math.min(QUANTITY_MAX, cardQuantity(entry) + 1));
         updateSelection();
+        if (wasZero) pickerOpen = false;
+        renderCards();
+        if (wasZero) entry.plus.focus();
       });
       entry.input.addEventListener("input", updateSelection);
       entry.input.addEventListener("change", function () {
         entry.input.value = String(cardQuantity(entry));
         updateSelection();
+        if (cardQuantity(entry) > 0) pickerOpen = false;
+        renderCards();
       });
     });
 
@@ -190,6 +231,7 @@
       }
       tierFields.hidden = false;
       updateSelection();
+      renderCards();
     }
     form.querySelectorAll('input[name="publishChoice"], input[name="deliveryChoice"]').forEach(function (el) {
       el.addEventListener("change", updateVisibility);
@@ -226,6 +268,8 @@
       if (!items.length) {
         tierError.textContent = "協賛種別を1つ以上選んでください。";
         errorBox.textContent = "協賛種別を1つ以上選んでください。";
+        pickerOpen = true;
+        renderCards();
         tierCards[0].plus.focus();
         return;
       }
