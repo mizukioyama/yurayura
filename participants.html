@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta name="robots" content="index, follow, noimageindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
+  <style>
+    /* Page transition pre-paint cover. Inline on purpose: the
+       cover must be in force before the first paint, without
+       waiting for an external stylesheet or the deferred shared
+       script. The shared script paints its first fog frame over
+       this cover and only then lifts it. If the script never
+       runs, the failsafe animation lifts the cover on its own,
+       so the page can never stay covered. */
+    /* The canvas is painted with the site paper colour from
+      the first bytes, so an arriving page can never flash
+      white before its stylesheets land. This matches
+      --color-bg in main.css, which later takes over with
+      the same value, so nothing changes once styles land. */
+    html {
+      background-color: #f3f3ed;
+    }
+    html.pt-enter::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 200000;
+      background: #f5f2e8;
+      pointer-events: none;
+      animation: pt-cover-failsafe 0.9s ease 1.8s forwards;
+    }
+    @keyframes pt-cover-failsafe {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      /* The bootstrap script never adds the class in this mode;
+         this keeps the cover away even if the class was added
+         by other means. */
+      html.pt-enter::before {
+        animation: none;
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    // Page transition: cover the first paint when arriving from an
+    // in-site link (flag written by assets/js/page-transition.js).
+    (function () {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var data = JSON.parse(window.sessionStorage.getItem("yurayura:page-transition") || "null");
+        if (!data || Date.now() - data.t > 10000) return;
+        var norm = function (p) { return (p || "").replace(/index\.html$/, "").replace(/\/$/, ""); };
+        if (norm(data.to) !== norm(window.location.pathname)) return;
+        var root = document.documentElement;
+        root.classList.add("pt-enter");
+        root.style.setProperty("--pt-x", (typeof data.x === "number" ? data.x : 0.5) * 100 + "%");
+        root.style.setProperty("--pt-y", (typeof data.y === "number" ? data.y : 0.5) * 100 + "%");
+      } catch (error) { /* no cover: the page simply opens */ }
+    })();
+  </script>
+  <title>For Participants / 参加確定者の方へ | ゆらゆら</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="グループ展「ゆらゆら」第2回の参加確定者の方への共通のご案内です。">
+  <link rel="canonical" href="https://mizukioyama.github.io/yurayura/participants.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ゆらゆら">
+  <meta property="og:title" content="For Participants / 参加確定者の方へ | ゆらゆら">
+  <meta property="og:description" content="グループ展「ゆらゆら」第2回の参加確定者の方への共通のご案内です。">
+  <meta property="og:url" content="https://mizukioyama.github.io/yurayura/participants.html">
+  <meta property="og:image" content="https://mizukioyama.github.io/yurayura/assets/img/ogp-yurayura-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="アイボリー背景にオリーブ色の抽象的な曲線と円を配し、中央に「ゆらゆら」と記した共有画像">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="For Participants / 参加確定者の方へ | ゆらゆら">
+  <meta name="twitter:description" content="グループ展「ゆらゆら」第2回の参加確定者の方への共通のご案内です。">
+  <meta name="twitter:image" content="https://mizukioyama.github.io/yurayura/assets/img/ogp-yurayura-1200x630.png">
+  <meta name="twitter:image:alt" content="アイボリー背景にオリーブ色の抽象的な曲線と円を配し、中央に「ゆらゆら」と記した共有画像">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/menu-style.css?v=dc784041d91b">
+  <link rel="stylesheet" href="./assets/css/main.css?v=272ae501c380">
+  <link rel="stylesheet" href="./assets/css/liquid.css?v=3133399624dc">
+  <link rel="stylesheet" href="./assets/css/user-settings.css?v=37157cd56a00">
+  <link rel="stylesheet" href="./assets/css/information.css?v=0a44a14f4b53">
+  <link rel="stylesheet" href="./assets/css/faq.css?v=688ea2cb5c65">
+  <link rel="stylesheet" href="./assets/css/content-page-system.css?v=4cfb1d2784bb">
+  <script src="./assets/js/font.js" defer></script>
+  <script src="./assets/js/allmenu.js?v=5777251b1b65" defer></script>
+  <link rel="stylesheet" href="./assets/css/page-transition.css?v=f4830c6695bc" />
+    <script src="./assets/js/page-transition.js?v=78046286666d" defer></script>
+  <script src="./assets/js/liquid-button.js?v=e43733f3ae17" defer></script>
+  <link rel="stylesheet" href="./assets/css/participation.css?v=52a2245b4cbd">
+  <link rel="stylesheet" href="./assets/css/visual-shared.css?v=6d530bc4d6eb">
+  <script src="./assets/js/slide.js?v=1b3fb3d6179f" defer></script>
+  <script src="./assets/js/participation-accordion.js?v=c9f0f1600257" defer></script>
+  <script src="./assets/js/exhibition-state.js?v=bea3e26a4f98" defer></script>
+  <link rel="stylesheet" href="./assets/css/concept-fv.css?v=f85c18c8fd29" />
+  <link rel="stylesheet" href="./assets/css/fv-animation.css?v=756c7bd0bf26" />
+  <link rel="stylesheet" href="./assets/css/faq-bot.css?v=109d1b379235">
+  <link rel="stylesheet" href="./assets/css/site-search.css?v=416ea7c1b2d5">
+  <link rel="stylesheet" href="./assets/css/site-share.css?v=2a762dbdd49c">
+  <script src="./assets/js/faq-bot.js?v=d2b1d368fe8b" defer></script>
+  <script src="./assets/js/site-search.js?v=505a7782e9d1" defer></script>
+  <script src="./assets/js/qrcode-generator.min.js?v=164fc2c1c9ea" defer></script>
+  <script src="./assets/js/site-share.js?v=29eb6ac621e6" defer></script>
+  <script src="./assets/js/support-nav.js?v=c6941f13ab2a" defer></script>
+</head>
+
+<body class="information-page participation-page participants-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div id="cursor"></div>
+  <div id="stalker"></div>
+  <div id="js-header"><noscript>
+      <nav class="noscript-site-nav" aria-label="サイトナビゲーション"><a href="./index.html">ゆらゆら</a><a
+          href="./concept.html">Concept</a><a href="./gallery.html">Gallery</a><a href="./contact.html">Contact</a>
+      </nav>
+    </noscript></div>
+  <main class="main information-main" id="main" tabindex="-1">
+    <div class="vanta-wrap" aria-hidden="true">
+      <div id="vanta-bg" class="is-fallback"></div>
+      <div class="smoke-twist smoke-twist--01"></div>
+      <div class="smoke-twist smoke-twist--02"></div>
+      <div class="smoke-twist smoke-twist--03"></div>
+    </div>
+    <header class="page-fv" aria-labelledby="page-title">
+      <div class="page-fv__inner inner">
+        <h1 class="page-fv__title" id="page-title">For Participants</h1>
+        <p class="page-fv__subtitle">参加確定者の方へ</p>
+      </div>
+      <div class="scroll-guide" aria-hidden="true"><span class="scroll-guide__text">Scroll</span><span
+          class="scroll-guide__bar"></span></div>
+    </header>
+    <div class="participation-editorial">
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-1">このページについて</h2>
+          <p>このページは、グループ展「ゆらゆら」第2回の参加が確定した方への共通のご案内です。参加費の振込先は、個別のご案内でのみお知らせします。</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-2">会期・会場</h2>
+          <p><strong>会期</strong>：2027年3月20日（土）〜28日（日）</p>
+          <p><strong>会場</strong>：Life Art Gallery auswahi（岩手県盛岡市大通3-7-9 東北堂大通ビル3F）</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-3">参加費</h2>
+          <p>参加費は20,000円です。お支払いは銀行振込で、期限は2027年1月31日（日）です。振込先は個別のご案内でお知らせします。</p>
+          <p>キャンセルの場合、参加費は返金いたしません。</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-4">搬入・搬出</h2>
+          <p><strong>搬入</strong>：2027年3月20日（土）</p>
+          <p><strong>搬出・返送</strong>：2027年3月28日（日）</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-5">各自でご用意いただくもの</h2>
+          <p>プロフィール文章、ボード、作品キャプションは、各自でご用意ください。</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-6">グッズ販売</h2>
+          <p>会場では、出展者の作品グッズの販売もできます。ゆらゆらが用意して販売する形（和紙ポストカードなど）は販売手数料20%、出展者がご自身で印刷・用意したグッズは販売手数料10%です。ゆらゆらが用意する場合の販売価格は、ゆらゆらで決めます。売上は手数料を引いて会場で精算してお渡しします（振込も可能です）。</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2 id="participants-sec-7">交流パーティー</h2>
+          <p>2027年3月27日（土）の夜に、盛岡市内で交流パーティーを予定しています。出展者の会費は3,000円です。場所と時間は決まり次第ご案内します。詳しくは<a href="./party.html">交流パーティーのページ</a>をご覧ください。</p>
+        </div>
+      </section>
+      <section class="path-section">
+        <div class="path-inner path-prose path-cta">
+          <h2 id="participants-sec-8">お問い合わせ</h2>
+          <p>ご不明な点がありましたら、お問い合わせください。</p>
+          <a class="path-action" href="./contact.html">お問い合わせ ↗</a>
+          <a class="path-action" href="./information.html">開催情報を見る ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="js-footer"></div>
+</body>
+
+</html>
