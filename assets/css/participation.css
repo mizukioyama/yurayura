@@ -747,3 +747,39 @@ nav.path-section {
 @media (prefers-reduced-motion: reduce) {
   .participation-page .participation-index { transition: none; }
 }
+
+/* Page index chips (2026-12-15): make the nav items visibly tappable,
+   one horizontal scroll row on small screens, current section filled. */
+.participation-page .participation-index a {
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent, #5c6e1f);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.participation-page .participation-index a.is-current {
+  background: var(--color-accent, #5c6e1f);
+  color: #f3f3ed;
+  font-weight: 700;
+}
+@media (max-width: 1199px) {
+  .participation-page .participation-index {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-right: 16px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .participation-page .participation-index::-webkit-scrollbar { display: none; }
+  .participation-page .participation-index a { flex: none; max-width: none; min-height: 44px; }
+}
+@media (min-width: 1200px) {
+  .participation-page .participation-index { width: 224px; }
+  .participation-page .participation-index a { width: fit-content; max-width: 224px; }
+}

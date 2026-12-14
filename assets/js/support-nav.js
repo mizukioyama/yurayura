@@ -43,6 +43,17 @@
         }
       }
       nav.classList.toggle("is-shown", shown);
+      var current = null;
+      nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        var section = document.querySelector(link.getAttribute("href"));
+        if (section && section.getBoundingClientRect().top < window.innerHeight * 0.4) current = link;
+      });
+      nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        var isCurrent = link === current;
+        link.classList.toggle("is-current", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
     });
     if (document.querySelector("[data-side-nav]")) document.body.classList.add("has-side-nav");
     document.body.classList.toggle("side-nav-shown", anyShown);
