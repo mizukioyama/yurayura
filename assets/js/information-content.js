@@ -11,7 +11,7 @@
   const isoDay = value => new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
   const period = event => event.startsAt === null ? '開催時期未定' : `<time datetime="${escape(isoDay(event.startsAt))}">${day(event.startsAt)}</time>〜<time datetime="${escape(isoDay(event.endsAt))}">${day(event.endsAt)}</time>`;
   const localLink = value => typeof value === 'string' && /^\.\/[a-z0-9-]+\.html(?:#[a-zA-Z0-9_-]+)?$/.test(value);
-  const label = event => `第${event.edition}回グループ展「ゆらゆら」`;
+  const label = event => `第${event.edition}回企画グループ展「ゆらゆら」`;
   const fact = (key, value) => `<div><dt>${key}</dt><dd>${escape(value)}</dd></div>`;
   function card(event, state, heading) {
     const archived = state === 'past';
