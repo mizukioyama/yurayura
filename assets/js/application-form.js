@@ -72,6 +72,66 @@
     }
     wrap.hidden = false;
 
+    /* Autosave: keep an in-progress draft in this browser only.
+       Restored on revisit, cleared after a successful submission. */
+    var DRAFT_KEY = "yurayura-application-draft";
+    var autosaveNote = root.querySelector("[data-application-autosave]");
+    function draftFields() {
+      return Array.from(form.querySelectorAll("input, textarea, select")).filter(function (el) {
+        return el.name !== "website" && el.type !== "hidden";
+      });
+    }
+    function saveDraft() {
+      try {
+        var data = {};
+        draftFields().forEach(function (el) {
+          if (el.type === "checkbox" || el.type === "radio") {
+            if (el.checked) (data[el.name] = data[el.name] || []).push(el.value);
+          } else if (el.value) {
+            data[el.id || el.name] = el.value;
+          }
+        });
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      } catch (error) { /* storage unavailable: autosave is best-effort */ }
+    }
+    function clearDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (error) {}
+    }
+    (function restoreDraft() {
+      var raw;
+      try { raw = localStorage.getItem(DRAFT_KEY); } catch (error) { return; }
+      if (!raw) return;
+      var data;
+      try { data = JSON.parse(raw); } catch (error) { return; }
+      var restored = false;
+      draftFields().forEach(function (el) {
+        if (el.type === "checkbox" || el.type === "radio") {
+          if (Array.isArray(data[el.name]) && data[el.name].includes(el.value)) { el.checked = true; restored = true; }
+        } else if (data[el.id || el.name]) {
+          el.value = data[el.id || el.name]; restored = true;
+        }
+      });
+      if (restored && autosaveNote) {
+        autosaveNote.textContent = "前回の入力を復元しました。入力内容はこの端末に自動保存されています。";
+        var clearButton = document.createElement("button");
+        clearButton.type = "button";
+        clearButton.textContent = "保存した入力を消去する";
+        clearButton.addEventListener("click", function () {
+          clearDraft();
+          form.reset();
+          autosaveNote.textContent = "保存した入力を消去しました。入力内容はこの端末に自動保存されています。";
+          clearButton.remove();
+        });
+        autosaveNote.appendChild(document.createTextNode(" "));
+        autosaveNote.appendChild(clearButton);
+      }
+    })();
+    var explainNeedRestored = form.querySelector('input[name="explainChoice"]:checked');
+    var explainBox = form.querySelector("#application-explain-fields");
+    if (explainBox) explainBox.hidden = !(explainNeedRestored && explainNeedRestored.value === "説明してほしい");
+    form.addEventListener("input", saveDraft);
+    form.addEventListener("change", saveDraft);
+
     var confirmSection = root.querySelector("#application-confirm");
     var completeSection = root.querySelector("#application-complete");
     var valuesList = root.querySelector("#application-values");
@@ -242,6 +302,7 @@
         var result = await response.json().catch(function () { return { status: "error" }; });
         if (!response.ok || result.status !== "success") throw new Error("submission failed");
         confirmSection.hidden = true;
+        clearDraft();
         completeSection.hidden = false;
         enter(completeSection);
         completeSection.focus();
