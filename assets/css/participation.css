@@ -844,3 +844,6 @@ nav.path-section {
 .path-card { display: flex; flex-direction: column; }
 .path-card__char { width: 120px; height: auto; border-radius: 14px; margin: auto 0 0 auto; padding-top: 1rem; }
 @media (max-width: 599px) { .path-card__char { width: 104px; } }
+
+.first-record__works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1rem 0; }
+.first-record__works img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }

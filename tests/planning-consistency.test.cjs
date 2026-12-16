@@ -96,10 +96,10 @@ test('approved second-show details are synchronized across pages', () => {
       '68.33㎡（会場全体の面積です）',
       'すべての作品の展示を保証するものではありません'
     ]) assert(text.includes(value), name + ': ' + value);
-    // Apply carries no past-show information or records (decided 2026-11-24):
-    // no first-show reference section and no first-show recruitment window.
+    // Apply carries the first-show record as trust material (decided 2026-12-16, 382-A,
+    // superseding the 2026-11-24 no-past-show rule); the old reference section stays out.
     assert(!text.includes('参考：第1回'), name + ': no first-show reference section');
-    assert(!text.includes('第1回'), name + ': no past-show information');
+    if (name === 'apply.html') assert(text.includes('第1回の記録'), name + ': first-show record present');
     assert(!text.includes('2027年1月29日'), name + ': no first-show recruitment window');
     assert(!text.includes('未定（確定次第、正式な募集要項でご案内します）'), name + ': next-show overview values decided');
     assert(text.includes('1人最大6点 ※総作品数で変動します。'), name + ': next-show detail limits decided');
