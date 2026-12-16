@@ -346,3 +346,15 @@
 @media (max-width: 599px) {
   .concept-characters { max-width: 80vw; margin-top: 2.25rem; }
 }
+
+/* PC: wider copy column, capped image heights (431-A) */
+@media screen and (min-width: 768px) {
+  .concept-texture .section__inner {
+    grid-template-columns: minmax(480px, 620px) minmax(320px, 1fr);
+    gap: clamp(48px, 5vw, 80px);
+    width: min(100%, 1240px);
+  }
+  .concept-photo--large { width: min(78%, 420px); height: min(56vw, 560px); }
+  .concept-photo--small { width: min(52%, 300px); height: min(40vw, 390px); }
+  .concept-texture__images { min-height: 640px; }
+}
