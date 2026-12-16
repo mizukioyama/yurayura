@@ -237,10 +237,10 @@
   .tier-diagram, .tier-diagram * { animation: none; transition: none; }
 }
 
-.tier-diagram__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-.tier-diagram__head .diagram-character { width: 84px; height: auto; border-radius: 12px; flex: none; }
+.tier-diagram__head { display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; }
+.tier-diagram__head .diagram-character { width: 64px; height: auto; border-radius: 12px; flex: none; }
 @media (max-width: 599px) {
-  .tier-diagram__head .diagram-character { width: 68px; }
+  .tier-diagram__head .diagram-character { width: 56px; }
 }
 
 .sponsor-note-heading::after {
