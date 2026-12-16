@@ -783,3 +783,27 @@ nav.path-section {
   .participation-page .participation-index { width: 224px; }
   .participation-page .participation-index a { width: fit-content; max-width: 224px; }
 }
+
+/* Flow diagram (participate, 2026-12-16, design A: fine-line grid) */
+.flow-diagram { margin: 0 0 2.5rem; }
+.flow-diagram__wave { display: block; width: 100%; height: 12px; margin-bottom: 2rem; }
+.flow-diagram__wave path { fill: none; stroke: #6b7a3a; stroke-width: 1; }
+.flow-diagram__grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem 3rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.flow-diagram__step { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: center; }
+.flow-diagram__icon { grid-row: 1; }
+.flow-diagram__icon svg {
+  display: block; width: 34px; height: 34px;
+  fill: none; stroke: #55652a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.flow-diagram__step-label { grid-row: 1; letter-spacing: 0.14em; color: #55652a; }
+.flow-diagram__name { grid-column: 1 / -1; grid-row: 2; margin-top: 0.9rem; color: #303a05; }
+.flow-diagram__date { grid-column: 1 / -1; grid-row: 3; margin-top: 0.35rem; color: #6d6a58; }
+@media (max-width: 599px) {
+  .flow-diagram__grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-diagram, .flow-diagram * { animation: none; transition: none; }
+}
