@@ -401,9 +401,6 @@ body.has-side-nav .yura-faq-fab {
 }
 @media (max-width: 1199px) {
   body.side-nav-shown .yura-faq-fab {
-    bottom: calc((var(--bottom-nav-height, 69px) - 4.25em) / 2);
-  }
-  body.side-nav-shown.side-nav-fab-out .yura-faq-fab {
     bottom: calc(var(--bottom-nav-height, 69px) + 12px);
   }
 }

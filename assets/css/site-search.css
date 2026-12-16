@@ -26,9 +26,6 @@
 body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s ease; }
 @media (max-width: 1199px) {
   body.side-nav-shown .yura-search-fab {
-    bottom: calc(var(--bottom-nav-height, 69px) + 12px);
-  }
-  body.side-nav-shown.side-nav-fab-out .yura-search-fab {
     bottom: calc(var(--bottom-nav-height, 69px) + 12px + 4.25em + 0.75rem);
   }
   body.side-nav-shown .yura-search-panel {
