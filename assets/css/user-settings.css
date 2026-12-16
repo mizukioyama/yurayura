@@ -679,3 +679,6 @@ h1.fv__ttl {
 
 .policy-toc__title { font-size: 1.05em; }
 .policy-toc ol { font-size: 0.95em; }
+
+.delivery-choice__item strong, .name-placement__cell strong { font-size: 1em; }
+.delivery-choice__item span, .name-placement__cell span { font-size: 0.9em; }

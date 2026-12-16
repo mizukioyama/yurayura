@@ -190,6 +190,12 @@
     var headText = el('div');
     headText.appendChild(el('div', 'yura-faq-head-title', 'ゆらゆら 質問ボット'));
     headText.appendChild(el('div', 'yura-faq-head-sub', 'ゆらゆらの理念や申込などの質問に答えます。'));
+    var headChar = document.createElement('img');
+    headChar.className = 'yura-faq-head-char';
+    headChar.src = './assets/img/characters/yura-think.webp';
+    headChar.alt = '考える「ゆら」';
+    headChar.loading = 'lazy';
+    head.appendChild(headChar);
     head.appendChild(headText);
     var clear = el('button', 'yura-faq-clear', 'クリア');
     clear.type = 'button';
