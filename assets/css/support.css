@@ -236,3 +236,9 @@
 @media (prefers-reduced-motion: reduce) {
   .tier-diagram, .tier-diagram * { animation: none; transition: none; }
 }
+
+.tier-diagram__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.tier-diagram__head .diagram-character { width: 84px; height: auto; border-radius: 12px; flex: none; }
+@media (max-width: 599px) {
+  .tier-diagram__head .diagram-character { width: 68px; }
+}
