@@ -7,7 +7,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    if(new URLSearchParams(location.search).get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
     gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
   </script>
   <script>
@@ -120,7 +119,8 @@
   <script src="./assets/js/allmenu.js?v=5777251b1b65" defer></script>
   <link rel="stylesheet" href="./assets/css/page-transition.css?v=f4830c6695bc" />
     <script src="./assets/js/page-transition.js?v=78046286666d" defer></script>
-  <script src="./assets/js/form.js?v=0cd265634ccc" defer></script>
+  <script src="./assets/js/form.js?v=f1ae2aea66f5" defer></script>
+  <script src="./assets/js/form-autosave.js?v=a0762ed28596" defer></script>
   <script src="./assets/js/liquid-button.js?v=e43733f3ae17" defer></script>
   <link rel="stylesheet" href="./assets/css/visual-shared.css?v=6d530bc4d6eb">
   <script src="./assets/js/slide.js?v=1b3fb3d6179f" defer></script>
@@ -211,9 +211,10 @@
         <p class="section__txt">入力された内容は、お問い合わせへの回答および必要なご連絡のために利用します。送信前に個人情報の取り扱いをご確認ください。</p>
         <noscript><p class="contact-nojs-notice">フォームの送信にはJavaScriptが必要です。JavaScriptを有効にするとフォームを表示できます。個人情報の取り扱いは<a href="./policy.html">サイトポリシー</a>をご確認ください。</p></noscript>
         <div class="contact-form-enhanced">
+        <p class="application-autosave" data-autosave-note="yurayura-contact-draft" role="status" aria-live="polite">入力内容はこの端末に自動保存されています。</p>
         <form
           action="https://script.google.com/macros/s/AKfycbyDK9EmV40EujD9LKlmxdky5DBRXoO1Xv9PVMGHh5JFXA-yPznIoieU9JbM77JirMbLXg/exec"
-          method="POST" class="contact-form" id="contactForm">
+          method="POST" class="contact-form" id="contactForm" data-autosave="yurayura-contact-draft">
           <p class="kinds">お問い合わせ種別</p>
           <div class="contact-check-grid">
             <label class="check-item"><input class="check-item__input" type="checkbox" name="type" value="展示について" /><span class="check-item__box" aria-hidden="true"></span><span class="check-item__text">展示について</span></label>

@@ -324,6 +324,7 @@
         completeSection.hidden = false;
         enter(completeSection);
         completeSection.focus();
+        form.dispatchEvent(new Event("yurayura:autosave-clear"));
         form.reset();
         updateVisibility();
       } catch (error) {
