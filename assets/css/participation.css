@@ -814,3 +814,13 @@ nav.path-section {
 @media (prefers-reduced-motion: reduce) {
   .flow-diagram, .flow-diagram * { animation: none; transition: none; }
 }
+
+/* Character accents beside diagrams (2026-12-16) */
+.diagram-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.diagram-character { width: 84px; height: auto; border-radius: 12px; flex: none; }
+.flow-diagram { position: relative; }
+.diagram-character--flow { display: block; margin: 0 0 0.5rem auto; width: 76px; }
+@media (max-width: 599px) {
+  .diagram-character { width: 68px; }
+  .diagram-character--flow { width: 60px; }
+}
