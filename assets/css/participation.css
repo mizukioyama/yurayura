@@ -802,7 +802,14 @@ nav.path-section {
 .flow-diagram__name { grid-column: 1 / -1; grid-row: 2; margin-top: 0.9rem; color: #303a05; }
 .flow-diagram__date { grid-column: 1 / -1; grid-row: 3; margin-top: 0.35rem; color: #6d6a58; }
 @media (max-width: 599px) {
-  .flow-diagram__grid { grid-template-columns: 1fr; gap: 2rem; }
+  /* Smartphone: keep 2 columns x 3 rows so the whole flow fits near one screen (354-B) */
+  .flow-diagram { margin-bottom: 1.75rem; }
+  .flow-diagram__wave { margin-bottom: 1.25rem; }
+  .flow-diagram__grid { grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
+  .flow-diagram__step { column-gap: 0.55rem; padding-bottom: 0.9rem; border-bottom: 1px solid #d8d5c8; }
+  .flow-diagram__icon svg { width: 26px; height: 26px; }
+  .flow-diagram__name { margin-top: 0.55rem; }
+  .flow-diagram__date { margin-top: 0.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-diagram, .flow-diagram * { animation: none; transition: none; }
