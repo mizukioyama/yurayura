@@ -89,8 +89,9 @@ test('approved second-show details are synchronized across pages', () => {
       '募集人数 6名',
       '1人最大6点 ※総作品数で変動します。',
       'F4号を目安',
-      '2026年11月28日 11:00',
-      '2027年1月15日 20:00',
+      // Recruitment window start is past; the deadline is shown in the flow
+      // diagram (355-A, 2026-12-16: schedule unified into the diagram).
+      '2027/1/15 20:00まで',
       '68.33㎡',
       '68.33㎡（会場全体の面積です）',
       'すべての作品の展示を保証するものではありません'
