@@ -339,3 +339,10 @@
     text-align: left;
   }
 }
+
+/* Characters yura & rara (372-A, 2026-12-16) */
+.concept-characters { margin: 3rem auto 0; max-width: 480px; text-align: center; }
+.concept-characters img { display: block; width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 599px) {
+  .concept-characters { max-width: 80vw; margin-top: 2.25rem; }
+}
