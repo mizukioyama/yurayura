@@ -824,3 +824,12 @@ nav.path-section {
   .diagram-character { width: 68px; }
   .diagram-character--flow { width: 60px; }
 }
+
+/* Heading wave dividers (374-A, 2026-12-16) */
+.path-section h2, .apply-section h2 { width: 100%; }
+.diagram-head h2 { flex: 1; }
+.path-section h2::after,
+.apply-section h2::after {
+  content: ""; display: block; height: 8px; margin-top: 0.6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q 42 0, 85 6 T 170 6 T 255 6 T 340 6 T 425 6 T 510 6 T 595 6 T 680 6' fill='none' stroke='%236b7a3a' stroke-width='1'/%3E%3C/svg%3E") left center / 100% 8px no-repeat;
+}

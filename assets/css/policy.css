@@ -245,3 +245,12 @@
 @media (prefers-reduced-motion: reduce) {
   .policy-page .policy-index { transition: none; }
 }
+
+/* Policy table of contents (374-A, 2026-12-16) */
+.policy-toc { margin: 0 0 2.5rem; padding: 1.25rem 1.4rem; border: 1px solid #c9c6b4; border-radius: 14px; background: rgba(255, 255, 252, 0.45); }
+.policy-toc__title { margin: 0 0 0.75rem; color: #303a05; }
+.policy-toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.5rem; margin: 0; padding-left: 1.4rem; }
+.policy-toc a { color: #303a05; }
+@media (max-width: 599px) {
+  .policy-toc ol { grid-template-columns: 1fr; }
+}
