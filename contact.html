@@ -7,7 +7,13 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-SBSJ6BZTDG');
+    gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
+  </script>
+  <script>
+    (function(){var p=new URLSearchParams(location.search);if(p.get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
+    if(/apply/.test(location.pathname)){gtag('event','apply_view');
+    document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('applicationForm');if(!f||!('IntersectionObserver' in window))return;
+    var done=false;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;gtag('event','apply_form_reach');io.disconnect();}});},{threshold:0.1});io.observe(f);});}})();
   </script>
   <meta name="robots" content="index, follow, noimageindex">
   <meta charset="UTF-8">

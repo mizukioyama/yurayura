@@ -2,12 +2,26 @@
 <html lang="ja">
 
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSJ6BZTDG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
+  </script>
+  <script>
+    (function(){var p=new URLSearchParams(location.search);if(p.get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
+    if(/apply/.test(location.pathname)){gtag('event','apply_view');
+    document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('applicationForm');if(!f||!('IntersectionObserver' in window))return;
+    var done=false;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;gtag('event','apply_form_reach');io.disconnect();}});},{threshold:0.1});io.observe(f);});}})();
+  </script>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
+    content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
   <style>
     /* Page transition pre-paint cover. Inline on purpose: the
        cover must be in force before the first paint, without

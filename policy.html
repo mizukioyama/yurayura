@@ -1,11 +1,25 @@
 <!doctype html>
 <html lang="ja">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSJ6BZTDG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
+  </script>
+  <script>
+    (function(){var p=new URLSearchParams(location.search);if(p.get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
+    if(/apply/.test(location.pathname)){gtag('event','apply_view');
+    document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('applicationForm');if(!f||!('IntersectionObserver' in window))return;
+    var done=false;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;gtag('event','apply_form_reach');io.disconnect();}});},{threshold:0.1});io.observe(f);});}})();
+  </script>
    <meta name="robots" content="index, follow, noimageindex">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="format-detection" content="telephone=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
   <style>
     /* Page transition pre-paint cover. Inline on purpose: the
        cover must be in force before the first paint, without
@@ -200,7 +214,7 @@
         <section class="policy-section" aria-labelledby="policy-heading-07">
           <p class="policy-eyebrow" aria-hidden="true">Cookies &amp; Analytics</p>
           <h2 class="h2_ttl" id="policy-heading-07">Cookie・アクセス解析</h2>
-          <p class="section__txt">2026年10月5日時点の本サイトソースを確認した範囲では、独自のCookie設定やアクセス解析タグは確認されていません。外部サービスがCookie等を使用する場合の取扱いは、各サービス提供者の方針をご確認ください。</p>
+          <p class="section__txt">本サイトでは、アクセス状況を把握するためにGoogle Analytics 4を利用しています。Google Analytics 4はCookieを使って、閲覧されたページや流入元などの情報を収集します。収集される情報に、個人を特定するものは含まれません。Cookieの利用は、ブラウザの設定で無効にできます。その他の外部サービスがCookie等を使用する場合の取扱いは、各サービス提供者の方針をご確認ください。</p>
         </section>
         <section class="policy-section" aria-labelledby="policy-heading-08">
           <p class="policy-eyebrow" aria-hidden="true">Disclaimer</p>
@@ -217,7 +231,7 @@
           <p class="policy-eyebrow" aria-hidden="true">Policy Updates</p>
           <h2 class="h2_ttl" id="policy-heading-10">ポリシーの変更</h2>
           <p class="section__txt">本ポリシーは、サイトの内容や利用サービスの変更等に応じて更新することがあります。変更後の内容は本ページに掲載します。</p>
-          <p class="section__txt policy-date">制定・最終更新日：2026年12月6日</p>
+          <p class="section__txt policy-date">制定・最終更新日：2026年12月14日</p>
         </section>
         <section class="policy-section" aria-labelledby="policy-heading-11">
           <p class="policy-eyebrow" aria-hidden="true">Contact</p>
