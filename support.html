@@ -7,7 +7,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    if(new URLSearchParams(location.search).get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
     gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
   </script>
   <script>
@@ -132,7 +131,8 @@
   <script src="./assets/js/site-search.js?v=505a7782e9d1" defer></script>
   <script src="./assets/js/qrcode-generator.min.js?v=164fc2c1c9ea" defer></script>
   <script src="./assets/js/site-share.js?v=29eb6ac621e6" defer></script>
-  <script src="./assets/js/sponsor-form.js?v=79a19aa21496" defer></script>
+  <script src="./assets/js/sponsor-form.js?v=f1ae2aea66f5" defer></script>
+  <script src="./assets/js/form-autosave.js?v=a0762ed28596" defer></script>
   <script src="./assets/js/support-nav.js?v=d799a43666d3" defer></script>
   <script src="./assets/js/sponsor-share.js?v=7d8ba0b84aad" defer></script>
 </head>
@@ -276,7 +276,8 @@
           <p data-sponsor-notice role="status">現在、協賛は受け付けていません。</p>
           <div class="application-form-wrap" data-sponsor-form-wrap hidden>
             <p>入力された内容は、協賛の確認および必要なご連絡のために利用します。送信前に<a href="./policy.html">サイトポリシー</a>をご確認ください。</p>
-            <form id="sponsorForm" class="application-form" method="POST" data-sponsor-endpoint="" aria-describedby="sponsor-error">
+            <p class="application-autosave" data-autosave-note="yurayura-sponsor-draft" role="status" aria-live="polite">入力内容はこの端末に自動保存されています。</p>
+              <form id="sponsorForm" class="application-form" method="POST" data-sponsor-endpoint="" data-autosave="yurayura-sponsor-draft" aria-describedby="sponsor-error">
               <input name="kind" type="hidden" value="金銭"><div class="application-field"><label for="sponsor-display-name">お名前 <span class="application-required">必須</span></label><input id="sponsor-display-name" name="displayName" required maxlength="200" type="text" autocomplete="name"></div>
               <div class="application-field"><span class="application-field-label" id="sponsor-publish-label">お名前の掲載 <span class="application-required">必須</span></span><div class="application-choices" role="group" aria-labelledby="sponsor-publish-label"><label class="application-choice"><input type="radio" name="publishChoice" value="掲載する"><span>掲載する</span></label><label class="application-choice"><input type="radio" name="publishChoice" value="掲載しない"><span>掲載しない</span></label></div><input name="publish" type="hidden" value=""></div>
               <div class="application-field" id="sponsor-publish-name-fields"><label for="sponsor-publish-name">掲載するお名前（ご希望の表記）</label><input id="sponsor-publish-name" name="publishName" maxlength="200" type="text"><p class="application-hint">「掲載する」を選んだ場合は、ご希望の表記で入力できます。空欄の場合はお名前で掲載します。団体名・屋号なども入力できます。</p></div>

@@ -246,6 +246,7 @@ function initContactForm() {
       // but no dialog may be opened into the new document.
       if (session.disposed) return;
 
+      contactForm.dispatchEvent(new Event("yurayura:autosave-clear"));
       contactForm.reset();
       typeCheckboxes.forEach((checkbox) => checkbox.setAttribute("aria-invalid", "false"));
       openResult(
