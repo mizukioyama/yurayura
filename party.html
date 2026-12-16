@@ -8,6 +8,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    if(new URLSearchParams(location.search).get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
     gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
   </script>
   <script>
