@@ -847,3 +847,17 @@ nav.path-section {
 
 .first-record__works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1rem 0; }
 .first-record__works img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+
+.deadline-pill { display: inline-block; margin: 0.75rem 0 0; padding: 0.45rem 1.1rem; border: 1px solid #6b7a3a; border-radius: 999px; background: #eef0e2; color: #303a05; font-weight: 700; }
+.deadline-pill:empty { display: none; }
+.fee-note { display: block; margin-top: 0.35rem; opacity: 0.85; }
+.flow-diagram__desc { display: block; margin-top: 0.3rem; opacity: 0.85; }
+.organizer-card { border: 1px solid rgba(48,58,5,0.35); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0; background: rgba(255,255,255,0.35); }
+.organizer-card p { margin: 0.3rem 0; }
+.cancel-note { margin: 0.75rem 0 1rem; }
+@media (max-width: 599px) {
+  .flow-diagram__grid { grid-template-columns: 1fr; }
+}
+
+.deadline-pill { white-space: nowrap; }
+.top-recruit { flex-wrap: wrap; }
