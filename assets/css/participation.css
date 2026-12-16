@@ -840,3 +840,7 @@ nav.path-section {
 .top-recruit { display: flex; align-items: center; gap: 1rem; }
 .top-recruit__char { width: 64px; height: auto; border-radius: 12px; flex: none; }
 @media (max-width: 599px) { .top-recruit__char { width: 56px; } }
+
+.path-card { display: flex; flex-direction: column; }
+.path-card__char { width: 120px; height: auto; border-radius: 14px; margin: auto 0 0 auto; padding-top: 1rem; }
+@media (max-width: 599px) { .path-card__char { width: 104px; } }
