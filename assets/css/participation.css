@@ -861,3 +861,16 @@ nav.path-section {
 
 .deadline-pill { white-space: nowrap; }
 .top-recruit { flex-wrap: wrap; }
+
+/* Fix STEP label wrapping and side-nav pill overflow (2026-12-17) */
+.flow-diagram__step-label { white-space: nowrap; }
+.flow-diagram__desc { grid-column: 1 / -1; }
+@media (min-width: 1200px) {
+  .participation-page .participation-index a {
+    width: 224px; max-width: 224px; box-sizing: border-box;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1200px) {
+  .participation-page .participation-index { left: calc(50% - 340px - 252px); }
+}
