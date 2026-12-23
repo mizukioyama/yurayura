@@ -1,5 +1,5 @@
 /* Days left until the application deadline. Elements carry
-   data-deadline-countdown="2027-01-15T20:00:00+09:00". */
+   data-deadline-countdown="2027-02-15T20:00:00+09:00". */
 (function () {
   "use strict";
   function render() {

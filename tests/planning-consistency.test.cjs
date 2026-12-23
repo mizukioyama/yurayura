@@ -91,7 +91,7 @@ test('approved second-show details are synchronized across pages', () => {
       'F4号を目安',
       // Recruitment window start is past; the deadline is shown in the flow
       // diagram (355-A, 2026-12-16: schedule unified into the diagram).
-      '2027/1/15 20:00まで',
+      '2027/2/15 20:00まで',
       '68.33㎡',
       '68.33㎡（会場全体の面積です）',
       'すべての作品の展示を保証するものではありません'
@@ -117,7 +117,7 @@ test('approved second-show details are synchronized across pages', () => {
 
   const events = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/exhibitions.json'), 'utf8'));
   const second = events.find(event => event.id === 'yurayura-02');
-  assert.deepEqual(second.recruitment, {published: true, startsAt: '2026-11-28T11:00:00+09:00', endsAt: '2027-01-15T20:00:00+09:00', receiverVerified: true}, 'second-show recruitment is published with a verified receiver');
+  assert.deepEqual(second.recruitment, {published: true, startsAt: '2026-11-28T11:00:00+09:00', endsAt: '2027-02-15T20:00:00+09:00', receiverVerified: true}, 'second-show recruitment is published with a verified receiver');
   assert(!events.find(event => event.id === 'yurayura-01').recruitment, 'first show has no recruitment');
 });
 
@@ -161,9 +161,9 @@ test('displayed JST dates open the verified receiver only inside the recruitment
   assert.equal(at('2026-11-28T10:59:59+09:00'), 'upcoming');
   assert.equal(at('2026-11-28T11:00:00+09:00'), 'open');
   assert.equal(at('2026-12-15T12:00:00+09:00'), 'open');
-  assert.equal(at('2027-01-15T19:59:59+09:00'), 'open');
-  assert.equal(at('2027-01-15T20:00:00+09:00'), 'closed');
-  assert.equal(at('2027-01-30T12:00:00+09:00'), 'closed');
+  assert.equal(at('2027-02-15T19:59:59+09:00'), 'open');
+  assert.equal(at('2027-02-15T20:00:00+09:00'), 'closed');
+  assert.equal(at('2027-02-20T12:00:00+09:00'), 'closed');
   const applyHtml = read('apply.html');
   assert(applyHtml.includes('data-application-endpoint=""'), 'endpoint is injected by application-form.js, not hardcoded in HTML');
   const formJs = read('assets/js/application-form.js');
