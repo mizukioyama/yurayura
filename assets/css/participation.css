@@ -836,8 +836,8 @@ nav.path-section {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q 42 0, 85 6 T 170 6 T 255 6 T 340 6 T 425 6 T 510 6 T 595 6 T 680 6' fill='none' stroke='%236b7a3a' stroke-width='1'/%3E%3C/svg%3E") left center / 100% 8px no-repeat;
 }
 
-.delivery-choice { display: flex; align-items: stretch; gap: 0.75rem; margin-top: 1rem; }
-.delivery-choice__item { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; border: 1px solid #c9c6b4; border-radius: 12px; padding: 0.8rem 0.9rem; background: rgba(255, 255, 252, 0.45); }
+.delivery-choice { width: 100%; display: flex; align-items: stretch; gap: 0.5rem; margin-top: 1rem; }
+.delivery-choice__item { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; border: 1px solid #c9c6b4; border-radius: 12px; padding: 0.8rem 0.6rem; background: rgba(255, 255, 252, 0.45); white-space: nowrap; }
 .delivery-choice__char { align-self: center; width: 56px; }
 .top-recruit { display: flex; align-items: center; gap: 1rem; }
 .top-recruit__char { width: 64px; height: auto; border-radius: 12px; flex: none; }
