@@ -17,7 +17,6 @@ const PAGES = [
   ['genre-photo.html', '写真作品の展示'],
   ['genre-video.html', '映像の展示案内'],
   ['genre-object.html', '立体・設置の展示案内'],
-  ['genre-other.html', 'その他の展示案内'],
   ['apply.html', '参加申込'],
   ['support.html', '支援者'],
   ['profile.html', '主催者プロフィール'],
