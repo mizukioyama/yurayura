@@ -4,9 +4,9 @@
 .page-fv {
   position: relative;
   display: block;
-  height: auto;
-  min-height: 82vh;
-  min-height: 82svh;
+  height: 46svh !important;
+  min-height: 360px;
+  min-height: 46svh !important;
   padding: 0;
   overflow: visible;
   z-index: 2;
@@ -96,7 +96,7 @@
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .page-fv {
-    min-height: max(82svh, 560px);
+    min-height: max(46svh, 360px);
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -121,12 +121,12 @@
     inset: auto;
     box-sizing: border-box;
     width: 100%;
-    padding: 120px 0 420px;
+    padding: 96px 0 32px;
   }
   /* Gallery's hero holds only a title and subtitle, so the shared 420px
      editorial space leaves it almost empty on phones. */
   .gallery-page .page-fv .page-fv__inner {
-    padding-bottom: 280px;
+    padding-bottom: 96px;
   }
   .page-fv > .scroll-guide {
     left: 0;

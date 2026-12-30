@@ -1343,3 +1343,8 @@ main label.application-consent a:focus-visible {
   width: 100%;
   height: auto;
 }
+
+/* Scroll position indicator for touch devices (native bar is overlay-only). */
+.yura-scroll-indicator { position: fixed; right: 3px; top: 0; width: 4px; height: 100dvh; z-index: 100000; pointer-events: none; }
+.yura-scroll-indicator__thumb { position: absolute; right: 0; width: 4px; border-radius: 999px; background: rgba(80, 90, 70, 0.65); }
+@media (hover: hover) and (pointer: fine) { .yura-scroll-indicator { display: none; } }
