@@ -121,7 +121,7 @@
     inset: auto;
     box-sizing: border-box;
     width: 100%;
-    padding: 96px 0 32px;
+    padding: 64px 0 96px;
   }
   /* Gallery's hero holds only a title and subtitle, so the shared 420px
      editorial space leaves it almost empty on phones. */

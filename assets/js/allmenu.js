@@ -242,7 +242,7 @@ function initializeScrollGuidePosition() {
       const origin = parent.getBoundingClientRect().top;
       const labelHeight = guide.querySelector(".scroll-guide__text").getBoundingClientRect().height;
       const gap = 6;
-      const preferred = innerWidth <= 1023 ? 140 : 280;
+      const preferred = innerWidth <= 1023 ? 220 : 360;
       // Concept's title-to-guide rhythm is shared; short editorial heroes adapt
       // to the subtitle and available space without crossing the next section.
       const preferredTop = title.getBoundingClientRect().bottom - origin + 164;
