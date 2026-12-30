@@ -13,6 +13,7 @@
   background: transparent;
   width: min(100%, 1080px);
   margin-inline: auto;
+  margin-bottom: 32px;
 }
 .page-fv .page-fv__inner {
   position: absolute;
@@ -121,7 +122,7 @@
     inset: auto;
     box-sizing: border-box;
     width: 100%;
-    padding: 64px 0 96px;
+    padding: 96px 0 128px;
   }
   /* Gallery's hero holds only a title and subtitle, so the shared 420px
      editorial space leaves it almost empty on phones. */
