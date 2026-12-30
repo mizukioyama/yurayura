@@ -245,10 +245,10 @@ function initializeScrollGuidePosition() {
       const preferred = innerWidth <= 1023 ? 140 : 280;
       // Concept's title-to-guide rhythm is shared; short editorial heroes adapt
       // to the subtitle and available space without crossing the next section.
-      const preferredTop = title.getBoundingClientRect().bottom - origin + 140;
+      const preferredTop = title.getBoundingClientRect().bottom - origin + 164;
       const contentBottom = (subtitle || title).getBoundingClientRect().bottom - origin;
       const end = bounds.bottom - origin - 8;
-      const top = Math.min(preferredTop, Math.max(contentBottom + 16, end - labelHeight - gap - preferred));
+      const top = Math.min(preferredTop, Math.max(contentBottom + 40, end - labelHeight - gap - preferred));
       const length = Math.max(0, Math.min(preferred, Math.floor((end - top - labelHeight - gap) / 2) * 2));
       guide.style.setProperty("top", `${top}px`, "important");
       guide.style.setProperty("bottom", "auto", "important");
