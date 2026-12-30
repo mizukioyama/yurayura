@@ -895,3 +895,19 @@ nav.path-section {
 .genre-guide__card:hover, .genre-guide__card:focus-visible { background: #eef0dd; }
 .genre-guide__other { border-radius: 12px; padding: 0.8rem 1rem; background: rgba(201, 198, 180, 0.22); }
 .genre-guide__other a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.photo-display__figure--canvas { border: 2px solid #c9c6b4; background: #fffef8; padding: 4px; }
+.photo-display__figure--canvas span { display: block; width: 100%; height: 100%; background: linear-gradient(160deg, #b7c29a, #e8ead6); }
+.photo-display__figure--monitor { position: relative; border: 4px solid #303a05; background: #e8ead6; }
+.photo-display__figure--monitor span { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-left: 12px solid #303a05; border-top: 8px solid transparent; border-bottom: 8px solid transparent; transform: translate(-40%, -50%); }
+.photo-display__figure--projector { position: relative; background: linear-gradient(90deg, #303a05 0 22%, #e8ead6 22% 100%); }
+.photo-display__figure--projector span { position: absolute; right: 6px; top: 8px; width: 30px; height: 38px; background: #fffef8; border: 1px solid #c9c6b4; }
+.photo-display__figure--object { position: relative; }
+.photo-display__figure--object span { position: absolute; left: 50%; bottom: 14px; width: 30px; height: 30px; border-radius: 50% 50% 45% 45%; background: #b7c29a; transform: translateX(-50%); }
+.photo-display__figure--object::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 12px; background: #8a8f6a; }
+.photo-display__figure--hang { position: relative; }
+.photo-display__figure--hang::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 22px; background: #8a8f6a; }
+.photo-display__figure--hang span { position: absolute; left: 50%; top: 22px; width: 28px; height: 28px; border-radius: 50%; background: #d8dcc3; border: 2px solid #8a8f6a; transform: translateX(-50%); }
+body.genre-page .page-fv { min-height: 0; height: auto; }
+body.genre-page .page-fv .page-fv__inner { position: relative; inset: auto; padding: 120px 0 16px; }
+body.genre-page .page-fv > .scroll-guide { display: none; }
