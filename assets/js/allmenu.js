@@ -229,11 +229,7 @@ function initializeScrollGuidePosition() {
       return;
     }
     if (!fv || (fv.classList.contains("page-fv--gallery") && innerWidth >= 1200)) return; // Keep Gallery PC CSS-owned.
-    if (innerWidth >= 1200) {
-      guide.style.setProperty("top", "auto", "important");
-      guide.style.setProperty("bottom", "0px", "important");
-      guide.style.removeProperty("--content-scroll-guide-size");
-    } else {
+    {
       const title = fv.querySelector(".page-fv__title");
       const subtitle = fv.querySelector(".page-fv__subtitle");
       const parent = guide.offsetParent;
@@ -248,7 +244,7 @@ function initializeScrollGuidePosition() {
       const preferredTop = title.getBoundingClientRect().bottom - origin + 164;
       const contentBottom = (subtitle || title).getBoundingClientRect().bottom - origin;
       const end = bounds.bottom - origin - 8;
-      const top = Math.min(preferredTop, Math.max(contentBottom + 40, end - labelHeight - gap - preferred));
+      const top = Math.max(contentBottom + 40, Math.min(preferredTop, end - labelHeight - gap - preferred));
       const length = Math.max(0, Math.min(preferred, Math.floor((end - top - labelHeight - gap) / 2) * 2));
       guide.style.setProperty("top", `${top}px`, "important");
       guide.style.setProperty("bottom", "auto", "important");
