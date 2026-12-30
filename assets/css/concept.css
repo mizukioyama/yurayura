@@ -358,3 +358,5 @@
   .concept-photo--small { width: min(52%, 300px); height: min(40vw, 390px); }
   .concept-texture__images { min-height: 640px; }
 }
+
+body.concept-page main .h2_ttl { margin-bottom: 16px; }

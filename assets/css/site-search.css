@@ -56,7 +56,7 @@ body.has-side-nav .yura-search-fab { transition: bottom .4s ease, transform .2s 
   background: var(--color-bg, #f3f3ed);
   color: var(--color-txt, #303a05);
   border: 1px solid var(--path-rule, rgba(48, 58, 5, .2));
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 16px 40px rgba(30, 36, 3, 0.25);
   padding: 14px 16px 16px;
 }
