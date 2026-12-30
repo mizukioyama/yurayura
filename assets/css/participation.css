@@ -887,3 +887,8 @@ nav.path-section {
 .photo-display__figure--cork span:nth-child(3) { left: 22px; bottom: 5px; }
 .photo-display__notes { border-radius: 12px; padding: 0.8rem 1rem; background: rgba(201, 198, 180, 0.22); margin: 0 0 1rem; }
 .photo-display__notes p { margin: 0.35rem 0; }
+
+.genre-guide__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
+.genre-guide__card { display: flex; flex-direction: column; gap: 0.3rem; min-height: 44px; border: 1px solid #c9c6b4; border-radius: 12px; padding: 0.9rem; background: rgba(255, 255, 252, 0.45); color: inherit; text-decoration: none; }
+.genre-guide__other { border-radius: 12px; padding: 0.8rem 1rem; background: rgba(201, 198, 180, 0.22); }
+.genre-guide__other a { display: inline-flex; align-items: center; min-height: 44px; }
