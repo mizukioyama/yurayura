@@ -216,7 +216,7 @@ function initializeScrollGuidePosition() {
       const safeBottom = Number.parseFloat(getComputedStyle(guide).paddingBottom) || 0;
       const preferred = window.innerWidth <= 1023 ? 140 : 280;
       const space = availableHeight - headerHeight - labelHeight - 6 - 12 - safeBottom - 16;
-      const line = Math.max(0, Math.min(preferred, Math.floor(space / 2) * 2));
+      const line = Math.max(100, Math.min(preferred, Math.floor(space / 2) * 2));
       guide.style.setProperty("--compact-scroll-line", `${line}px`);
       const compactTitle = fv ? fv.querySelector(".page-fv__title") : null;
       if (compactTitle && guide.offsetParent) guide.style.setProperty("left", `${compactTitle.getBoundingClientRect().left - guide.offsetParent.getBoundingClientRect().left}px`, "important");
@@ -247,7 +247,7 @@ function initializeScrollGuidePosition() {
       const contentBottom = (subtitle || title).getBoundingClientRect().bottom - origin;
       const end = bounds.bottom - origin - 8;
       const top = Math.max(contentBottom + 56, Math.min(preferredTop, end - labelHeight - gap - preferred));
-      const length = Math.max(0, Math.min(preferred, Math.floor((end - top - labelHeight - gap) / 2) * 2));
+      const length = Math.max(100, Math.min(preferred, Math.floor((end - top - labelHeight - gap) / 2) * 2));
       guide.style.setProperty("top", `${top}px`, "important");
       guide.style.setProperty("left", `${title.getBoundingClientRect().left - parent.getBoundingClientRect().left}px`, "important");
       guide.style.setProperty("bottom", "auto", "important");
