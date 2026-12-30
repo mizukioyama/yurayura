@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSJ6BZTDG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SBSJ6BZTDG', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
+  </script>
+  <script>
+    (function(){var p=new URLSearchParams(location.search);if(p.get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
+    if(/apply/.test(location.pathname)){gtag('event','apply_view');
+    document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('applicationForm');if(!f||!('IntersectionObserver' in window))return;
+    var done=false;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;gtag('event','apply_form_reach');io.disconnect();}});},{threshold:0.1});io.observe(f);});}})();
+  </script>
+  <meta name="robots" content="index, follow, noimageindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.typekit.net https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://p.typekit.net https://use.typekit.net https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com; base-uri 'self'; form-action 'self';">
+  <style>
+    /* Page transition pre-paint cover. Inline on purpose: the
+       cover must be in force before the first paint, without
+       waiting for an external stylesheet or the deferred shared
+       script. The shared script paints its first fog frame over
+       this cover and only then lifts it. If the script never
+       runs, the failsafe animation lifts the cover on its own,
+       so the page can never stay covered. */
+    /* The canvas is painted with the site paper colour from
+      the first bytes, so an arriving page can never flash
+      white before its stylesheets land. This matches
+      --color-bg in main.css, which later takes over with
+      the same value, so nothing changes once styles land. */
+    html {
+      background-color: #f3f3ed;
+    }
+    html.pt-enter::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 200000;
+      background: #f5f2e8;
+      pointer-events: none;
+      animation: pt-cover-failsafe 0.9s ease 1.8s forwards;
+    }
+    @keyframes pt-cover-failsafe {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      /* The bootstrap script never adds the class in this mode;
+         this keeps the cover away even if the class was added
+         by other means. */
+      html.pt-enter::before {
+        animation: none;
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    // Page transition: cover the first paint when arriving from an
+    // in-site link (flag written by assets/js/page-transition.js).
+    (function () {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var data = JSON.parse(window.sessionStorage.getItem("yurayura:page-transition") || "null");
+        if (!data || Date.now() - data.t > 10000) return;
+        var norm = function (p) { return (p || "").replace(/index\.html$/, "").replace(/\/$/, ""); };
+        if (norm(data.to) !== norm(window.location.pathname)) return;
+        var root = document.documentElement;
+        root.classList.add("pt-enter");
+        root.style.setProperty("--pt-x", (typeof data.x === "number" ? data.x : 0.5) * 100 + "%");
+        root.style.setProperty("--pt-y", (typeof data.y === "number" ? data.y : 0.5) * 100 + "%");
+      } catch (error) { /* no cover: the page simply opens */ }
+    })();
+  </script>
+  <title>写真を展示する場合 | ゆらゆら</title>
+  <meta name="description" content="企画グループ展「ゆらゆら」で写真を展示する場合の案内です。">
+  <link rel="canonical" href="https://mizukioyama.github.io/yurayura/genre-photo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ゆらゆら">
+  <meta property="og:title" content="写真を展示する場合 | ゆらゆら">
+  <meta property="og:description" content="企画グループ展「ゆらゆら」で写真を展示する場合の案内です。">
+  <meta property="og:url" content="https://mizukioyama.github.io/yurayura/genre-photo.html">
+  <meta property="og:image" content="https://mizukioyama.github.io/yurayura/assets/img/ogp-yurayura-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="アイボリー背景にオリーブ色の抽象的な曲線と円を配し、中央に「ゆらゆら」と記した共有画像">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="写真を展示する場合 | ゆらゆら">
+  <meta name="twitter:description" content="企画グループ展「ゆらゆら」で写真を展示する場合の案内です。">
+  <meta name="twitter:image" content="https://mizukioyama.github.io/yurayura/assets/img/ogp-yurayura-1200x630.png">
+  <meta name="twitter:image:alt" content="アイボリー背景にオリーブ色の抽象的な曲線と円を配し、中央に「ゆらゆら」と記した共有画像">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/menu-style.css?v=b80a82c8af27">
+  <link rel="stylesheet" href="./assets/css/main.css?v=272ae501c380">
+  <link rel="stylesheet" href="./assets/css/liquid.css?v=3133399624dc">
+  <link rel="stylesheet" href="./assets/css/user-settings.css?v=107da7fffaef">
+  <link rel="stylesheet" href="./assets/css/information.css?v=0a44a14f4b53">
+  <link rel="stylesheet" href="./assets/css/faq.css?v=688ea2cb5c65">
+  <link rel="stylesheet" href="./assets/css/content-page-system.css?v=4cfb1d2784bb">
+  <script src="./assets/js/font.js" defer></script>
+  <script src="./assets/js/allmenu.js?v=5777251b1b65" defer></script>
+  <link rel="stylesheet" href="./assets/css/page-transition.css?v=f4830c6695bc" />
+    <script src="./assets/js/page-transition.js?v=78046286666d" defer></script>
+  <script src="./assets/js/liquid-button.js?v=e43733f3ae17" defer></script>
+  <link rel="stylesheet" href="./assets/css/participation.css?v=32012ddd3165">
+  <link rel="stylesheet" href="./assets/css/visual-shared.css?v=6d530bc4d6eb">
+  <script src="./assets/js/slide.js?v=1b3fb3d6179f" defer></script>
+  <script src="./assets/js/participation-accordion.js?v=c9f0f1600257" defer></script>
+  <script src="./assets/js/exhibition-state.js?v=bea3e26a4f98" defer></script>
+  <link rel="stylesheet" href="./assets/css/concept-fv.css?v=f85c18c8fd29" />
+  <link rel="stylesheet" href="./assets/css/fv-animation.css?v=756c7bd0bf26" />
+  <link rel="stylesheet" href="./assets/css/faq-bot.css?v=b5a844f9a858">
+  <link rel="stylesheet" href="./assets/css/site-search.css?v=3ea8fc69d083">
+  <link rel="stylesheet" href="./assets/css/site-share.css?v=2a762dbdd49c">
+  <script src="./assets/js/faq-bot.js?v=e5c0f7e23c46" defer></script>
+  <script src="./assets/js/site-search.js?v=505a7782e9d1" defer></script>
+  <script src="./assets/js/qrcode-generator.min.js?v=164fc2c1c9ea" defer></script>
+  <script src="./assets/js/site-share.js?v=29eb6ac621e6" defer></script>
+  <script src="./assets/js/support-nav.js?v=d799a43666d3" defer></script>
+</head>
+
+<body class="information-page participation-page participate-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div id="cursor"></div>
+  <div id="stalker"></div>
+  <div id="js-header"><noscript>
+      <nav class="noscript-site-nav" aria-label="サイトナビゲーション"><a href="./index.html">ゆらゆら</a><a
+          href="./concept.html">Concept</a><a href="./gallery.html">Gallery</a><a href="./contact.html">Contact</a>
+      </nav>
+    </noscript></div>
+  <main class="main information-main" id="main" tabindex="-1">
+    <div class="vanta-wrap" aria-hidden="true">
+      <div id="vanta-bg" class="is-fallback"></div>
+      <div class="smoke-twist smoke-twist--01"></div>
+      <div class="smoke-twist smoke-twist--02"></div>
+      <div class="smoke-twist smoke-twist--03"></div>
+    </div>
+    <header class="page-fv" aria-labelledby="page-title">
+      <div class="page-fv__inner inner">
+        <h1 class="page-fv__title" id="page-title">Photo</h1>
+        <p class="page-fv__subtitle">写真作品の展示</p>
+      </div>
+      <div class="scroll-guide" aria-hidden="true"><span class="scroll-guide__text">Scroll</span><span
+          class="scroll-guide__bar"></span></div>
+    </header>
+    <div class="participation-editorial">
+      <section class="path-section">
+        <div class="path-inner path-prose">
+          <h2>写真を展示する場合</h2>
+          <p>どのように展示したいか、イメージはありますか。</p>
+          <p>1枚ずつ額に入れる、コルクボードに複数枚貼るなど、自由に考えていただけます。</p>
+          <div class="photo-display__choices"><div class="photo-display__choice"><strong>額装</strong><span>1枚ずつ額に入れて並べる</span></div><div class="photo-display__choice"><strong>コルクボード</strong><span>複数枚を貼って見せる</span></div></div>
+          <div class="photo-display__notes"><p><strong>大きさ</strong>　F4号（333×242mm）が目安。超えても大丈夫です</p><p><strong>ご用意</strong>　額またはコルクボード、吊り下げ金具</p><p><strong>郵送</strong>　額装・固定した状態で、返送にも耐える梱包で</p></div>
+          <p>イメージがまだ決まっていなくても大丈夫です。申込時やお問い合わせで、気軽にご相談ください。</p>
+          <p><a href="./participate.html">参加案内へ戻る</a></p>
+          <p><a href="./apply.html">開催別の募集要項・参加申込を見る</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="js-footer"></div>
+</body>
+
+</html>
