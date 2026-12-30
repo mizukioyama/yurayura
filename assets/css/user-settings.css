@@ -682,3 +682,7 @@ h1.fv__ttl {
 
 .delivery-choice__item strong, .name-placement__cell strong { font-size: 1em; }
 .delivery-choice__item span, .name-placement__cell span { font-size: 0.9em; }
+
+/* Unified heading sizes (2026-12-30): policy group heading and support eyebrow h3 follow common h2/h3 scale. */
+.policy-page .policy-group-heading { font-size: var(--type-heading-2-size); }
+.support-page h3.path-eyebrow { font-size: var(--type-heading-3-size); }

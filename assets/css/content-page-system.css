@@ -50,7 +50,7 @@
 .information-page .information-main > .section .h2_ttl,
 .contact-page .contact-main > .section .h2_ttl,
 .policy-page .policy-section .h2_ttl {
-  margin: 0 0 clamp(24px, 2.222vw, 32px);
+  margin: 0 0 16px;
   font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1.8;

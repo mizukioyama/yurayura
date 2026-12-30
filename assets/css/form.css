@@ -514,7 +514,7 @@ html.is-contact-modal-open {
   overflow-y: auto;
   padding: clamp(24px, 5vw, 40px);
   border: 1px solid rgba(48, 58, 5, 0.22);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--color-bg, #f3f3ed);
   color: var(--color-txt, #303a05);
   text-align: left;
