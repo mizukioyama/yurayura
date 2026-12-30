@@ -38,6 +38,7 @@ nav.path-section {
   line-height: 1.8;
 }
 .path-grid {
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--path-gap);
@@ -499,11 +500,12 @@ nav.path-section {
 
 /* Participate overview and common terms; no application-page selectors. */
 .participation-editorial .path-grid.participation-basics {
-  align-items: stretch;
-  grid-auto-rows: 1fr;
+  align-items: start;
+  grid-auto-rows: auto;
 }
 .participation-editorial .participation-basics > .path-card {
   box-sizing: border-box;
+  padding: var(--space-3);
 }
 .participation-basics .path-card__number {
   margin-bottom: 8px;
