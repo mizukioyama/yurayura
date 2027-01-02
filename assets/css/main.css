@@ -1349,6 +1349,6 @@ main label.application-consent a:focus-visible {
 .yura-scroll-indicator__thumb { position: absolute; right: 0; width: 4px; border-radius: 999px; background: rgba(80, 90, 70, 0.65); }
 @media (hover: hover) and (pointer: fine) { .yura-scroll-indicator { display: none; } }
 
-.fv__notice { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 3; margin: 0; white-space: nowrap; }
-.fv__notice a { display: inline-block; padding: 0.55em 1.1em; border: 1px solid var(--color-txt); border-radius: 999px; background: rgba(255,255,252,0.72); color: var(--color-txt); text-decoration: none; }
-@media screen and (max-width: 480px) { .fv__notice { bottom: 88px; white-space: normal; width: max-content; max-width: 92vw; text-align: center; } }
+.fv__notice { position: absolute; left: 32px; bottom: 96px; transform: none; z-index: 20; margin: 0; white-space: nowrap; }
+.fv__notice a { display: inline-block; padding: 0.55em 1.1em; border: 1px solid var(--color-txt); border-radius: 999px; background: rgba(255,255,252,0.94); color: var(--color-txt); text-decoration: none; }
+@media screen and (max-width: 480px) { .fv__notice { left: 50%; transform: translateX(-50%); bottom: 88px; white-space: normal; width: max-content; max-width: 92vw; text-align: center; } }
