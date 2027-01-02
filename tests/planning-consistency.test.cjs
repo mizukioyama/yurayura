@@ -105,7 +105,7 @@ test('approved second-show details are synchronized across pages', () => {
     assert(text.includes('1人最大6点 ※総作品数で変動します。'), name + ': next-show detail limits decided');
     assert(!text.includes('展示作品数は1人最大8点'), name + ': stale prior limit');
     assert(!/2027年4〜5月|2027年4月|2027-01-16|岩手県または栃木県/.test(text), name);
-    assert(html.includes('出展申し込みの受付は停止中です') || html.includes('受付停止中'), name);
+    assert(html.includes('募集状況を確認しています…'), name + ': neutral initial status');
     if (name === 'apply.html') {
       assert(/<form\b[^>]*id="applicationForm"/i.test(html), 'public Apply carries the application form');
       assert(html.includes('data-application-endpoint=""'), 'receiver endpoint stays unconfigured until verified');
